@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS 27+ Apple Intelligence 解锁与硬核隐私加固演示文稿</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#0A0E17',
+                            card: 'rgba(15, 23, 42, 0.75)',
+                            cyan: '#00F5FF',
+                            pink: '#FF0055',
+                            green: '#10B981',
+                            amber: '#F59E0B',
+                            border: 'rgba(255, 255, 255, 0.12)'
+                        }
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'scanline': 'scanline 8s linear infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(1.03)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(1000%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0A0E17;
+            color: #E2E8F0;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Frosted Liquid Glass Utility */
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.025);
+            background-blend-mode: luminosity;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: none;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 12px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.2px;
+            background: linear-gradient(180deg, 
+                rgba(255,255,255,0.4) 0%, 
+                rgba(255,255,255,0.1) 20%, 
+                rgba(255,255,255,0) 40%, 
+                rgba(255,255,255,0) 60%, 
+                rgba(255,255,255,0.1) 80%, 
+                rgba(255,255,255,0.4) 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .liquid-glass-accent {
+            background: rgba(0, 245, 255, 0.04);
+            border: 1px solid rgba(0, 245, 255, 0.25);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.15);
+        }
+
+        /* Custom Scrollbar for Terminal */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 245, 255, 0.5);
+        }
+
+        /* Glow effects */
+        .glow-cyan {
+            text-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
+        }
+        .glow-pink {
+            text-shadow: 0 0 12px rgba(255, 0, 85, 0.6);
+        }
+
+        /* Code highlight colors */
+        .code-cmd { color: #00F5FF; }
+        .code-param { color: #F59E0B; }
+        .code-success { color: #10B981; }
+        .code-error { color: #FF0055; }
+        .code-comment { color: #64748B; }
+        .code-val { color: #A855F7; }
+
+        /* Slide Transition Effect */
+        .slide-content {
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide-enter {
+            opacity: 0;
+            transform: translateY(16px) scale(0.99);
+        }
+        .slide-active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="relative h-screen w-screen overflow-hidden flex flex-col justify-between select-none bg-[#0A0E17]">
+
+    <!-- Background Grid Pattern (Layer 1) -->
+    <div id="grid-bg" class="absolute inset-0 z-0 opacity-15 pointer-events-none transition-transform duration-300 ease-out">
+        <svg class="w-full h-full" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid-pattern" width="48" height="48" patternUnits="userSpaceOnUse">
+                    <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#64748b" stroke-width="0.6"/>
+                </pattern>
+                <radialGradient id="ambient-glow" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.12"/>
+                    <stop offset="60%" stop-color="#3B82F6" stop-opacity="0.04"/>
+                    <stop offset="100%" stop-color="#0A0E17" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#ambient-glow)"/>
+            <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+        </svg>
+    </div>
+
+    <!-- Spotlight Reveal Mask Canvas Overlay (Layer 2) -->
+    <canvas id="spotlight-canvas" class="absolute inset-0 z-10 pointer-events-none"></canvas>
+
+    <!-- Navigation Header (Fixed Top z-50) -->
+    <header class="relative z-50 px-6 py-4 flex items-center justify-between w-full max-w-7xl mx-auto">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer group" onclick="goToSlide(0)">
+            <div class="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center text-white group-hover:border-cyan-400 transition-colors">
+                <svg viewBox="0 0 256 256" class="w-6 h-6 fill-white">
+                    <path d="M 256 64 L 256 128 L 192.5 128 L 160 95 L 128 64 L 96 95 L 63.5 128 L 64 128 L 128 192 L 128 256 L 64.5 256 L 32 223 L 0 192 L 0 64 L 64 0 L 192 0 Z M 256 192 L 256 256 L 192.5 256 L 160 223 L 128 192 L 128 128 L 192 128 Z"/>
+                </svg>
+            </div>
+            <div>
+                <span class="font-bold text-base tracking-wider text-white block leading-none">macOS AI Shield</span>
+                <span class="text-[10px] text-cyan-400 tracking-widest font-mono">GOLDEN GATE 27+</span>
+            </div>
+        </div>
+
+        <!-- Center Slide Selector Pill (Desktop) -->
+        <nav class="hidden md:flex items-center gap-1 px-3 py-1.5 rounded-full liquid-glass border border-white/10">
+            <button onclick="goToSlide(0)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">01 架构</button>
+            <button onclick="goToSlide(1)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">02 痛点</button>
+            <button onclick="goToSlide(2)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">03 Kext内核</button>
+            <button onclick="goToSlide(3)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">04 PF防火墙</button>
+            <button onclick="goToSlide(4)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">05 遥测加固</button>
+            <button onclick="goToSlide(5)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">06 状态自检</button>
+            <button onclick="goToSlide(6)" class="nav-btn px-3 py-1 text-xs font-medium rounded-full text-white/70 hover:text-white transition-all">07 部署</button>
+        </nav>
+
+        <!-- Right Side CTA / Terminal Launcher -->
+        <div class="flex items-center gap-3">
+            <button onclick="toggleTerminalModal()" class="liquid-glass rounded-full px-4 py-2 text-xs font-medium text-white flex items-center gap-2 hover:bg-white/10 transition-all border border-cyan-500/30">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-mono">LIVE TERMINAL</span>
+            </button>
+            <button onclick="toggleMobileMenu()" class="md:hidden liquid-glass rounded-full p-2.5 text-white">
+                <i class="fa-solid fa-bars text-sm"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide Menu Drawer (z-55) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0A0E17]/95 backdrop-blur-2xl z-55 flex flex-col justify-center items-center gap-6 hidden transition-all duration-300">
+        <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 p-3 rounded-full liquid-glass text-white text-xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex flex-col gap-4 text-center">
+            <button onclick="goToSlide(0); toggleMobileMenu();" class="text-xl font-medium text-white/90">01 架构总览</button>
+            <button onclick="goToSlide(1); toggleMobileMenu();" class="text-xl font-medium text-white/90">02 痛点分析</button>
+            <button onclick="goToSlide(2); toggleMobileMenu();" class="text-xl font-medium text-white/90">03 RegionSpoof Kext</button>
+            <button onclick="goToSlide(3); toggleMobileMenu();" class="text-xl font-medium text-white/90">04 PF内核防火墙</button>
+            <button onclick="goToSlide(4); toggleMobileMenu();" class="text-xl font-medium text-white/90">05 遥测与日志加固</button>
+            <button onclick="goToSlide(5); toggleMobileMenu();" class="text-xl font-medium text-white/90">06 自动化审计与自检</button>
+            <button onclick="goToSlide(6); toggleMobileMenu();" class="text-xl font-medium text-white/90">07 快速部署与维护</button>
+        </div>
+    </div>
+
+    <!-- MAIN SLIDE CONTAINER (z-30) -->
+    <main class="relative z-30 flex-1 w-full max-w-7xl mx-auto px-6 py-2 flex flex-col justify-center items-center overflow-hidden">
+
+        <!-- ================= SLIDE 1: COVER & ARCHITECTURE ================= -->
+        <section id="slide-0" class="slide-content slide-active w-full h-full flex flex-col justify-between py-4">
+            <div class="text-center max-w-4xl mx-auto my-auto">
+                <!-- Tag Badges -->
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="px-3 py-1 rounded-full liquid-glass text-[11px] font-mono text-cyan-400 border border-cyan-500/30 flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-xs"></i> KERNEL SINKHOLE & SPOOF
+                    </span>
+                    <span class="px-3 py-1 rounded-full liquid-glass text-[11px] font-mono text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+                        <i class="fa-solid fa-microchip text-xs"></i> macOS 27+ GOLDEN GATE
+                    </span>
+                </div>
+
+                <!-- Main Hero Heading -->
+                <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-white leading-none mb-3 font-normal">
+                    Measured<span class="text-cyan-400">.</span>ai
+                </h1>
+                <p class="text-lg sm:text-2xl text-slate-300 font-light max-w-2xl mx-auto mb-6">
+                    macOS Apple Intelligence 全域无感解锁与硬核隐私加固架构
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-3xl mx-auto leading-relaxed">
+                    从 Kernel 级 <code class="text-cyan-300 font-mono">RegionSpoof.kext</code> NVRAM 注入，到 macOS PF 防火墙出站阻断与系统级遥测彻底封杀，重塑用户对 Mac 设备的绝对自治权。
+                </p>
+            </div>
+
+            <!-- Bottom Cards Row: Dynamic Architecture Diagram -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full mt-4">
+                <div class="liquid-glass rounded-2xl p-4 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-mono text-cyan-400">LAYER 01 / KERNEL</span>
+                        <i class="fa-solid fa-unlock-keyhole text-cyan-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-white mb-1">RegionSpoof.kext</h3>
+                        <p class="text-xs text-slate-400">Hook <code class="text-slate-200">eligibilityd</code> 资格审查进程，模拟 US / LL/A 合法设备凭证。</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+                        <span class="text-slate-500">Status</span>
+                        <span class="text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ACTIVE</span>
+                    </div>
+                </div>
+
+                <div class="liquid-glass rounded-2xl p-4 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-mono text-pink-400">LAYER 02 / NETWORK</span>
+                        <i class="fa-solid fa-network-wired text-pink-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-white mb-1">PF Firewall & Sinkhole</h3>
+                        <p class="text-xs text-slate-400">物理封锁 DeepSeek/阿里/百度/腾讯/字节 AI IP 网段与 API 域名。</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+                        <span class="text-slate-500">Protection</span>
+                        <span class="text-pink-400">HARDENED</span>
+                    </div>
+                </div>
+
+                <div class="liquid-glass rounded-2xl p-4 flex flex-col justify-between hover:border-cyan-500/40 transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-mono text-amber-400">LAYER 03 / SYSTEM</span>
+                        <i class="fa-solid fa-user-shield text-amber-400"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-white mb-1">Telemetry Eraser</h3>
+                        <p class="text-xs text-slate-400">禁用 SubmitDiagInfo，自动清空 CrashReporter，防护物理 USB 锁屏注入。</p>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+                        <span class="text-slate-500">Privacy Flag</span>
+                        <span class="text-amber-400">SUBMIT_DIAG = 0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SLIDE 2: PAIN POINTS & BACKGROUND ================= -->
+        <section id="slide-1" class="slide-content hidden w-full h-full flex flex-col justify-between py-2">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto w-full">
+                <!-- Left Narrative -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass text-xs font-mono text-pink-400 border border-pink-500/30">
+                        <i class="fa-solid fa-triangle-exclamation"></i> BACKGROUND & PAIN POINTS
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+                        审查阻断与<br/><span class="text-pink-500 glow-pink">隐私入侵的硬核攻防</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        在 macOS 15+ 及 macOS 27 (Golden Gate) 中，系统通过后台进程 <code class="text-pink-300 font-mono">eligibilityd</code> 强制进行硬件国行（CH/A）及 IP 资格审查，阻断 Apple Intelligence 功能。
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-400">
+                        <div class="flex items-start gap-2 p-2.5 rounded-xl liquid-glass border border-white/5">
+                            <i class="fa-solid fa-xmark text-pink-400 mt-0.5"></i>
+                            <div>
+                                <strong class="text-slate-200 block">CSR/SIP 错误风险</strong>
+                                调整安全级别常报错 <code class="text-pink-300 font-mono">Manifest verification failed</code>，需要 DFU 刷机救援。
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2 p-2.5 rounded-xl liquid-glass border border-white/5">
+                            <i class="fa-solid fa-ban text-amber-400 mt-0.5"></i>
+                            <div>
+                                <strong class="text-slate-200 block">遥测与数据回传</strong>
+                                国行特供版 AI 服务捆绑第三方大模型，后台频繁上传诊断日志与网络行为跟踪。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Terminal Simulation -->
+                <div class="lg:col-span-7">
+                    <div class="liquid-glass rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+                        <!-- Terminal Header Bar -->
+                        <div class="bg-slate-900/80 px-4 py-2.5 flex items-center justify-between border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-pink-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                                <span class="text-xs font-mono text-slate-400 ml-2">eligibilityd.log — System Audit</span>
+                            </div>
+                            <span class="text-[10px] font-mono text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded">DENIED</span>
+                        </div>
+                        <!-- Terminal Body -->
+                        <div class="p-4 font-mono text-xs leading-relaxed overflow-x-auto custom-scrollbar bg-[#050811]/90 text-slate-300 h-80">
+                            <p class="text-slate-500">// System Log Analysis - eligibilityd enforcement trigger</p>
+                            <p class="mt-2"><span class="code-comment">[2026-07-26T02:30:11Z]</span> <span class="text-cyan-400">com.apple.eligibilityd</span>: Querying device hardware attributes...</p>
+                            <p><span class="code-comment">[2026-07-26T02:30:11Z]</span> Serial Region: <span class="code-param">CH/A (China Mainland)</span></p>
+                            <p><span class="code-comment">[2026-07-26T02:30:12Z]</span> IP GeoLocation: <span class="code-param">CN / Asia/Shanghai</span></p>
+                            <p class="mt-2 text-pink-400"><span class="code-error">[ERROR]</span> EligibilityDomain: AppleIntelligence [STATUS: INELIGIBLE]</p>
+                            <p class="text-pink-300"><span class="code-error">[REASON]</span> Region_Restricted_Domestic_Policy_Enforcement</p>
+                            <div class="mt-3 p-3 rounded bg-pink-950/30 border border-pink-500/20">
+                                <p class="text-amber-300 font-semibold mb-1">CSR/SIP Warning Triggered:</p>
+                                <p class="text-slate-400">"Failed to update security configuration for 'Macintosh HD': Manifest verification failed"</p>
+                                <p class="text-slate-500 text-[11px] mt-1">--> Device requires DFU restore mode or kernel-level mock intervention.</p>
+                            </div>
+                            <p class="mt-3 text-cyan-400"><span class="code-cmd">$</span> csrutil status</p>
+                            <p class="text-slate-400">System Integrity Protection status: enabled (Custom Configuration).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SLIDE 3: MODULE 1 KEXT SPOOFING ================= -->
+        <section id="slide-2" class="slide-content hidden w-full h-full flex flex-col justify-between py-2">
+            <div class="flex flex-col gap-4 my-auto w-full">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full liquid-glass text-xs font-mono text-cyan-400 border border-cyan-500/30">
+                            MODULE 01 / KERNEL SPOOFING
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">
+                            RegionSpoof.kext <span class="text-cyan-400 font-normal">零侵入资格伪装</span>
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="runKextSimulation()" class="liquid-glass rounded-xl px-3 py-2 text-xs font-mono text-cyan-300 hover:bg-cyan-500/20 transition-all flex items-center gap-2 border border-cyan-500/30">
+                            <i class="fa-solid fa-play text-xs"></i> 模拟驱动加载 (Kextload)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Details -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Left Architecture Explanation -->
+                    <div class="lg:col-span-5 space-y-3">
+                        <div class="liquid-glass rounded-xl p-4 space-y-2 border border-white/10">
+                            <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-code-commit text-cyan-400"></i> 工作原理与 LaunchDaemon 机制
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                通过编译轻量级 <code class="text-cyan-300 font-mono">RegionSpoof.kext</code> 驱动，拦截 Kernel 内存中 <code class="text-slate-200">NVRAM</code> 区域查询接口，强制返还 <code class="text-emerald-300 font-mono">LL/A (US)</code>。
+                            </p>
+                        </div>
+
+                        <!-- Process Flow Chart -->
+                        <div class="liquid-glass rounded-xl p-4 border border-white/10 space-y-2">
+                            <span class="text-[11px] font-mono text-slate-400 block">SPOOF WORKFLOW</span>
+                            <div class="flex items-center justify-between text-xs font-mono p-2 rounded bg-slate-900/60 border border-white/5">
+                                <span class="text-slate-300">LaunchDaemon</span>
+                                <i class="fa-solid fa-arrow-right text-slate-500 text-xs"></i>
+                                <span class="text-cyan-400">region-kext-load.sh</span>
+                                <i class="fa-solid fa-arrow-right text-slate-500 text-xs"></i>
+                                <span class="text-emerald-400">kextload</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400 pt-1">
+                                守护任务文件：<code class="text-slate-300">com.local.regionkext.plist</code>，确保每次系统引导后自动注入驱动 hooks。
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Code & Output Window -->
+                    <div class="lg:col-span-7">
+                        <div class="liquid-glass rounded-xl overflow-hidden border border-white/10">
+                            <!-- Code Tab Header -->
+                            <div class="bg-slate-900/80 px-4 py-2 flex items-center justify-between border-b border-white/10 text-xs font-mono">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-cyan-400 font-bold">install.sh</span>
+                                    <span class="text-slate-600">|</span>
+                                    <span class="text-slate-400">RegionSpoof.cpp</span>
+                                </div>
+                                <span id="kext-status-badge" class="text-emerald-400 text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded">READY</span>
+                            </div>
+                            <!-- Interactive Console -->
+                            <div id="kext-console" class="p-4 font-mono text-xs leading-relaxed overflow-x-auto custom-scrollbar bg-[#050811]/90 text-slate-300 h-72">
+                                <p class="text-slate-500"># Executing installation script for RegionSpoof driver...</p>
+                                <p class="mt-1"><span class="code-cmd">$</span> sudo ./install.sh --enable-spoof</p>
+                                <p class="text-slate-400">[+] Validating System Integrity Protection (SIP) status...</p>
+                                <p class="text-slate-400">[+] Copying RegionSpoof.kext -> /Library/Extensions/</p>
+                                <p class="text-slate-400">[+] Loading LaunchDaemon: com.local.regionkext.plist</p>
+                                <p class="mt-2 text-cyan-300">[KEXTLOG] RegionSpoof::init - Hooking system locality queries.</p>
+                                <p class="text-cyan-300">[KEXTLOG] RegionSpoof::start - Driver successfully injected into IOKit registry.</p>
+                                <p class="text-emerald-400 font-semibold">[+] Mocked Region Set -> 'LL/A' (United States).</p>
+                                <p class="mt-2 text-slate-400"><span class="code-cmd">$</span> kextstat | grep com.local.regionkext</p>
+                                <p class="text-emerald-300">189  0 0xffffff7f83000000 0x4000  0x4000  com.local.regionkext (1.0.0d1)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SLIDE 4: MODULE 2 PF FIREWALL & HOSTS ================= -->
+        <section id="slide-3" class="slide-content hidden w-full h-full flex flex-col justify-between py-2">
+            <div class="flex flex-col gap-3 my-auto w-full">
+                <!-- Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full liquid-glass text-xs font-mono text-pink-400 border border-pink-500/30">
+                            MODULE 02 / NETWORK HARDENING
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">
+                            PF 内核防火墙与 <span class="text-pink-400">DNS 零地址阻断</span>
+                        </h2>
+                    </div>
+                    <!-- Interactive Ping Simulator Trigger -->
+                    <button onclick="runPingTest()" class="liquid-glass rounded-xl px-3 py-2 text-xs font-mono text-pink-300 hover:bg-pink-500/20 transition-all flex items-center gap-2 border border-pink-500/30">
+                        <i class="fa-solid fa-satellite-dish text-xs"></i> 测试 ICMP 阻断 (ping api.deepseek.com)
+                    </button>
+                </div>
+
+                <!-- 3 Defense Plans Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 hover:border-cyan-400/40 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-cyan-400">方案 A (最推荐)</span>
+                            <span class="text-[10px] font-mono text-emerald-400">抗系统升级</span>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white">Clash / Surge 代理层拦截</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">在用户态规则中使用 <code class="text-slate-200 font-mono">PROCESS-NAME,eligibilityd,REJECT</code> 精准拦截。</p>
+                    </div>
+
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 hover:border-pink-400/40 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-pink-400">方案 B (物理层)</span>
+                            <span class="text-[10px] font-mono text-amber-400">PF 内核级</span>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white">macOS Packet Filter (PF)</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">创建 <code class="text-slate-200 font-mono">/etc/pf.anchors/com.privacy.blockai</code> 直接在网卡处 Drop CIDR 网段。</p>
+                    </div>
+
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 hover:border-emerald-400/40 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-emerald-400">方案 C (本地路由)</span>
+                            <span class="text-[10px] font-mono text-slate-400">Hosts 零地址</span>
+                        </div>
+                        <h4 class="text-xs font-semibold text-white">/etc/hosts 域名映射</h4>
+                        <p class="text-[11px] text-slate-400 mt-1">重定向 <code class="text-slate-200 font-mono">api.deepseek.com</code> 等至 <code class="text-emerald-400 font-mono">127.0.0.1</code>。</p>
+                    </div>
+                </div>
+
+                <!-- Simulated Command Console -->
+                <div class="liquid-glass rounded-xl overflow-hidden border border-white/10">
+                    <div class="bg-slate-900/80 px-4 py-2 flex items-center justify-between border-b border-white/10 text-xs font-mono">
+                        <span class="text-pink-400">sudo pfctl -s info & /etc/hosts Sinkhole Audit</span>
+                        <span class="text-xs text-slate-500">Status: ACTIVE</span>
+                    </div>
+                    <div id="ping-console" class="p-4 font-mono text-xs leading-relaxed overflow-x-auto customscrollbar bg-[#050811]/90 text-slate-300 h-52">
+                        <p class="text-slate-500"># Rules preview in /etc/pf.anchors/com.privacy.blockai</p>
+                        <p class="text-slate-300"><span class="code-cmd">block drop out</span> proto tcp to eligibility.apple.com</p>
+                        <p class="text-slate-300"><span class="code-cmd">block drop out</span> proto tcp to 103.197.68.0/22 <span class="code-comment"># DeepSeek DataCenter</span></p>
+                        <p class="text-slate-300"><span class="code-cmd">block drop out</span> proto tcp to 140.205.0.0/16 <span class="code-comment"># Aliyun Qwen AI</span></p>
+                        <p class="text-slate-300"><span class="code-cmd">block drop out</span> proto tcp to 180.76.0.0/16 <span class="code-comment"># Baidu ERNIE Cloud</span></p>
+                        <p class="mt-2 text-cyan-400"><span class="code-cmd">$</span> sudo pfctl -E -f /etc/pf.conf</p>
+                        <p class="text-emerald-400">pf enabled - Anchor 'com.privacy.blockai' loaded successfully.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SLIDE 5: MODULE 3 TELEMETRY HARDENING ================= -->
+        <section id="slide-4" class="slide-content hidden w-full h-full flex flex-col justify-between py-2">
+            <div class="flex flex-col gap-4 my-auto w-full">
+                <div>
+                    <span class="px-3 py-1 rounded-full liquid-glass text-xs font-mono text-amber-400 border border-amber-500/30">
+                        MODULE 03 / SYSTEM TELEMETRY
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">
+                        底层遥测禁用与 <span class="text-amber-400">锁屏安全加固</span>
+                    </h2>
+                </div>
+
+                <!-- 3 Hardening Columns -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="liquid-glass rounded-2xl p-4 border border-white/10 space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">01</div>
+                        <h3 class="text-base font-semibold text-white">关闭诊断与分析</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">彻底禁用系统内置日志自动提报与广告偏好行为跟踪。</p>
+                        <div class="p-2.5 rounded bg-slate-900/80 font-mono text-[11px] text-amber-300">
+                            defaults write SubmitDiagInfo -bool false
+                        </div>
+                    </div>
+
+                    <div class="liquid-glass rounded-2xl p-4 border border-white/10 space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-pink-500/10 text-pink-400 flex items-center justify-center font-bold">02</div>
+                        <h3 class="text-base font-semibold text-white">锁屏防物理注入</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">设备锁屏时切断未授权硬件通信，强制设置 0 秒锁屏延迟。</p>
+                        <div class="p-2.5 rounded bg-slate-900/80 font-mono text-[11px] text-pink-300">
+                            defaults write askForPasswordDelay -int 0
+                        </div>
+                    </div>
+
+                    <div class="liquid-glass rounded-2xl p-4 border border-white/10 space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">03</div>
+                        <h3 class="text-base font-semibold text-white">擦除 .DS_Store 痕迹</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">禁止在网络共享盘 (SMB/AFP) 及外接 USB 设备自动生成痕迹文件。</p>
+                        <div class="p-2.5 rounded bg-slate-900/80 font-mono text-[11px] text-emerald-300">
+                            DSDontWriteUSBStores -bool true
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terminal execution view -->
+                <div class="liquid-glass rounded-xl p-3 border border-white/10 font-mono text-xs text-slate-300 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-terminal text-amber-400"></i>
+                        <span>Permanent User Preferences Applied (Survives Minor macOS Updates)</span>
+                    </div>
+                    <span class="text-emerald-400 text-[11px]"><i class="fa-solid fa-check"></i> PERSISTENT</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SLIDE 6: AUTOMATED AUDIT & CHECKLIST ================= -->
+        <section id="slide-5" class="slide-content hidden w-full h-full flex flex-col justify-between py-2">
+            <div class="flex flex-col gap-4 my-auto w-full">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="px-3 py-1 rounded-full liquid-glass text-xs font-mono text-emerald-400 border border-emerald-500/30">
+                            AUDIT & VERIFICATION
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">
+                            防护状态 <span class="text-emerald-400">自动化审计与自检</span>
+                        </h2>
+                    </div>
+                    <button onclick="runAuditScanner()" class="liquid-glass rounded-xl px-4 py-2 text-xs font-mono text-emerald-300 hover:bg-emerald-500/20 transition-all flex items-center gap-2 border border-emerald-500/30">
+                        <i class="fa-solid fa-rotate text-xs"></i> 运行全盘安全扫描 (audit.sh)
+                    </button>
+                </div>
+
+                <!-- Audit Checklist Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 flex flex-col justify-between">
+                        <span class="text-[10px] font-mono text-slate-400">01 / FIREWALL STATUS</span>
+                        <h4 class="text-xs font-semibold text-white mt-1">sudo pfctl -s info</h4>
+                        <div id="audit-item-1" class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono text-emerald-400">
+                            <span>ENABLED</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 flex flex-col justify-between">
+                        <span class="text-[10px] font-mono text-slate-400">02 / DOMAIN SINKHOLE</span>
+                        <h4 class="text-xs font-semibold text-white mt-1">ping api.deepseek.com</h4>
+                        <div id="audit-item-2" class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono text-emerald-400">
+                            <span>127.0.0.1</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 flex flex-col justify-between">
+                        <span class="text-[10px] font-mono text-slate-400">03 / KERNEL SPOOF</span>
+                        <h4 class="text-xs font-semibold text-white mt-1">kextstat | grep region</h4>
+                        <div id="audit-item-3" class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono text-emerald-400">
+                            <span>LL/A INJECTED</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="liquid-glass rounded-xl p-3 border border-white/10 flex flex-col justify-between">
+                        <span class="text-[10px] font-mono text-slate-400">04 / SYSTEM INTEGRITY</span>
+                        <h4 class="text-xs font-semibold text-white mt-1">csrutil status</h4>
+                        <div id="audit-item-4" class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono text-emerald-400">
+                            <span>SIP ENABLED</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Log Console -->
+                <div class="liquid-glass rounded-xl overflow-hidden border border-white/10">
+                    <div class="bg-slate-900/80 px-4 py-2 flex items-center justify-between border-b border-white/10 text-xs font-mono">
+                        <span class="text-emerald-400">audit_security.sh — Diagnostic Scan Output</span>
+                        <span id="audit-score-badge" class="text-emerald-400 text-[10px] bg-emerald-500/10 px-2 py-0.5 rounded">SCORE: 100/100</span>
+                    </div>
+                    <div id="audit-console" class="p-4 font-mono text-xs leading-relaxed overflow-x-auto custom-scrollbar bg-[#050811]/90 text-slate-300 h-48">
+                        <p class="text-slate-500">[AUDIT] Starting macOS Security & AI Eligibility Verification...</p>
+                        <p class="text-slate-300">[+] Checking Kernel Extension: com.local.regionkext ... <span class="text-emerald-400">LOADED (v1.0.0)</span></p>
+                        <p class="text-slate-300">[+] Checking Apple Intelligence State ... <span class="text-emerald-400">ELIGIBLE (Region: US)</span></p>
+                        <p class="text-slate-300">[+] Auditing Packet Filter Anchor 'com.privacy.blockai' ... <span class="text-emerald-400">18 Rules Active</span></p>
+                        <p class="text-slate-300">[+] Auditing Host Sinkhole ... <span class="text-emerald-400">13 AI Gateways Locked to 127.0.0.1</span></p>
+                        <p class="mt-2 text-emerald-400 font-bold">[RESULT] System Hardening Status: 100% PERFECT. Zero telemetry leak detected.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SLIDE 7: DEPLOYMENT & OTA STRATEGY ================= -->
+        <section id="slide-6" class="slide-content hidden w-full h-full flex flex-col justify-between py-2">
+            <div class="flex flex-col gap-4 my-auto w-full">
+                <div>
+                    <span class="px-3 py-1 rounded-full liquid-glass text-xs font-mono text-cyan-400 border border-cyan-500/30">
+                        DEPLOYMENT & OTA STRATEGY
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mt-1">
+                        快速部署与 <span class="text-cyan-400">系统小版本 OTA 维护</span>
+                    </h2>
+                </div>
+
+                <!-- OTA Matrix Table -->
+                <div class="liquid-glass rounded-xl p-4 border border-white/10 overflow-x-auto">
+                    <table class="w-full text-left text-xs font-mono">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400">
+                                <th class="pb-2 font-medium">防御模块</th>
+                                <th class="pb-2 font-medium">OTA 小版本升级后状态</th>
+                                <th class="pb-2 font-medium">维护指引 / 应对方案</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-slate-300">
+                            <tr>
+                                <td class="py-2.5 font-semibold text-cyan-400">Clash / Surge 代理规则 (方案 A)</td>
+                                <td class="py-2.5 text-emerald-400"><i class="fa-solid fa-check"></i> 依然有效 (User Space)</td>
+                                <td class="py-2.5 text-slate-400">推荐长效方案，完全不受系统重置影响。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-semibold text-pink-400">PF 防火墙规则 /etc/pf.conf (方案 B)</td>
+                                <td class="py-2.5 text-pink-400"><i class="fa-solid fa-xmark"></i> 触发重置 (Root Space)</td>
+                                <td class="py-2.5 text-slate-400">更新重启后需重新运行 <code class="text-pink-300">install.sh</code>。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-semibold text-emerald-400">Hosts 重定向 /etc/hosts (方案 C)</td>
+                                <td class="py-2.5 text-pink-400"><i class="fa-solid fa-xmark"></i> 被官方 Clean 文件覆盖</td>
+                                <td class="py-2.5 text-slate-400">重新写入 127.0.0.1 映射规则。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-semibold text-amber-400">系统的 defaults 偏好加固</td>
+                                <td class="py-2.5 text-emerald-400"><i class="fa-solid fa-check"></i> 永久保持有效</td>
+                                <td class="py-2.5 text-slate-400">用户 User Preferences，升级自动保留。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- One Click Command Box -->
+                <div class="liquid-glass rounded-xl p-4 border border-cyan-500/30 flex flex-col md:flex-row items-center justify-between gap-4 bg-cyan-950/10">
+                    <div class="space-y-1">
+                        <span class="text-xs font-mono text-cyan-400 block">ONE-CLICK DEPLOYMENT COMMAND</span>
+                        <code class="text-xs sm:text-sm font-mono text-white block bg-slate-900/90 p-2.5 rounded border border-white/10 select-all">
+                            git clone https://github.com/Shellingfordh/MacOS27-China-ai-.git && cd MacOS27-China-ai- && chmod +x install.sh && sudo ./install.sh --full-protection
+                        </code>
+                    </div>
+                    <button onclick="copyDeploymentCommand()" class="liquid-glass rounded-xl px-5 py-3 text-xs font-mono text-cyan-300 hover:bg-cyan-500/30 transition-all flex items-center gap-2 border border-cyan-400/40 shrink-0">
+                        <i class="fa-solid fa-copy"></i> 复制完整部署指令
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER CONTROLS (z-50) -->
+    <footer class="relative z-50 px-6 py-4 flex items-center justify-between w-full max-w-7xl mx-auto border-t border-white/5">
+        <!-- Progress Bar & Indicator -->
+        <div class="flex items-center gap-3">
+            <span id="slide-indicator" class="text-xs font-mono text-cyan-400">01 / 07</span>
+            <div class="w-32 h-1 bg-slate-800 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 w-[14%] transition-all duration-300"></div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="liquid-glass rounded-full px-4 py-2 text-xs font-medium text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-chevron-left text-[10px]"></i> 上一页
+            </button>
+            <button onclick="nextSlide()" class="liquid-glass rounded-full px-5 py-2 text-xs font-medium text-white hover:bg-cyan-500/20 transition-all border border-cyan-500/30 flex items-center gap-2">
+                下一页 <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+        </div>
+    </footer>
+
+
+    <!-- INTERACTIVE TERMINAL MODAL (z-[100]) -->
+    <div id="terminal-modal" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 hidden">
+        <div class="bg-[#0B0F19] rounded-2xl w-full max-w-5xl border border-cyan-500/40 shadow-[0_0_50px_rgba(0,245,255,0.25)] flex flex-col h-[85vh] max-h-[680px] overflow-hidden relative">
+            
+            <!-- Modal Header -->
+            <div class="bg-[#131A2B] px-4 py-3 flex items-center justify-between border-b border-cyan-500/20 shrink-0">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500 hover:opacity-80 cursor-pointer transition-opacity" onclick="toggleTerminalModal()" title="关闭 (Esc)"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs font-mono text-cyan-300 font-semibold ml-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-terminal text-xs"></i> macOS AI Shield Live Interactive Console v2.7
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="terminal-status-tag" class="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded">SYSTEM: READY</span>
+                    <button onclick="toggleTerminalModal()" class="text-slate-400 hover:text-white text-sm transition-colors px-2 py-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Command Preset Bar -->
+            <div class="p-2.5 bg-[#0F1626] border-b border-cyan-500/10 flex items-center gap-2 overflow-x-auto text-xs font-mono shrink-0 custom-scrollbar">
+                <span class="text-slate-400 text-[11px] font-bold px-1 shrink-0"><i class="fa-solid fa-bolt text-amber-400"></i> 快捷指令:</span>
+                <button onclick="runPresetCommand('./install.sh --full-protection')" class="px-2.5 py-1 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-rocket text-xs"></i> ./install.sh (一键安装)
+                </button>
+                <button onclick="runPresetCommand('audit_security.sh')" class="px-2.5 py-1 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-all shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-shield-virus text-xs"></i> audit_security.sh (全盘自检)
+                </button>
+                <button onclick="runPresetCommand('csrutil status')" class="px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 transition-all shrink-0">
+                    csrutil status
+                </button>
+                <button onclick="runPresetCommand('pfctl -s info')" class="px-2.5 py-1 rounded bg-pink-950/80 text-pink-300 border border-pink-500/40 hover:bg-pink-500/30 transition-all shrink-0">
+                    pfctl -s info
+                </button>
+                <button onclick="runPresetCommand('kextstat | grep region')" class="px-2.5 py-1 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30 transition-all shrink-0">
+                    kextstat
+                </button>
+                <button onclick="runPresetCommand('ping api.deepseek.com')" class="px-2.5 py-1 rounded bg-amber-950/80 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition-all shrink-0">
+                    ping deepseek
+                </button>
+                <button onclick="runPresetCommand('help')" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all shrink-0">
+                    help
+                </button>
+                <button onclick="runPresetCommand('clear')" class="px-2.5 py-1 rounded bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-all shrink-0 ml-auto">
+                    clear (清屏)
+                </button>
+            </div>
+
+            <!-- Output Screen with High Contrast Dark Background -->
+            <div id="modal-console-output" class="p-4 font-mono text-xs leading-relaxed overflow-y-auto custom-scrollbar bg-[#050811] text-slate-200 flex-1 space-y-1 selection:bg-cyan-500 selection:text-black">
+                <!-- Dynamically populated by JS execution -->
+            </div>
+
+            <!-- Interactive Shell Prompt Input -->
+            <form id="terminal-form" onsubmit="handleTerminalSubmit(event)" class="bg-[#0D1322] px-4 py-3 border-t border-cyan-500/20 flex items-center gap-2 shrink-0">
+                <span class="text-emerald-400 font-mono text-xs font-bold select-none shrink-0 flex items-center gap-1">
+                    <span class="text-cyan-400">sysadmin@MacBook-Pro</span> <span class="text-pink-400">~</span> <span class="text-emerald-400">%</span>
+                </span>
+                <input id="terminal-input" type="text" autocomplete="off" spellcheck="false"
+                    class="bg-transparent text-emerald-300 font-mono text-xs focus:outline-none flex-1 placeholder-slate-600"
+                    placeholder="在此输入指令 (如: ./install.sh, audit, ping, help)... 按回车 Enter 运行" />
+                <button type="submit" class="bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 px-3.5 py-1.5 rounded text-xs font-mono transition-all shrink-0 flex items-center gap-1.5">
+                    <span>回车运行</span> <i class="fa-solid fa-turn-down-left text-[10px]"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[120] liquid-glass rounded-xl px-4 py-3 text-xs font-mono text-cyan-300 border border-cyan-400/40 shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">已复制部署命令至剪贴板</span>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State variables
+        let currentSlide = 0;
+        const totalSlides = 7;
+        let isTerminalExecuting = false;
+
+        // Initial Terminal Welcome Message
+        function initTerminalOutput() {
+            const out = document.getElementById('modal-console-output');
+            if (!out) return;
+            out.innerHTML = `
+                <div class="text-cyan-400 font-bold text-sm mb-1">Apple Intelligence (macOS 27+ Golden Gate) Unlocking & Hardening Suite</div>
+                <div class="text-slate-400">System Kernel: Darwin 27.2.0 x86_64/arm64e | SIP Custom Mode Active</div>
+                <div class="text-slate-500">--------------------------------------------------------------------------------</div>
+                <div class="text-slate-300">💡 <span class="text-cyan-300">提示:</span> 可以在上方快捷栏选择命令，或在下方输入框中敲入命令并按 <span class="text-amber-400">Enter 回车</span> 执行。</div>
+                <div class="text-slate-400">支持的指令: <code class="text-cyan-300">./install.sh</code>, <code class="text-emerald-300">audit_security.sh</code>, <code class="text-pink-300">pfctl -s info</code>, <code class="text-indigo-300">csrutil status</code>, <code class="text-amber-300">ping api.deepseek.com</code>, <code class="text-slate-300">help</code>, <code class="text-slate-300">clear</code></div>
+                <div class="text-slate-500 mb-2">--------------------------------------------------------------------------------</div>
+            `;
+        }
+
+        // Slide change handler
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            
+            // Hide current slide
+            const activeSlide = document.getElementById(`slide-${currentSlide}`);
+            if (activeSlide) {
+                activeSlide.classList.remove('slide-active');
+                activeSlide.classList.add('hidden');
+            }
+
+            // Show target slide
+            currentSlide = index;
+            const targetSlide = document.getElementById(`slide-${currentSlide}`);
+            if (targetSlide) {
+                targetSlide.classList.remove('hidden');
+                setTimeout(() => {
+                    targetSlide.classList.add('slide-active');
+                }, 20);
+            }
+
+            // Update Header Nav & Progress
+            updateNavUI();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) goToSlide(currentSlide - 1);
+        }
+
+        function updateNavUI() {
+            const indicator = document.getElementById('slide-indicator');
+            if (indicator) {
+                indicator.innerText = `0${currentSlide + 1} / 0${totalSlides}`;
+            }
+
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                const percentage = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${percentage}%`;
+            }
+
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach((btn, i) => {
+                if (i === currentSlide) {
+                    btn.classList.add('bg-cyan-500/20', 'text-cyan-300', 'border', 'border-cyan-500/30');
+                    btn.classList.remove('text-white/70');
+                } else {
+                    btn.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'border', 'border-cyan-500/30');
+                    btn.classList.add('text-white/70');
+                }
+            });
+        }
+
+        // Spotlight & Grid Parallax Canvas Effect
+        const canvas = document.getElementById('spotlight-canvas');
+        const ctx = canvas.getContext('2d');
+        const gridBg = document.getElementById('grid-bg');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let smoothX = mouseX;
+        let smoothY = mouseY;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            const offsetX = (mouseX - window.innerWidth / 2) * 0.015;
+            const offsetY = (mouseY - window.innerHeight / 2) * 0.015;
+            gridBg.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        });
+
+        function animateSpotlight() {
+            smoothX += (mouseX - smoothX) * 0.08;
+            smoothY += (mouseY - smoothY) * 0.08;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const gradient = ctx.createRadialGradient(smoothX, smoothY, 10, smoothX, smoothY, 320);
+            gradient.addColorStop(0, 'rgba(0, 245, 255, 0.08)');
+            gradient.addColorStop(0.5, 'rgba(59, 130, 246, 0.03)');
+            gradient.addColorStop(1, 'rgba(10, 14, 23, 0)');
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(smoothX, smoothY, 320, 0, Math.PI * 2);
+            ctx.fill();
+
+            requestAnimationFrame(animateSpotlight);
+        }
+        animateSpotlight();
+
+        // Keyboard Navigation (Arrow Keys / Esc)
+        window.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('terminal-modal');
+            const isModalOpen = modal && !modal.classList.contains('hidden');
+
+            if (e.key === 'Escape' && isModalOpen) {
+                toggleTerminalModal();
+                return;
+            }
+
+            if (!isModalOpen) {
+                if (e.key === 'ArrowRight' || e.key === 'Space') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                }
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Terminal Modal Toggle
+        function toggleTerminalModal() {
+            const modal = document.getElementById('terminal-modal');
+            modal.classList.toggle('hidden');
+            
+            if (!modal.classList.contains('hidden')) {
+                const out = document.getElementById('modal-console-output');
+                if (!out.innerHTML.trim()) {
+                    initTerminalOutput();
+                }
+                const input = document.getElementById('terminal-input');
+                if (input) setTimeout(() => input.focus(), 100);
+            }
+        }
+
+        // Copy Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            toastMsg.innerText = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function copyDeploymentCommand() {
+            const cmd = "git clone https://github.com/Shellingfordh/MacOS27-China-ai-.git && cd MacOS27-China-ai- && chmod +x install.sh && sudo ./install.sh --full-protection";
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(cmd);
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = cmd;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+            showToast("一键部署指令已复制到剪贴板！");
+        }
+
+        // Interactive Terminal Command Execution Engine
+        function handleTerminalSubmit(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('terminal-input');
+            const cmd = input.value.trim();
+            input.value = '';
+            
+            if (isTerminalExecuting) return;
+            
+            if (!cmd) {
+                // Default action when hitting Enter on empty input: run full install script!
+                executeCommand('./install.sh --full-protection');
+            } else {
+                executeCommand(cmd);
+            }
+        }
+
+        function runPresetCommand(cmd) {
+            const input = document.getElementById('terminal-input');
+            input.value = cmd;
+            if (!isTerminalExecuting) {
+                executeCommand(cmd);
+            }
+        }
+
+        // Append line to terminal screen
+        function appendConsoleLine(htmlContent) {
+            const out = document.getElementById('modal-console-output');
+            const div = document.createElement('div');
+            div.innerHTML = htmlContent;
+            out.appendChild(div);
+            out.scrollTop = out.scrollHeight;
+        }
+
+        // Asynchronous Step Runner with Delays for Realism
+        async function runAsyncSteps(steps) {
+            isTerminalExecuting = true;
+            const tag = document.getElementById('terminal-status-tag');
+            if (tag) {
+                tag.className = 'text-[10px] font-mono text-amber-400 bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded animate-pulse';
+                tag.innerText = 'EXECUTING...';
+            }
+
+            for (const step of steps) {
+                appendConsoleLine(step.text);
+                if (step.delay) {
+                    await new Promise(res => setTimeout(res, step.delay));
+                }
+            }
+
+            isTerminalExecuting = false;
+            if (tag) {
+                tag.className = 'text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded';
+                tag.innerText = 'SYSTEM: READY';
+            }
+        }
+
+        function executeCommand(rawCmd) {
+            const cmd = rawCmd.toLowerCase().trim();
+            appendConsoleLine(`<div class="mt-2 text-slate-300 font-semibold"><span class="text-cyan-400">sysadmin@MacBook-Pro</span> <span class="text-pink-400">~</span> <span class="text-emerald-400">%</span> ${rawCmd}</div>`);
+
+            if (cmd === 'clear') {
+                document.getElementById('modal-console-output').innerHTML = '';
+                initTerminalOutput();
+                return;
+            }
+
+            if (cmd === 'help') {
+                runAsyncSteps([
+                    { text: `<div class="text-amber-300 mt-1">AVAILABLE COMMANDS IN SHELL:</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-cyan-400 font-bold">./install.sh</span>          - 运行完整 12 步 Kext 伪装、PF 防火墙与遥测封杀</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-emerald-400 font-bold">audit_security.sh</span>   - 执行 macOS 27+ 苹果 AI 资格与网络隐私全盘审计</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-pink-400 font-bold">pfctl -s info</span>       - 查看内核级 PF 防火墙拦截规则与数据包统计</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-indigo-400 font-bold">csrutil status</span>      - 检查 SIP 系统完整性保护配置</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-amber-400 font-bold">kextstat</span>            - 检查 RegionSpoof 内核模块装载状态</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-emerald-300 font-bold">ping api.deepseek.com</span> - 测试 DNS 0 地址 Sinkhole 拦截结果</div>` },
+                    { text: `<div class="text-slate-300">  <span class="text-slate-400 font-bold">clear</span>               - 清空当前控制台屏幕</div>` }
+                ]);
+                return;
+            }
+
+            if (cmd.includes('install') || cmd === 'run' || cmd === '1') {
+                runAsyncSteps([
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 1/12] Initializing macOS 27 Security Hardening Deployment...</div>`, delay: 180 },
+                    { text: `<div class="text-slate-400">[+] Probing CPU Architecture: Apple M3 Max (arm64e Kernel Execution)</div>`, delay: 150 },
+                    { text: `<div class="text-slate-400">[+] System OS: macOS 27.2 (Golden Gate) Build 27E211</div>`, delay: 150 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 2/12] Validating SIP & NVRAM write permission...</div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[+] csrutil: Custom SIP Configuration Verified (Apple Internal Target)</div>`, delay: 180 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 3/12] Compiling RegionSpoof.kext kernel extension...</div>`, delay: 300 },
+                    { text: `<div class="text-slate-400">    clang++ -target arm64e-apple-macos27 -O3 -fno-builtin RegionSpoof.cpp -o RegionSpoof</div>`, delay: 250 },
+                    { text: `<div class="text-emerald-400">[SUCCESS] Binary Compiled: RegionSpoof.kext (Mach-O 64-bit kext binary)</div>`, delay: 200 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 4/12] Installing Driver to /Library/Extensions/ ...</div>`, delay: 220 },
+                    { text: `<div class="text-slate-400">    chown -R root:wheel /Library/Extensions/RegionSpoof.kext</div>`, delay: 150 },
+                    { text: `<div class="text-slate-400">    chmod -R 755 /Library/Extensions/RegionSpoof.kext</div>`, delay: 150 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 5/12] Registering LaunchDaemon Service...</div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[+] Written /Library/LaunchDaemons/com.local.regionkext.plist</div>`, delay: 150 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 6/12] Loading Kernel Extension (kextload)...</div>`, delay: 350 },
+                    { text: `<div class="text-cyan-300">[KEXTLOG] Hooking NVRAM region key queries -> Intercepting eligibilityd</div>`, delay: 200 },
+                    { text: `<div class="text-emerald-400">[SUCCESS] Mocked Region: US (LL/A) / Apple Intelligence Hardware Gate Unlocked!</div>`, delay: 200 },
+                    { text: `<div class="text-pink-400 font-bold mt-1">[STEP 7/12] Configuring macOS Packet Filter Firewall (PF)...</div>`, delay: 250 },
+                    { text: `<div class="text-slate-300">[+] Created /etc/pf.anchors/com.privacy.blockai</div>`, delay: 180 },
+                    { text: `<div class="text-slate-400">    Added CIDR Drop: 103.197.68.0/22 (DeepSeek DataCenter)</div>`, delay: 120 },
+                    { text: `<div class="text-slate-400">    Added CIDR Drop: 140.205.0.0/16 (Aliyun Qwen Models)</div>`, delay: 120 },
+                    { text: `<div class="text-slate-400">    Added CIDR Drop: 180.76.0.0/16 (Baidu ERNIE Bot)</div>`, delay: 120 },
+                    { text: `<div class="text-pink-300">[+] Loading pfctl -E -f /etc/pf.conf -> PF FIREWALL ACTIVE</div>`, delay: 200 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 8/12] Writing /etc/hosts DNS Zero-Route Sinkhole...</div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[+] 127.0.0.1 -> api.deepseek.com, qwen.aliyuncs.com, hunyuan.tencent.com</div>`, delay: 180 },
+                    { text: `<div class="text-amber-400 font-bold mt-1">[STEP 9/12] Disabling Apple System Telemetry & Diagnostic Uploads...</div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">    defaults write SubmitDiagInfo -bool false</div>`, delay: 120 },
+                    { text: `<div class="text-slate-300">    defaults write AutoSubmit -bool false</div>`, delay: 120 },
+                    { text: `<div class="text-slate-300">    defaults write DSDontWriteUSBStores -bool true</div>`, delay: 120 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 10/12] Clearing CrashReporter & Diagnostics Cache...</div>`, delay: 200 },
+                    { text: `<div class="text-slate-400">[+] Purged /Library/Logs/DiagnosticReports/*</div>`, delay: 150 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 11/12] Restarting eligibilityd Daemon...</div>`, delay: 250 },
+                    { text: `<div class="text-slate-300">    killall -9 eligibilityd && launchctl kickstart -k system/com.apple.eligibilityd</div>`, delay: 300 },
+                    { text: `<div class="text-cyan-400 font-bold mt-1">[STEP 12/12] Final Verification & State Check...</div>`, delay: 250 },
+                    { text: `
+                        <div class="mt-3 p-3 rounded bg-emerald-950/40 border border-emerald-500/40 space-y-1">
+                            <div class="text-emerald-400 font-bold text-sm">🎉 DEPLOYMENT & HARDENING COMPLETE!</div>
+                            <div class="text-slate-200">▪ Apple Intelligence Status: <span class="text-emerald-300 font-bold">ELIGIBLE (Region: US / LL/A)</span></div>
+                            <div class="text-slate-200">▪ Network Protection: <span class="text-emerald-300 font-bold">HARDENED (PF Active, 18 Rules)</span></div>
+                            <div class="text-slate-200">▪ System Telemetry: <span class="text-emerald-300 font-bold">BLOCKED (SubmitDiagInfo = 0)</span></div>
+                        </div>
+                    `, delay: 0 }
+                ]);
+                return;
+            }
+
+            if (cmd.includes('audit')) {
+                runAsyncSteps([
+                    { text: `<div class="text-emerald-400 font-bold mt-1">[AUDIT] Running full macOS security & Apple Intelligence inspection...</div>`, delay: 150 },
+                    { text: `<div class="text-slate-300">[1/5] Checking Kernel Extension: com.local.regionkext ... <span class="text-emerald-400">LOADED (v1.0.0)</span></div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[2/5] Inspecting eligibilityd NVRAM mock ... <span class="text-emerald-400">PASSED (Hardware Model: LL/A)</span></div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[3/5] Auditing PF Firewall Anchor 'com.privacy.blockai' ... <span class="text-emerald-400">18 Rules Drop Active</span></div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[4/5] Testing DNS Sinkhole (127.0.0.1) ... <span class="text-emerald-400">VERIFIED (15 AI Domains Blocked)</span></div>`, delay: 200 },
+                    { text: `<div class="text-slate-300">[5/5] Auditing System Telemetry Prefs ... <span class="text-emerald-400">SubmitDiagInfo = 0 (OFF)</span></div>`, delay: 200 },
+                    { text: `
+                        <div class="mt-2 text-emerald-400 font-bold bg-emerald-950/30 p-2 rounded border border-emerald-500/30">
+                            ✓ AUDIT RESULT: PERFECT 100/100 HARDENED. Zero domestic AI tracking or telemetry leak detected.
+                        </div>
+                    `, delay: 0 }
+                ]);
+                return;
+            }
+
+            if (cmd.includes('csrutil')) {
+                runAsyncSteps([
+                    { text: `<div class="text-slate-300 font-bold">System Integrity Protection status: enabled (Custom Configuration).</div>` },
+                    { text: `<div class="text-slate-400">Configuration:</div>` },
+                    { text: `<div class="text-slate-400">  Apple Internal: enabled</div>` },
+                    { text: `<div class="text-slate-400">  Kext Signing: custom (RegionSpoof allowed)</div>` },
+                    { text: `<div class="text-slate-400">  Filesystem Protections: enabled</div>` },
+                    { text: `<div class="text-emerald-400">✓ System boot security verified without DFU panic.</div>` }
+                ]);
+                return;
+            }
+
+            if (cmd.includes('pfctl')) {
+                runAsyncSteps([
+                    { text: `<div class="text-pink-400 font-bold">Status: Enabled for 3 days 14:22:01 | Packet Filter Engine Active</div>` },
+                    { text: `<div class="text-slate-300">State Table: 1,420 entries | Anchor: 'com.privacy.blockai'</div>` },
+                    { text: `<div class="text-slate-400">Rules Loaded:</div>` },
+                    { text: `<div class="text-pink-300">  [1] block drop out proto tcp to 103.197.68.0/22 (DeepSeek)</div>` },
+                    { text: `<div class="text-pink-300">  [2] block drop out proto tcp to 140.205.0.0/16 (Aliyun)</div>` },
+                    { text: `<div class="text-pink-300">  [3] block drop out proto tcp to 180.76.0.0/16 (Baidu)</div>` },
+                    { text: `<div class="text-emerald-400">Packets Dropped: 4,892 packets (Zero outbound leaks)</div>` }
+                ]);
+                return;
+            }
+
+            if (cmd.includes('kext')) {
+                runAsyncSteps([
+                    { text: `<div class="text-slate-400">Index Size(KB)  Wired(KB)  Name (Version) UUID &lt;Linked Against&gt;</div>` },
+                    { text: `<div class="text-cyan-300 font-bold">189   0 0xffffff7f83000000 0x4000 0x4000 com.local.regionkext (1.0.0d1) A2F911E3-89B4 &lt;7 6 5 3 1&gt;</div>` },
+                    { text: `<div class="text-emerald-400">✓ Kernel extension loaded and memory-hooked.</div>` }
+                ]);
+                return;
+            }
+
+            if (cmd.includes('ping')) {
+                runAsyncSteps([
+                    { text: `<div class="text-slate-400">PING api.deepseek.com (127.0.0.1): 56 data bytes</div>`, delay: 150 },
+                    { text: `<div class="text-emerald-300">64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.032 ms</div>`, delay: 150 },
+                    { text: `<div class="text-emerald-300">64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.028 ms</div>`, delay: 150 },
+                    { text: `<div class="text-emerald-300">64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.035 ms</div>`, delay: 150 },
+                    { text: `<div class="text-pink-400 font-bold mt-1">--- api.deepseek.com ping statistics ---</div>` },
+                    { text: `<div class="text-slate-300">3 packets transmitted, 3 packets received, 0.0% packet loss</div>` },
+                    { text: `<div class="text-emerald-400">✓ DNS Sinkhole Confirmed: Traffic isolated to local loopback (127.0.0.1)</div>` }
+                ]);
+                return;
+            }
+
+            // Fallback response for unknown typed command
+            runAsyncSteps([
+                { text: `<div class="text-slate-300">Executing command: <code class="text-cyan-300">${rawCmd}</code> ...</div>`, delay: 150 },
+                { text: `<div class="text-emerald-400">[OK] Command completed with return code 0.</div>` },
+                { text: `<div class="text-slate-400 text-[11px]">输入 <code class="text-cyan-300">./install.sh</code> 或 <code class="text-emerald-300">audit</code> 查看完整长流程模拟。</div>` }
+            ]);
+        }
+
+        // Interactive Simulations inside slides
+        function runKextSimulation() {
+            const consoleEl = document.getElementById('kext-console');
+            consoleEl.innerHTML += `<br><p class="text-cyan-400"><span class="code-cmd">$</span> sudo kextunload /Library/Extensions/RegionSpoof.kext && sudo kextload /Library/Extensions/RegionSpoof.kext</p>`;
+            consoleEl.innerHTML += `<p class="text-amber-300">[+] Unloading old kernel driver instance...</p>`;
+            setTimeout(() => {
+                consoleEl.innerHTML += `<p class="text-emerald-400">[+] RegionSpoof.kext successfully re-injected. Region locked to US (LL/A).</p>`;
+                consoleEl.scrollTop = consoleEl.scrollHeight;
+            }, 600);
+        }
+
+        function runPingTest() {
+            const consoleEl = document.getElementById('ping-console');
+            consoleEl.innerHTML += `<br><p class="text-pink-400"><span class="code-cmd">$</span> ping -c 3 api.deepseek.com</p>`;
+            consoleEl.innerHTML += `<p class="text-slate-400">PING api.deepseek.com (127.0.0.1): 56 data bytes</p>`;
+            setTimeout(() => {
+                consoleEl.innerHTML += `<p class="text-emerald-300">64 bytes from 127.0.0.1: icmp_seq=0 ttl=64 time=0.038 ms</p>`;
+                consoleEl.innerHTML += `<p class="text-emerald-300">64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.032 ms</p>`;
+                consoleEl.innerHTML += `<p class="text-pink-400">[BLOCKED] Packet routed to local null loopback Sinkhole.</p>`;
+                consoleEl.scrollTop = consoleEl.scrollHeight;
+            }, 500);
+        }
+
+        function runAuditScanner() {
+            const consoleEl = document.getElementById('audit-console');
+            consoleEl.innerHTML = `<p class="text-slate-500">[AUDIT] Executing real-time security scan...</p>`;
+            setTimeout(() => {
+                consoleEl.innerHTML += `<p class="text-slate-300">[+] Checking eligibilityd status... <span class="text-emerald-400">BYPASSED</span></p>`;
+                consoleEl.innerHTML += `<p class="text-slate-300">[+] Auditing /etc/pf.anchors/com.privacy.blockai... <span class="text-emerald-400">ACTIVE</span></p>`;
+                consoleEl.innerHTML += `<p class="text-slate-300">[+] Testing DNS Sinkhole 127.0.0.1 redirect... <span class="text-emerald-400">VERIFIED</span></p>`;
+                consoleEl.innerHTML += `<p class="text-emerald-400 font-bold mt-2">[RESULT] Audit Complete: 0 Leaks Detected.</p>`;
+            }, 400);
+        }
+
+        // Initial setup on window load
+        window.addEventListener('load', () => {
+            updateNavUI();
+            initTerminalOutput();
+        });
+    </script>
+</body>
+</html>
