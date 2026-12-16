@@ -167,6 +167,32 @@
 127.0.0.1 cmicrwx.cn
 127.0.0.1 cmic.site
 
+# 4d. enterprise SWG / VPN-agent / install-stat edges (client callbacks only)
+127.0.0.1 sangfor.com.cn
+127.0.0.1 www.sangfor.com.cn
+127.0.0.1 sangfor.com
+127.0.0.1 atrust.sangfor.com.cn
+127.0.0.1 qianxin.com
+127.0.0.1 www.qianxin.com
+127.0.0.1 qax.com
+127.0.0.1 www.qax.com
+127.0.0.1 topsec.com.cn
+127.0.0.1 venustech.com.cn
+127.0.0.1 nsfocus.com
+127.0.0.1 nsfocusglobal.com
+127.0.0.1 dbappsecurity.com.cn
+127.0.0.1 netentsec.com
+127.0.0.1 leadsec.com.cn
+127.0.0.1 deepinstall.com
+127.0.0.1 api2.deepinstall.com
+127.0.0.1 stat2.deepinstall.com
+127.0.0.1 opinstallinit.com
+127.0.0.1 api2.opinstallinit.com
+127.0.0.1 stat2.opinstallinit.com
+127.0.0.1 app-analytics-services.com
+127.0.0.1 app-analytics-services-att.com
+127.0.0.1 app-ads-services.com
+
 # 5. 华为 & 鸿蒙生态终端反诈、安全风控、盘古大模型与行为审计
 127.0.0.1 metrics.data.hicloud.com
 127.0.0.1 logservice.hicloud.com
