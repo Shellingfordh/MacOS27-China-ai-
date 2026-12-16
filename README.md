@@ -27,6 +27,10 @@ Transparency builds trust. Restrictions invite resistance.
 | DashScope / 通义 / DeepSeek / 混元 / 豆包 | 已覆盖 | 旧规则保留并加强 |
 | 月之暗面 / 智谱 / MiniMax / 阶跃 / 小米 / 硅基流动 / 百川 | **已补** | 常见国内 API |
 | 云上贵州 `*.apple.com.cn` / `*.gccloud.com` | 已覆盖 | iCloud China 相关 |
+| 边缘合规 / 上报相关域名（含地方别名） | **已补** | 见 `config/hosts.block` 与 Clash 对应段 |
+| 运营商 CPE / ACS-RMS 相关出站 | **已补** | 客户端侧；关不掉网关侧审计 |
+| 企业 SWG / VPN Agent / 安装统计回传 | **已补** | 如深信服 / 奇安信 / deepinstall 等客户端回调 |
+| Ultimate CDN / 云厂商整域（如 `alicdn.com`） | 已收录 | **会误伤**依赖这些 CDN 的国内站直连；见下方影响说明 |
 | 端侧模型下载与本地推理 | **网络规则掐不断** | 请在「Apple 智能与 Siri」关闭 |
 
 官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
@@ -42,6 +46,10 @@ Transparency builds trust. Restrictions invite resistance.
 | DashScope / Tongyi / DeepSeek / Hunyuan / Doubao | Covered | Legacy rules kept and strengthened |
 | Moonshot / Zhipu / MiniMax / StepFun / Xiaomi / SiliconFlow / Baichuan | **Added** | Common domestic APIs |
 | Guizhou iCloud China `*.apple.com.cn` / `*.gccloud.com` | Covered | China iCloud-related endpoints |
+| Edge compliance / reporting domains (incl. regional aliases) | **Added** | See `config/hosts.block` and matching Clash section |
+| Carrier CPE / ACS-RMS related egress | **Added** | Client-side only; cannot disable gateway-side audit |
+| Enterprise SWG / VPN agent / install-stat callbacks | **Added** | e.g. Sangfor / Qianxin / deepinstall client callbacks |
+| Ultimate whole-domain CDN / cloud pins (e.g. `alicdn.com`) | Included | **Can break** domestic sites that need those CDNs on direct path; see impact notes |
 | On-device model download & local inference | **Not blockable by network rules** | Turn off Apple Intelligence in Settings |
 
 Official references: [How to get Apple Intelligence in China](https://support.apple.com/en-us/127035) · [Newsroom 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
@@ -65,7 +73,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults |
 | `scripts/uninstall.sh` | 卸载本仓库写入的部分并保留备份 |
 
-代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；升级后一般不用重做。本机操作对照见 `LOCAL.md`。
+代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；升级后一般不用重做。本机操作对照见 `LOCAL.md`。上网与 VPN 边界见 [`rules/IMPACT.md`](rules/IMPACT.md)。
 
 系统小版本 OTA 后，`/etc/hosts` 和 `/etc/pf.conf` 可能被洗掉，再跑一次：
 
@@ -91,7 +99,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | Audit hosts, PF, LaunchDaemon, defaults |
 | `scripts/uninstall.sh` | Remove what this repo wrote, keep backups |
 
-For the proxy path, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. Machine-local notes are in `LOCAL.md`.
+For the proxy path, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. Machine-local notes are in `LOCAL.md`. Impact on browsing / VPN: [`rules/IMPACT.md`](rules/IMPACT.md).
 
 After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
 
@@ -99,6 +107,36 @@ After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
 sudo ./scripts/install.sh
 sudo ./scripts/status.sh
 ```
+
+---
+
+## 上网、梯子与 GitHub（影响边界）
+
+完整说明见 [`rules/IMPACT.md`](rules/IMPACT.md)。摘要：
+
+| 点 | 说明 |
+|---|---|
+| 拦什么 | 本机主动连出的 AI / 资格审查 / CPE / 企业 Agent 等域名 |
+| 拦不住什么 | 公司 WiFi / 出口网关审计；梯子**服务端**留存 |
+| VPN / Clash | `com.privacy.shield` **只放行** `lo0` / `127.0.0.1`，避免黑掉本机 SOCKS；可多开、手动切换梯子 |
+| Ultimate CDN | hosts 里整域 `alicdn.com` 等会让**直连**国内站异常；开梯子 Fake-IP 时多数页面由代理接管 |
+| Clash 宽关键字 | `DOMAIN-KEYWORD,baidu/alicdn/tencent` 原样 `REJECT` 会误伤正常站；按需裁剪或只贴核心段 |
+| GitHub | 推送建议走当前梯子 SOCKS，例如 `ALL_PROXY=socks5h://127.0.0.1:10808 git push`（端口以你客户端为准） |
+| 梯子控制面 | 订阅 / 控制域名不要写进 hosts 屏蔽列表，否则客户端会挂 |
+
+## Browsing, VPN, and GitHub (impact boundary)
+
+Full notes: [`rules/IMPACT.md`](rules/IMPACT.md). Summary:
+
+| Point | Notes |
+|---|---|
+| What we block | Domains this Mac actively dials for AI / eligibility / CPE / enterprise agents |
+| What we cannot | Company Wi‑Fi / gateway audit; **server-side** retention by a VPN provider |
+| VPN / Clash | `com.privacy.shield` only **passes** `lo0` / `127.0.0.1`, so local SOCKS ports stay alive; multiple clients / manual switching OK |
+| Ultimate CDN pins | Whole-domain hosts like `alicdn.com` can break **direct** domestic sites; with VPN Fake-IP, most pages are handled by the proxy |
+| Wide Clash keywords | Pasting `DOMAIN-KEYWORD,baidu/alicdn/tencent` as `REJECT` can break normal sites; trim or import only the core sections |
+| GitHub | Prefer your VPN SOCKS for push, e.g. `ALL_PROXY=socks5h://127.0.0.1:10808 git push` (use your client’s port) |
+| VPN control plane | Do not add the app’s subscription / control domains to hosts, or the client will break |
 
 ---
 
@@ -169,8 +207,12 @@ When performing system upgrades or minor updates (for example, from **macOS 27.0
 ### 方案 A：利用代理软件（Clash / Surge）实施全域拦截【最推荐・抗升级】
 将以下规则直接复制到你的 **Clash** 或 **Surge** 自定义配置文件的 `[Rule]` 或 `rules:` 最顶部。此方案在系统小版本升级后依然有效。
 
+**注意**：下方含 `DOMAIN-KEYWORD,baidu/alicdn/tencent` 等宽规则，原样全贴会误伤大量正常站。日常建议优先贴「资格审查 / 千问 / CPE / enterprise」段；宽 CDN 关键字按需裁剪。详见 [`rules/IMPACT.md`](rules/IMPACT.md)。
+
 ### Plan A: Use proxy apps (Clash / Surge) for system-wide blocking [Recommended · Upgrade-resistant]
 Copy the following rules directly to the top of your custom configuration's `[Rule]` or `rules:` in **Clash** or **Surge**. This approach remains effective after minor system updates.
+
+**Note**: The block below includes wide keywords such as `DOMAIN-KEYWORD,baidu/alicdn/tencent`. Pasting everything as `REJECT` can break many normal sites. Prefer the eligibility / Qwen / CPE / enterprise sections day-to-day; trim wide CDN keywords as needed. See [`rules/IMPACT.md`](rules/IMPACT.md).
 
 完整规则以仓库文件为准（含国行千问网关与新厂商）：[`rules/clash.rules.txt`](rules/clash.rules.txt)
 

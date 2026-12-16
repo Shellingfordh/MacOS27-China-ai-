@@ -26,7 +26,7 @@ Apple 已于 **2026-12-15** 随 iOS / iPadOS / macOS **27.3** 在中国大陆正
    按厂商机房网段丢弃出站 TCP。
 
 3. **PF 锚点 `com.privacy.shield`**  
-   用 `privacy_shield` 表按域名阻断；开机由 LaunchDaemon 动态加载。
+   只 `pass` 本机回环（`lo0` / `127.0.0.1`），避免黑掉梯子 SOCKS；域名拦截交给 hosts / Clash。开机由 LaunchDaemon 加载。
 
 4. **`/Library/LaunchDaemons/com.privacy.shield.plist`**  
    开机后加载 privacy 锚点。旧版把 `bash -c '... && ...'` 写进 plist，别的工具解析时容易踩 `&`；仓库现改成独立脚本。

@@ -19,6 +19,13 @@
 - 若把 `rules/clash.rules.txt` 里较宽的 `DOMAIN-KEYWORD,baidu/tencent/alicdn` **原样贴进** Clash 并 `REJECT`：代理模式下也会误伤大量正常站。需要时请只导入与你目标相关的段，或把这些宽规则改成更窄的 `DOMAIN-SUFFIX`。
 - 运营商门户（`10086` / `10010` / `189` / `10099`）被故意屏蔽：不影响一般上网，但会影响办理业务页面。
 
+## GitHub
+
+- 推送请走当前梯子 SOCKS（例如龙虾常见 `127.0.0.1:10808`）：  
+  `ALL_PROXY=socks5h://127.0.0.1:10808 git push`
+- 不要把 `github.com` 永久写进 `/etc/hosts`；临时钉 IP 容易和 TLS/节点路径打架。
+- 梯子控制面域名（订阅 / API）不要加入屏蔽列表。
+
 ## 建议用法
 
 1. 继续开梯子上网；本仓库规则用于挡资格审查、模型扩展、CPE/企业 Agent 回传。  
