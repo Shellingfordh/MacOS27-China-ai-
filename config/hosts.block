@@ -1,0 +1,95 @@
+# [Anti-Censorship-Shield] FULL PRIVACY SHIELD (ULTIMATE)
+# ========================================================
+
+# 1. Apple Intelligence 资格审查与特供版机制
+127.0.0.1 eligibility.apple.com
+127.0.0.1 eligibilityd.apple.com
+
+# 2. 云上贵州 (iCloud China) 核心审计与数据提报
+127.0.0.1 configuration.apple.com.cn
+127.0.0.1 identity.apple.com.cn
+127.0.0.1 static.gccloud.com
+127.0.0.1 sso.gccloud.com
+127.0.0.1 secure.gccloud.com
+
+# 3. 国内大模型核心 API (DeepSeek/阿里/百度/腾讯/字节)
+127.0.0.1 api.deepseek.com
+127.0.0.1 deepseek.com
+127.0.0.1 tongyi.ai
+127.0.0.1 qwen.ai
+127.0.0.1 yiyan.baidu.com
+127.0.0.1 bcebos.com
+127.0.0.1 hunyuan.tencent.com
+127.0.0.1 cloud.tencent.com
+127.0.0.1 doubao.com
+127.0.0.1 volces.com
+
+# 4. 国家反诈中心、合规审计与本地情报提报网关
+127.0.0.1 fzapp.gajg.gov.cn
+127.0.0.1 96110.gov.cn
+127.0.0.1 mfa.gov.cn
+127.0.0.1 cyberpolice.cn
+127.0.0.1 webthreat.gov.cn
+
+# 5. 华为 & 鸿蒙生态终端反诈、安全风控、盘古大模型与行为审计
+127.0.0.1 metrics.data.hicloud.com
+127.0.0.1 logservice.hicloud.com
+127.0.0.1 safetydetect.hicloud.com
+127.0.0.1 pangu.huaweicloud.com
+127.0.0.1 tracking.huawei.com
+127.0.0.1 logservice.vmall.com
+127.0.0.1 huawei.com
+127.0.0.1 huaweicloud.com
+127.0.0.1 hicloud.com
+127.0.0.1 vmall.com
+127.0.0.1 consumer.huawei.com
+
+# 6. 国内安全实验室与云查杀数据上报 (360/腾讯/火绒/安天/阿里)
+127.0.0.1 360safe.com
+127.0.0.1 qihu.com
+127.0.0.1 360.cn
+127.0.0.1 ksoft.360.cn
+127.0.0.1 srf.360.cn
+127.0.0.1 cloudscan.360.cn
+127.0.0.1 tianyu.qq.com
+127.0.0.1 s.pc.qq.com
+127.0.0.1 guanjia.qq.com
+127.0.0.1 keheen.com
+127.0.0.1 antiy.com
+127.0.0.1 antiyholdings.com
+127.0.0.1 security.alibaba.com
+127.0.0.1 huorong.cn
+127.0.0.1 v.huorong.cn
+
+# 7. 四大巨头全量 CDN、基础设施与对象存储加固
+127.0.0.1 qwen.alicdn.com
+127.0.0.1 alicdn.com
+127.0.0.1 heracles.alicdn.com
+127.0.0.1 g.alicdn.com
+127.0.0.1 assets.alicdn.com
+127.0.0.1 dashscope.aliyuncs.com
+127.0.0.1 api.vllm.ai
+127.0.0.1 oss-cn-hangzhou.aliyuncs.com
+127.0.0.1 oss-accelerate.aliyuncs.com
+127.0.0.1 aliyun.com
+127.0.0.1 aliyuncs.com
+127.0.0.1 qcloud.com
+127.0.0.1 myqcloud.com
+127.0.0.1 tencent-cloud.com
+127.0.0.1 cos.ap-guangzhou.myqcloud.com
+127.0.0.1 cos.accelerate.myqcloud.com
+127.0.0.1 tencentcloudapi.com
+127.0.0.1 gtimg.com
+127.0.0.1 gtimg.cn
+127.0.0.1 volcengine.com
+127.0.0.1 byteimg.com
+127.0.0.1 pstatp.com
+127.0.0.1 snssdk.com
+127.0.0.1 toutiaoimg.com
+127.0.0.1 bytednsdoc.com
+127.0.0.1 hwclouds.com
+127.0.0.1 obs.cn-north-4.myhuaweicloud.com
+127.0.0.1 cdn.myhuaweicloud.com
+127.0.0.1 iam.myhuaweicloud.com
+
+# [Anti-Censorship-Shield] END

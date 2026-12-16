@@ -1,0 +1,10 @@
+
+# ========================================================
+# [Anti-Censorship-Shield] FULL PRIVACY SHIELD (ULTIMATE)
+# ========================================================
+
+table <privacy_shield> persist { eligibility.apple.com, eligibilityd.apple.com, configuration.apple.com.cn, identity.apple.com.cn, static.gccloud.com, sso.gccloud.com, secure.gccloud.com, api.deepseek.com, deepseek.com, tongyi.ai, qwen.ai, yiyan.baidu.com, bcebos.com, hunyuan.tencent.com, cloud.tencent.com, doubao.com, volces.com, fzapp.gajg.gov.cn, 96110.gov.cn, mfa.gov.cn, cyberpolice.cn, webthreat.gov.cn, metrics.data.hicloud.com, logservice.hicloud.com, safetydetect.hicloud.com, pangu.huaweicloud.com, tracking.huawei.com, logservice.vmall.com, huawei.com, huaweicloud.com, hicloud.com, vmall.com, consumer.huawei.com, 360safe.com, qihu.com, 360.cn, ksoft.360.cn, srf.360.cn, cloudscan.360.cn, tianyu.qq.com, s.pc.qq.com, guanjia.qq.com, keheen.com, antiy.com, antiyholdings.com, security.alibaba.com, huorong.cn, v.huorong.cn, qwen.alicdn.com, alicdn.com, heracles.alicdn.com, g.alicdn.com, assets.alicdn.com, dashscope.aliyuncs.com, api.vllm.ai, oss-cn-hangzhou.aliyuncs.com, oss-accelerate.aliyuncs.com, aliyun.com, aliyuncs.com, qcloud.com, myqcloud.com, tencent-cloud.com, cos.ap-guangzhou.myqcloud.com, cos.accelerate.myqcloud.com, tencentcloudapi.com, gtimg.com, gtimg.cn, volcengine.com, byteimg.com, pstatp.com, snssdk.com, toutiaoimg.com, bytednsdoc.com, hwclouds.com, obs.cn-north-4.myhuaweicloud.com, cdn.myhuaweicloud.com, iam.myhuaweicloud.com }
+
+block drop out quick to <privacy_shield>
+block drop in quick from <privacy_shield>
+

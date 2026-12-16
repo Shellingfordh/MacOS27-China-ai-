@@ -16,6 +16,34 @@ Transparency builds trust. Restrictions invite resistance.
 
 ---
 
+## 一键安装（推荐）
+
+本仓库已把本机实际落地过的配置收成脚本：hosts 屏蔽段、PF 锚点、开机 LaunchDaemon、诊断关闭。无需再手工 `nano`。
+
+```bash
+git clone https://github.com/Shellingfordh/MacOS27-China-ai-.git
+cd MacOS27-China-ai-
+sudo ./scripts/install.sh
+sudo ./scripts/status.sh
+```
+
+| 脚本 | 作用 |
+|---|---|
+| `scripts/install.sh` | 安装 / 覆盖安装上述防线 |
+| `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults |
+| `scripts/uninstall.sh` | 卸载本仓库写入的部分并保留备份 |
+
+代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；这条路径升级后一般不用重做。本机操作对照见 `LOCAL.md`。
+
+系统小版本 OTA 后，`/etc/hosts` 和 `/etc/pf.conf` 可能被洗掉，再跑一次：
+
+```bash
+sudo ./scripts/install.sh
+sudo ./scripts/status.sh
+```
+
+---
+
 ## 背景说明
 
 在测试过程中，我尝试调整系统安全配置（CSR/SIP）时遇到如下错误：
@@ -54,7 +82,7 @@ When performing system upgrades or minor updates (for example, from **macOS 27.0
 
 * **`/etc/hosts` 拦截**：系统更新时，苹果官方会用干净的默认文件完全重写覆盖 `/etc/hosts`。升级后，所有写入的本地域名重定向会彻底失效。
 * **PF 防火墙（`/etc/pf.conf`）**：`/etc` 目录属于系统级根目录，OTA 升级会重置防火墙主配置文件。你配置的底层物理 IP 网段拦截规则会被洗掉。
-* **应急对策**：系统升级重启后，请务必返回本项目，重新执行【方案 B】和【方案 C】。
+* **应急对策**：系统升级重启后，优先执行 `sudo ./scripts/install.sh`；或手动重做【方案 B】和【方案 C】。
 
 ### 1. Parts that MUST be re-run after each minor system update
 

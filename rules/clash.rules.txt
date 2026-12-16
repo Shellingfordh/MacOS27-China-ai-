@@ -1,0 +1,30 @@
+# ======= 核心进程阻断 =======
+PROCESS-NAME,eligibilityd,REJECT
+
+# ======= DeepSeek =======
+DOMAIN-KEYWORD,deepseek,REJECT
+
+# ======= 阿里系 (Ali / 通义千问) =======
+DOMAIN-KEYWORD,qwen,REJECT
+DOMAIN-KEYWORD,tongyi,REJECT
+DOMAIN-KEYWORD,alicdn,REJECT
+DOMAIN-KEYWORD,aliyuncs,REJECT
+DOMAIN-KEYWORD,alibaba,REJECT
+DOMAIN-KEYWORD,dashscope,REJECT
+
+# ======= 百度系 (Baidu / 文心一言) =======
+DOMAIN-KEYWORD,baidu,REJECT
+DOMAIN-KEYWORD,bdstatic,REJECT
+DOMAIN-KEYWORD,baidubce,REJECT
+DOMAIN-KEYWORD,yiyan,REJECT
+
+# ======= 腾讯系 (Tencent / 混元) =======
+DOMAIN-KEYWORD,tencent,REJECT
+DOMAIN-KEYWORD,hunyuan,REJECT
+DOMAIN-KEYWORD,myqcloud,REJECT
+
+# ======= 字节跳动系 (ByteDance / 豆包) =======
+DOMAIN-KEYWORD,doubao,REJECT
+DOMAIN-KEYWORD,volces,REJECT
+DOMAIN-KEYWORD,bytedance,REJECT
+DOMAIN-KEYWORD,volcengine,REJECT
