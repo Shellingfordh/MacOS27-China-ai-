@@ -177,14 +177,16 @@ Copy the following rules directly to the top of your custom configuration's `[Ru
 Canonical full rules (including mainland Qwen gateway and newer vendors): [`rules/clash.rules.txt`](rules/clash.rules.txt)
 
 ```text
-# ======= 核心进程阻断 / CORE PROCESS BLOCK =======
+# ======= 核心进程阻断 =======
 PROCESS-NAME,eligibilityd,REJECT
 
-# ======= 国行 Apple 智能云端扩展 (27.3+) / Mainland Apple Intelligence cloud =======
+# ======= 国行 Apple 智能云端扩展 (27.3+) =======
+# Siri / 写作工具 / 视觉智能「询问」-> 千问网关
 DOMAIN-SUFFIX,qianwen.com,REJECT
 DOMAIN-KEYWORD,yabuli,REJECT
 DOMAIN-SUFFIX,tongyi.aliyun.com,REJECT
 DOMAIN-KEYWORD,tongyi,REJECT
+# 视觉智能「搜索」-> 百度识图 / 千帆
 DOMAIN-SUFFIX,graph.baidu.com,REJECT
 DOMAIN-SUFFIX,image.baidu.com,REJECT
 DOMAIN-KEYWORD,qianfan,REJECT
@@ -192,31 +194,31 @@ DOMAIN-KEYWORD,qianfan,REJECT
 # ======= DeepSeek =======
 DOMAIN-KEYWORD,deepseek,REJECT
 
-# ======= 阿里系 / Aliyun & Qwen =======
+# ======= 阿里系 (Ali / 通义千问 / DashScope) =======
 DOMAIN-KEYWORD,qwen,REJECT
 DOMAIN-KEYWORD,alicdn,REJECT
 DOMAIN-KEYWORD,aliyuncs,REJECT
 DOMAIN-KEYWORD,alibaba,REJECT
 DOMAIN-KEYWORD,dashscope,REJECT
 
-# ======= 百度系 / Baidu =======
+# ======= 百度系 (Baidu / 文心一言) =======
 DOMAIN-KEYWORD,baidu,REJECT
 DOMAIN-KEYWORD,bdstatic,REJECT
 DOMAIN-KEYWORD,baidubce,REJECT
 DOMAIN-KEYWORD,yiyan,REJECT
 
-# ======= 腾讯系 / Tencent =======
+# ======= 腾讯系 (Tencent / 混元) =======
 DOMAIN-KEYWORD,tencent,REJECT
 DOMAIN-KEYWORD,hunyuan,REJECT
 DOMAIN-KEYWORD,myqcloud,REJECT
 
-# ======= 字节跳动系 / ByteDance =======
+# ======= 字节跳动系 (ByteDance / 豆包) =======
 DOMAIN-KEYWORD,doubao,REJECT
 DOMAIN-KEYWORD,volces,REJECT
 DOMAIN-KEYWORD,bytedance,REJECT
 DOMAIN-KEYWORD,volcengine,REJECT
 
-# ======= 其他国内模型厂商 / Other domestic vendors =======
+# ======= 其他国内模型厂商 =======
 DOMAIN-KEYWORD,moonshot,REJECT
 DOMAIN-KEYWORD,bigmodel,REJECT
 DOMAIN-KEYWORD,chatglm,REJECT
@@ -252,6 +254,55 @@ DOMAIN-KEYWORD,gajg,REJECT
 DOMAIN-KEYWORD,12389,REJECT
 DOMAIN-KEYWORD,jingwang,REJECT
 DOMAIN-KEYWORD,wangjian,REJECT
+
+# ======= CPE remote-mgmt / ACS-RMS edges (carriers + provincial aliases) =======
+DOMAIN-KEYWORD,edatahome,REJECT
+DOMAIN-KEYWORD,bbums,REJECT
+DOMAIN-KEYWORD,teleitms,REJECT
+DOMAIN-KEYWORD,itmsdevacs,REJECT
+DOMAIN-KEYWORD,devacs,REJECT
+DOMAIN-KEYWORD,rms.,REJECT
+DOMAIN-KEYWORD,itms.,REJECT
+DOMAIN-KEYWORD,acs.,REJECT
+DOMAIN-SUFFIX,scmcc.com.cn,REJECT
+DOMAIN-SUFFIX,sxchinamobile.com,REJECT
+DOMAIN-SUFFIX,edatahome.com,REJECT
+DOMAIN-SUFFIX,bbums.cn,REJECT
+DOMAIN-SUFFIX,bbums.org.cn,REJECT
+DOMAIN-SUFFIX,chinaunicom.cn,REJECT
+DOMAIN-SUFFIX,chinaunicom.com,REJECT
+DOMAIN-SUFFIX,chinamobile.com,REJECT
+DOMAIN-SUFFIX,chinatelecom.com.cn,REJECT
+DOMAIN-SUFFIX,chinatelecom.cn,REJECT
+DOMAIN-KEYWORD,chinamobile,REJECT
+DOMAIN-KEYWORD,chinaunicom,REJECT
+DOMAIN-KEYWORD,chinatelecom,REJECT
+DOMAIN-KEYWORD,telecomadmin,REJECT
+DOMAIN-KEYWORD,chinabroadcast,REJECT
+DOMAIN-KEYWORD,chinabroadnet,REJECT
+DOMAIN-KEYWORD,chinabtn,REJECT
+DOMAIN-KEYWORD,chbn,REJECT
+DOMAIN-KEYWORD,cbn.com.cn,REJECT
+DOMAIN-KEYWORD,topway,REJECT
+DOMAIN-KEYWORD,jltele,REJECT
+DOMAIN-KEYWORD,hljtele,REJECT
+DOMAIN-KEYWORD,nmgtele,REJECT
+DOMAIN-KEYWORD,jsshuzijiating,REJECT
+DOMAIN-KEYWORD,andlink,REJECT
+DOMAIN-KEYWORD,komect,REJECT
+DOMAIN-KEYWORD,cmpassport,REJECT
+DOMAIN-KEYWORD,monternet,REJECT
+DOMAIN-KEYWORD,wostore,REJECT
+DOMAIN-KEYWORD,besttone,REJECT
+DOMAIN-KEYWORD,cmicrwx,REJECT
+DOMAIN-KEYWORD,cmic.,REJECT
+DOMAIN-SUFFIX,10086.cn,REJECT
+DOMAIN-SUFFIX,10010.com,REJECT
+DOMAIN-SUFFIX,189.cn,REJECT
+DOMAIN-SUFFIX,10099.cn,REJECT
+DOMAIN-SUFFIX,wo.com.cn,REJECT
+DOMAIN-SUFFIX,cmcc.com,REJECT
+DOMAIN-SUFFIX,21cn.com,REJECT
 ```
 
 ---
