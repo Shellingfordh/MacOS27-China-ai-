@@ -2,11 +2,15 @@
 
 如果不开放，就毁灭它——切断国行 Apple 智能的云端扩展、资格审查与国内主流大模型出站通道的硬核隐私加固指南（macOS 15+ / macOS 27+ Golden Gate）。
 
+If Apple refuses transparency and user choice, the community will continue to study and block these outbound paths — a hardcore privacy-hardening guide for macOS 15+ / macOS 27+ (Golden Gate) that severs mainland Apple Intelligence cloud extensions, eligibility enforcement, and outbound traffic to major domestic model / cloud providers.
+
 **现状（2026-12-15）**：Apple 已随 iOS / iPadOS / macOS **27.3** 在中国大陆正式推出 Apple 智能。端侧能力走本地模型；云端扩展官方接入**阿里千问**（Siri / 写作工具 / 视觉「询问」），视觉「搜索」走**百度识图**。系统还会使用第三方设备端安全机制以符合当地法规。本仓库拦截的是这些**出站通道与资格/审计域名**，不是“解锁海外满血版”的神仙脚本。
+
+**Status (2026-12-15)**: Apple Intelligence is now available in mainland China with iOS / iPadOS / macOS **27.3**. On-device features run locally; optional cloud extension uses **Alibaba Qwen** (Siri / Writing Tools / Visual Intelligence “Ask”); Visual Intelligence “Search” uses **Baidu image search**. China also uses third-party on-device safety mechanisms for local compliance. This repository blocks those **outbound paths and eligibility / audit domains**. It is not a magic unlock for the overseas full feature set.
 
 **[Warning]** 如果苹果与本地合作方继续把用户内容默认送进不可审计的云端扩展，社区会持续公开对应域名与阻断方式。用户应有权关闭、旁路或拒绝这些通道。
 
-If Apple refuses transparency and user choice, the community will continue to study and block these outbound paths — a hardcore privacy-hardening guide for macOS 15+ / macOS 27+ (Golden Gate). Mainland Apple Intelligence is live as of 27.3: on-device models locally, optional cloud extension via Alibaba Qwen, Visual Intelligence search via Baidu, plus eligibility / Guizhou-related endpoints. This repo blocks those network paths.
+**[Warning]** If Apple and local partners keep sending user content into unauditable cloud extensions by default, the community will keep publishing the corresponding domains and block methods. Users deserve the right to disable, bypass, or refuse those paths.
 
 Transparency builds trust. Restrictions invite resistance.
 
@@ -26,6 +30,21 @@ Transparency builds trust. Restrictions invite resistance.
 | 端侧模型下载与本地推理 | **网络规则掐不断** | 请在「Apple 智能与 Siri」关闭 |
 
 官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
+
+## 2026-12 Coverage Check
+
+| Target | Status | Notes |
+|---|---|---|
+| `eligibilityd` / `eligibility.apple.com` | Covered | Eligibility / region checks |
+| Mainland Qwen gateway `prod-yabuli.qianwen.com` | **Added** | Cloud extension actually used by 27.3 |
+| Qwen auth `oauth2-open.qianwen.com` | **Added** | Sign in with Qwen / Apple |
+| Baidu visual search `graph.baidu.com`, etc. | **Added** | Visual Intelligence “Search” |
+| DashScope / Tongyi / DeepSeek / Hunyuan / Doubao | Covered | Legacy rules kept and strengthened |
+| Moonshot / Zhipu / MiniMax / StepFun / Xiaomi / SiliconFlow / Baichuan | **Added** | Common domestic APIs |
+| Guizhou iCloud China `*.apple.com.cn` / `*.gccloud.com` | Covered | China iCloud-related endpoints |
+| On-device model download & local inference | **Not blockable by network rules** | Turn off Apple Intelligence in Settings |
+
+Official references: [How to get Apple Intelligence in China](https://support.apple.com/en-us/127035) · [Newsroom 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
 
 ---
 
@@ -55,6 +74,32 @@ sudo ./scripts/install.sh
 sudo ./scripts/status.sh
 ```
 
+## One-click install (recommended)
+
+This repository packages the defenses that were actually landed on a real Mac: hosts block, PF anchors, a boot LaunchDaemon, and diagnostics defaults. No more hand-editing with `nano`.
+
+```bash
+git clone https://github.com/Shellingfordh/MacOS27-China-ai-.git
+cd MacOS27-China-ai-
+sudo ./scripts/install.sh
+sudo ./scripts/status.sh
+```
+
+| Script | Purpose |
+|---|---|
+| `scripts/install.sh` | Install / reinstall the defenses above |
+| `scripts/status.sh` | Audit hosts, PF, LaunchDaemon, defaults |
+| `scripts/uninstall.sh` | Remove what this repo wrote, keep backups |
+
+For the proxy path, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. Machine-local notes are in `LOCAL.md`.
+
+After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
+
+```bash
+sudo ./scripts/install.sh
+sudo ./scripts/status.sh
+```
+
 ---
 
 ## 背景说明
@@ -72,7 +117,16 @@ sudo ./scripts/status.sh
 
 ## Background
 
-Mainland Apple Intelligence shipped with 27.3 on 2026-12-15. On-device models stay local; optional cloud extension goes to Alibaba Qwen; Visual Intelligence search uses Baidu. This project blocks eligibility / Guizhou endpoints and those outbound AI partner domains. Keep SIP enabled for everyday use.
+Mainland Apple Intelligence is not “no AI”. It is a localized stack:
+
+1. **On-device**: Apple’s own models handle translation, Clean Up, summaries, and similar features; China also uses third-party on-device safety mechanisms.  
+2. **Optional cloud extension**: Harder Q&A / creation / Visual “Ask” goes to **Qwen** (observed gateway: `prod-yabuli.qianwen.com`).  
+3. **Visual search**: Uses **Baidu** image search, not Qwen.  
+4. **Not in this wave**: Next-gen Siri AI and other WWDC 2026 features are still absent from the China rollout.
+
+`eligibilityd` and Guizhou-related domains remain relevant. This project keeps blocking them, and now also blocks the Qwen / Baidu outbound domains that appeared with 27.3.
+
+Early betas saw CSR/SIP and Manifest verification failures that sometimes ended in DFU restore. For everyday use keep **SIP enabled**, and stick to the hosts / PF / proxy methods in this repo. Do not disable SIP just to fight integrity checks.
 
 ---
 
@@ -120,11 +174,13 @@ Copy the following rules directly to the top of your custom configuration's `[Ru
 
 完整规则以仓库文件为准（含国行千问网关与新厂商）：[`rules/clash.rules.txt`](rules/clash.rules.txt)
 
+Canonical full rules (including mainland Qwen gateway and newer vendors): [`rules/clash.rules.txt`](rules/clash.rules.txt)
+
 ```text
-# ======= 核心进程阻断 =======
+# ======= 核心进程阻断 / CORE PROCESS BLOCK =======
 PROCESS-NAME,eligibilityd,REJECT
 
-# ======= 国行 Apple 智能云端扩展 (27.3+) =======
+# ======= 国行 Apple 智能云端扩展 (27.3+) / Mainland Apple Intelligence cloud =======
 DOMAIN-SUFFIX,qianwen.com,REJECT
 DOMAIN-KEYWORD,yabuli,REJECT
 DOMAIN-SUFFIX,tongyi.aliyun.com,REJECT
@@ -136,31 +192,31 @@ DOMAIN-KEYWORD,qianfan,REJECT
 # ======= DeepSeek =======
 DOMAIN-KEYWORD,deepseek,REJECT
 
-# ======= 阿里系 =======
+# ======= 阿里系 / Aliyun & Qwen =======
 DOMAIN-KEYWORD,qwen,REJECT
 DOMAIN-KEYWORD,alicdn,REJECT
 DOMAIN-KEYWORD,aliyuncs,REJECT
 DOMAIN-KEYWORD,alibaba,REJECT
 DOMAIN-KEYWORD,dashscope,REJECT
 
-# ======= 百度系 =======
+# ======= 百度系 / Baidu =======
 DOMAIN-KEYWORD,baidu,REJECT
 DOMAIN-KEYWORD,bdstatic,REJECT
 DOMAIN-KEYWORD,baidubce,REJECT
 DOMAIN-KEYWORD,yiyan,REJECT
 
-# ======= 腾讯系 =======
+# ======= 腾讯系 / Tencent =======
 DOMAIN-KEYWORD,tencent,REJECT
 DOMAIN-KEYWORD,hunyuan,REJECT
 DOMAIN-KEYWORD,myqcloud,REJECT
 
-# ======= 字节跳动系 =======
+# ======= 字节跳动系 / ByteDance =======
 DOMAIN-KEYWORD,doubao,REJECT
 DOMAIN-KEYWORD,volces,REJECT
 DOMAIN-KEYWORD,bytedance,REJECT
 DOMAIN-KEYWORD,volcengine,REJECT
 
-# ======= 其他国内模型厂商 =======
+# ======= 其他国内模型厂商 / Other domestic vendors =======
 DOMAIN-KEYWORD,moonshot,REJECT
 DOMAIN-KEYWORD,bigmodel,REJECT
 DOMAIN-KEYWORD,chatglm,REJECT
@@ -297,6 +353,18 @@ sudo ./scripts/install.sh
 
 只想手工合并 hosts 时，把 `config/hosts.block` 整段贴进 `/etc/hosts` 即可。不要再用旧版十几行的精简列表，会漏掉 `prod-yabuli.qianwen.com`。
 
+### Plan C: Local redirect via `/etc/hosts` [Requires reapplication after updates]
+
+Redirect core AI endpoints to `127.0.0.1` with local hosts. The full list (mainland Qwen gateway, Baidu image search, newer vendor APIs) lives in [`config/hosts.block`](config/hosts.block).
+
+Prefer the one-click script (idempotent marker-based upsert, no endless append):
+
+```bash
+sudo ./scripts/install.sh
+```
+
+If you merge hosts by hand, paste the entire `config/hosts.block` section into `/etc/hosts`. Do not reuse the old short list; it misses `prod-yabuli.qianwen.com`.
+
 ---
 
 ## 🔒 进阶底层隐私优化（永久生效）
@@ -396,7 +464,10 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 
 ## 🔍 Self-check & Audit
 
-1. Prefer `sudo ./scripts/status.sh`.
-2. Spot-check `prod-yabuli.qianwen.com` and `api.deepseek.com` → `127.0.0.1`.
-3. Keep SIP `enabled` for everyday use.
+After configuration, verify protection status with the following commands:
+
+1. **Check the firewall status**: run `sudo pfctl -s info` to confirm pf is enabled.
+2. **One-click audit**: `sudo ./scripts/status.sh` (checks `eligibilityd`, `prod-yabuli.qianwen.com`, `graph.baidu.com`, and more).
+3. **Manual spot-check**: `ping prod-yabuli.qianwen.com` / `ping api.deepseek.com` should return `127.0.0.1` (if a Fake-IP proxy is on, trust `dscacheutil` or recheck with the proxy off).
+4. **Confirm SIP**: run `csrutil status` and keep it `enabled` for everyday use.
 
