@@ -2,10 +2,25 @@
 
 这是从当前这台 MacBook Air（macOS 27.0, SIP enabled）上已经做过的操作整理出来的，不是空理论。
 
+## 2026-12 更新要点
+
+Apple 已于 **2026-12-15** 随 iOS / iPadOS / macOS **27.3** 在中国大陆正式推出 Apple 智能。
+
+| 能力 | 实际落点 | 本仓库对应拦截 |
+|---|---|---|
+| 端侧模型 / 翻译 / 消除等 | 设备本地 | 无法用网络规则掐断；可在设置里关 Apple 智能 |
+| Siri / 写作工具 / 视觉「询问」云端扩展 | 阿里千问网关 `prod-yabuli.qianwen.com` | hosts + PF + Clash |
+| 千问登录 | `oauth2-open.qianwen.com` | 同上 |
+| 视觉智能「搜索」 | 百度识图 | `graph.baidu.com` / `image.baidu.com` 等 |
+| 资格与区域判定 | `eligibilityd` / `eligibility.apple.com` | 继续拦截 |
+| 云上贵州相关 | `*.apple.com.cn` / `*.gccloud.com` | 继续拦截 |
+
+旧规则缺千问国行网关和一批新厂商 API；已补进 `config/` 与 `rules/clash.rules.txt`。
+
 ## 做过什么
 
 1. **`/etc/hosts`**  
-   写入完整 Anti-Censorship-Shield 段：`eligibilityd`、云上贵州、DeepSeek / 通义 / 文心 / 混元 / 豆包，以及更激进的 CDN / 云厂商域名。
+   Ultimate 屏蔽段：`eligibilityd`、国行千问网关、百度识图、云上贵州、DeepSeek / 通义 / 文心 / 混元 / 豆包、新厂商 API，以及更激进的 CDN / 云厂商域名。
 
 2. **PF 锚点 `com.privacy.blockai`**  
    按厂商机房网段丢弃出站 TCP。
@@ -34,6 +49,7 @@ sudo ./scripts/status.sh
 
 ## 注意
 
-- `alicdn.com` / `aliyun.com` / `myqcloud.com` 这类整域拦截很重，会误伤非 AI 业务。这是本机当时的 Ultimate 配置，原样收录。  
+- `alicdn.com` / `aliyun.com` / `myqcloud.com` 这类整域拦截很重，会误伤非 AI 业务。这是 Ultimate 配置，原样收录。  
 - 需要更温和时，改 `config/hosts.block` 和 `config/pf.anchors/com.privacy.shield` 后再安装。  
-- Clash / Surge 规则见 `rules/clash.rules.txt`，升级后通常不用重做。
+- Clash / Surge 规则见 `rules/clash.rules.txt`，升级后通常不用重做。  
+- 端侧模型下载与本地推理不走这些域名；要彻底关掉请在「系统设置 → Apple 智能与 Siri」关闭 Apple 智能。

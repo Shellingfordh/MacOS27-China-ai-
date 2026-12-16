@@ -1,12 +1,22 @@
 # ======= 核心进程阻断 =======
 PROCESS-NAME,eligibilityd,REJECT
 
+# ======= 国行 Apple 智能云端扩展 (27.3+) =======
+# Siri / 写作工具 / 视觉智能「询问」-> 千问网关
+DOMAIN-SUFFIX,qianwen.com,REJECT
+DOMAIN-KEYWORD,yabuli,REJECT
+DOMAIN-SUFFIX,tongyi.aliyun.com,REJECT
+DOMAIN-KEYWORD,tongyi,REJECT
+# 视觉智能「搜索」-> 百度识图 / 千帆
+DOMAIN-SUFFIX,graph.baidu.com,REJECT
+DOMAIN-SUFFIX,image.baidu.com,REJECT
+DOMAIN-KEYWORD,qianfan,REJECT
+
 # ======= DeepSeek =======
 DOMAIN-KEYWORD,deepseek,REJECT
 
-# ======= 阿里系 (Ali / 通义千问) =======
+# ======= 阿里系 (Ali / 通义千问 / DashScope) =======
 DOMAIN-KEYWORD,qwen,REJECT
-DOMAIN-KEYWORD,tongyi,REJECT
 DOMAIN-KEYWORD,alicdn,REJECT
 DOMAIN-KEYWORD,aliyuncs,REJECT
 DOMAIN-KEYWORD,alibaba,REJECT
@@ -28,3 +38,13 @@ DOMAIN-KEYWORD,doubao,REJECT
 DOMAIN-KEYWORD,volces,REJECT
 DOMAIN-KEYWORD,bytedance,REJECT
 DOMAIN-KEYWORD,volcengine,REJECT
+
+# ======= 其他国内模型厂商 =======
+DOMAIN-KEYWORD,moonshot,REJECT
+DOMAIN-KEYWORD,bigmodel,REJECT
+DOMAIN-KEYWORD,chatglm,REJECT
+DOMAIN-KEYWORD,minimax,REJECT
+DOMAIN-KEYWORD,stepfun,REJECT
+DOMAIN-KEYWORD,xiaomimimo,REJECT
+DOMAIN-KEYWORD,siliconflow,REJECT
+DOMAIN-KEYWORD,baichuan,REJECT

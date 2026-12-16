@@ -21,7 +21,18 @@ else
   bad "hosts 缺少 Anti-Censorship-Shield 标记"
 fi
 
-for host in eligibility.apple.com eligibilityd.apple.com api.deepseek.com qwen.ai dashscope.aliyuncs.com doubao.com; do
+for host in \
+  eligibility.apple.com \
+  eligibilityd.apple.com \
+  prod-yabuli.qianwen.com \
+  oauth2-open.qianwen.com \
+  graph.baidu.com \
+  api.deepseek.com \
+  qwen.ai \
+  dashscope.aliyuncs.com \
+  doubao.com \
+  api.moonshot.cn
+do
   ip="$(dscacheutil -q host -a name "$host" 2>/dev/null | awk '/ip_address/{print $2; exit}')"
   if [[ "$ip" == "127.0.0.1" ]]; then
     pass "$host -> 127.0.0.1"

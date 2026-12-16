@@ -5,6 +5,22 @@
 127.0.0.1 eligibility.apple.com
 127.0.0.1 eligibilityd.apple.com
 
+# 1b. 国行 Apple 智能 (iOS/iPadOS/macOS 27.3+) 千问扩展与账号
+# 系统在 Siri / 写作工具 / 视觉智能「询问」时会打到千问网关
+127.0.0.1 prod-yabuli.qianwen.com
+127.0.0.1 oauth2-open.qianwen.com
+127.0.0.1 qianwen.com
+127.0.0.1 www.qianwen.com
+127.0.0.1 tongyi.aliyun.com
+127.0.0.1 tongyi.ai
+127.0.0.1 yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+
+# 1c. 国行视觉智能「搜索」与百度识图 / 千帆
+127.0.0.1 graph.baidu.com
+127.0.0.1 image.baidu.com
+127.0.0.1 aip.baidubce.com
+127.0.0.1 qianfan.baidubce.com
+
 # 2. 云上贵州 (iCloud China) 核心审计与数据提报
 127.0.0.1 configuration.apple.com.cn
 127.0.0.1 identity.apple.com.cn
@@ -15,7 +31,7 @@
 # 3. 国内大模型核心 API (DeepSeek/阿里/百度/腾讯/字节)
 127.0.0.1 api.deepseek.com
 127.0.0.1 deepseek.com
-127.0.0.1 tongyi.ai
+127.0.0.1 chat.deepseek.com
 127.0.0.1 qwen.ai
 127.0.0.1 yiyan.baidu.com
 127.0.0.1 bcebos.com
@@ -23,6 +39,20 @@
 127.0.0.1 cloud.tencent.com
 127.0.0.1 doubao.com
 127.0.0.1 volces.com
+127.0.0.1 ark.cn-beijing.volces.com
+
+# 3b. 其他国内模型厂商 API (月之暗面/智谱/MiniMax/阶跃/小米/硅基流动/百川)
+127.0.0.1 api.moonshot.cn
+127.0.0.1 moonshot.cn
+127.0.0.1 kimi.moonshot.cn
+127.0.0.1 open.bigmodel.cn
+127.0.0.1 bigmodel.cn
+127.0.0.1 chatglm.cn
+127.0.0.1 api.minimax.cn
+127.0.0.1 api.stepfun.com
+127.0.0.1 api.xiaomimimo.com
+127.0.0.1 api.siliconflow.cn
+127.0.0.1 api.baichuan-ai.com
 
 # 4. 国家反诈中心、合规审计与本地情报提报网关
 127.0.0.1 fzapp.gajg.gov.cn

@@ -1,24 +1,37 @@
 # macOS-Anti-Censorship-Shield
 
-如果不开放，就毁灭它---一个用于在 macOS 15+ / macOS 27+ (Golden Gate) 系统中彻底切断、阻断国行特供版 Apple Intelligence 资格审查（`eligibilityd`）以及国内主流大模型/云服务（阿里通义千问、DeepSeek、百度文心一言、腾讯混元、字节豆包）底层网络连接与行为追踪的硬核隐私加固指南。
-这个beta1真的，感觉有史以来macos beta最差，一堆bug不说还频繁重启，没升级的先别升
+如果不开放，就毁灭它——切断国行 Apple 智能的云端扩展、资格审查与国内主流大模型出站通道的硬核隐私加固指南（macOS 15+ / macOS 27+ Golden Gate）。
 
-**[Warning]我已经做出了升级版本无需解锁任何限制且不会失效，如果苹果继续无底线侵犯用户使用自由，我将不得不公开教程废除苹果资格审查**
+**现状（2026-12-15）**：Apple 已随 iOS / iPadOS / macOS **27.3** 在中国大陆正式推出 Apple 智能。端侧能力走本地模型；云端扩展官方接入**阿里千问**（Siri / 写作工具 / 视觉「询问」），视觉「搜索」走**百度识图**。系统还会使用第三方设备端安全机制以符合当地法规。本仓库拦截的是这些**出站通道与资格/审计域名**，不是“解锁海外满血版”的神仙脚本。
 
-If Apple refuses transparency and user choice, the community will continue to study, challenge, and ultimately dismantle these restrictions - A hardcore privacy-hardening guide for macOS 15+ / macOS 27+ (Golden Gate), designed to completely sever and block Apple Intelligence eligibility enforcement (eligibilityd), while preventing network communications, telemetry collection, behavioral tracking, and cloud interactions associated with privacy-invasive AI and cloud service providers, including Alibaba Qwen, DeepSeek, Baidu ERNIE, Tencent Hunyuan, and ByteDance Doubao.
+**[Warning]** 如果苹果与本地合作方继续把用户内容默认送进不可审计的云端扩展，社区会持续公开对应域名与阻断方式。用户应有权关闭、旁路或拒绝这些通道。
 
-
-**[Warning]**
-
-I have already developed a more robust understanding of the Apple Intelligence eligibility enforcement mechanism. Users in China deserve the same transparency, autonomy, and control over their devices as users anywhere else in the world.
+If Apple refuses transparency and user choice, the community will continue to study and block these outbound paths — a hardcore privacy-hardening guide for macOS 15+ / macOS 27+ (Golden Gate). Mainland Apple Intelligence is live as of 27.3: on-device models locally, optional cloud extension via Alibaba Qwen, Visual Intelligence search via Baidu, plus eligibility / Guizhou-related endpoints. This repo blocks those network paths.
 
 Transparency builds trust. Restrictions invite resistance.
 
 ---
 
+## 2026-12 覆盖检查
+
+| 目标 | 状态 | 说明 |
+|---|---|---|
+| `eligibilityd` / `eligibility.apple.com` | 已覆盖 | 资格与区域判定 |
+| 国行千问网关 `prod-yabuli.qianwen.com` | **已补** | 27.3 系统实际请求的云端扩展 |
+| 千问登录 `oauth2-open.qianwen.com` | **已补** | Sign in with Qwen / Apple |
+| 百度视觉搜索 `graph.baidu.com` 等 | **已补** | 视觉智能「搜索」 |
+| DashScope / 通义 / DeepSeek / 混元 / 豆包 | 已覆盖 | 旧规则保留并加强 |
+| 月之暗面 / 智谱 / MiniMax / 阶跃 / 小米 / 硅基流动 / 百川 | **已补** | 常见国内 API |
+| 云上贵州 `*.apple.com.cn` / `*.gccloud.com` | 已覆盖 | iCloud China 相关 |
+| 端侧模型下载与本地推理 | **网络规则掐不断** | 请在「Apple 智能与 Siri」关闭 |
+
+官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
+
+---
+
 ## 一键安装（推荐）
 
-本仓库已把本机实际落地过的配置收成脚本：hosts 屏蔽段、PF 锚点、开机 LaunchDaemon、诊断关闭。无需再手工 `nano`。
+本仓库把本机实际落地过的配置收成脚本：hosts、PF、开机 LaunchDaemon、诊断关闭。无需再手工 `nano`。
 
 ```bash
 git clone https://github.com/Shellingfordh/MacOS27-China-ai-.git
@@ -33,7 +46,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults |
 | `scripts/uninstall.sh` | 卸载本仓库写入的部分并保留备份 |
 
-代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；这条路径升级后一般不用重做。本机操作对照见 `LOCAL.md`。
+代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；升级后一般不用重做。本机操作对照见 `LOCAL.md`。
 
 系统小版本 OTA 后，`/etc/hosts` 和 `/etc/pf.conf` 可能被洗掉，再跑一次：
 
@@ -46,27 +59,20 @@ sudo ./scripts/status.sh
 
 ## 背景说明
 
-在测试过程中，我尝试调整系统安全配置（CSR/SIP）时遇到如下错误：
+国行 Apple 智能不是“没有 AI”，而是换了一套本地化架构：
 
-"Failed to update security configuration for 'Macintosh HD': Manifest verification failed"
+1. **端侧**：Apple 自研模型跑翻译、消除、摘要等；中国区另有第三方设备端安全机制。  
+2. **云端扩展（可选）**：复杂问答 / 创作 / 视觉询问交给**千问**（网关已观测到 `prod-yabuli.qianwen.com`）。  
+3. **视觉搜索**：走**百度**识图，不是千问。  
+4. **未上线**：WWDC 2026 宣布的下一代 Siri AI 等仍未进入本轮中国推送。
 
-查阅社区讨论后发现，部分 Apple Silicon（M 系列）设备用户即使降低安全级别，仍然无法完成相关配置修改，最终只能尝试通过 DFU 模式连接另一台正常运行的 Mac 进行完整恢复。该现象似乎并非个例。
+资格审查进程 `eligibilityd` 与云上贵州相关域名仍在；本项目继续切断它们，并补上 27.3 后真实出现的千问 / 百度出站域名。
 
-值得注意的是，Apple 近期也在 iPhone 上引入了更便捷的恢复机制（例如通过硬件按键进入恢复流程）。因此我推测，Apple 可能有意让 Beta 测试用户更多地接触和验证系统恢复、刷机及设备救援流程。不过这只是个人猜测，并无直接证据支持。
-
-目前 Apple Intelligence 相关组件已经出现在系统 CLI 工具中（例如 fm --help 可见相关功能入口），但实际调用时仍会受到资格审查机制限制。
+早期 Beta 阶段曾出现 CSR/SIP 与 Manifest 校验失败、只能 DFU 恢复的案例；日常请保持 **SIP enabled**，只使用本仓库的 hosts / PF / 代理方案，不要为了改系统完整性去关 SIP。
 
 ## Background
 
-During testing, I encountered the following error while attempting to modify system security settings (CSR/SIP):
-
-"Failed to update security configuration for 'Macintosh HD': Manifest verification failed"
-
-After reviewing community reports, I found that some Apple Silicon (M-series) users experience the same issue. In certain cases, lowering the security level does not resolve the problem, and the only available recovery path could be trying is restoring the device through DFU mode using another functioning Mac. This does not appear to be an isolated incident.
-
-It is also noteworthy that Apple has recently introduced more accessible recovery workflows on iPhone devices. As a result, I speculate that Apple may be encouraging Beta users to exercise and validate recovery, restore, and device rescue procedures more frequently. This is only a personal hypothesis and is not supported by direct evidence.
-
-At present, Apple Intelligence-related components are already visible within system CLI tools (for example, references can be observed via "fm --help"), yet actual functionality remains restricted by eligibility enforcement mechanisms.
+Mainland Apple Intelligence shipped with 27.3 on 2026-12-15. On-device models stay local; optional cloud extension goes to Alibaba Qwen; Visual Intelligence search uses Baidu. This project blocks eligibility / Guizhou endpoints and those outbound AI partner domains. Keep SIP enabled for everyday use.
 
 ---
 
@@ -88,7 +94,7 @@ When performing system upgrades or minor updates (for example, from **macOS 27.0
 
 * **`/etc/hosts` interception**: During system updates, Apple may overwrite `/etc/hosts` with a clean default file. After an upgrade, any local hostname redirects you added will be completely lost.
 * **PF firewall (`/etc/pf.conf`)**: The `/etc` directory is part of the system root; OTA upgrades can reset the main firewall configuration. Low-level IP subnet block rules you added will be wiped.
-* **Emergency action**: After the system upgrades and restarts, return to this project and re-run Plan B and Plan C.
+* **Emergency action**: After the system upgrades and restarts, run `sudo ./scripts/install.sh` again, or manually re-apply Plan B and Plan C.
 
 ### 2. 系统更新后【依然保持有效】的部分
 
@@ -112,68 +118,57 @@ When performing system upgrades or minor updates (for example, from **macOS 27.0
 ### Plan A: Use proxy apps (Clash / Surge) for system-wide blocking [Recommended · Upgrade-resistant]
 Copy the following rules directly to the top of your custom configuration's `[Rule]` or `rules:` in **Clash** or **Surge**. This approach remains effective after minor system updates.
 
+完整规则以仓库文件为准（含国行千问网关与新厂商）：[`rules/clash.rules.txt`](rules/clash.rules.txt)
+
 ```text
 # ======= 核心进程阻断 =======
 PROCESS-NAME,eligibilityd,REJECT
 
-# ======= DeepSeek (深度求索) =======
-DOMAIN-KEYWORD,deepseek,REJECT
-
-# ======= 阿里系 (Ali / 通义千问) =======
-DOMAIN-KEYWORD,qwen,REJECT
-DOMAIN-KEYWORD,alicdn,REJECT
-DOMAIN-KEYWORD,aliyuncs,REJECT
-DOMAIN-KEYWORD,alibaba,REJECT
-
-# ======= 百度系 (Baidu / 文心一言) =======
-DOMAIN-KEYWORD,baidu,REJECT
-DOMAIN-KEYWORD,bdstatic,REJECT
-DOMAIN-KEYWORD,baidubce,REJECT
-DOMAIN-KEYWORD,yiyan,REJECT
-
-# ======= 腾讯系 (Tencent / 混元) =======
-DOMAIN-KEYWORD,tencent,REJECT
-DOMAIN-KEYWORD,hunyuan,REJECT
-DOMAIN-KEYWORD,myqcloud,REJECT
-DOMAIN-KEYWORD,qq.com,REJECT
-
-# ======= 字节跳动系 (ByteDance / 豆包) =======
-DOMAIN-KEYWORD,doubao,REJECT
-DOMAIN-KEYWORD,volces,REJECT
-DOMAIN-KEYWORD,bytedance,REJECT
-
-```
-
-```text
-# ======= CORE PROCESS BLOCK =======
-PROCESS-NAME,eligibilityd,REJECT
+# ======= 国行 Apple 智能云端扩展 (27.3+) =======
+DOMAIN-SUFFIX,qianwen.com,REJECT
+DOMAIN-KEYWORD,yabuli,REJECT
+DOMAIN-SUFFIX,tongyi.aliyun.com,REJECT
+DOMAIN-KEYWORD,tongyi,REJECT
+DOMAIN-SUFFIX,graph.baidu.com,REJECT
+DOMAIN-SUFFIX,image.baidu.com,REJECT
+DOMAIN-KEYWORD,qianfan,REJECT
 
 # ======= DeepSeek =======
 DOMAIN-KEYWORD,deepseek,REJECT
 
-# ======= Aliyun / Qwen =======
+# ======= 阿里系 =======
 DOMAIN-KEYWORD,qwen,REJECT
 DOMAIN-KEYWORD,alicdn,REJECT
 DOMAIN-KEYWORD,aliyuncs,REJECT
 DOMAIN-KEYWORD,alibaba,REJECT
+DOMAIN-KEYWORD,dashscope,REJECT
 
-# ======= Baidu =======
+# ======= 百度系 =======
 DOMAIN-KEYWORD,baidu,REJECT
 DOMAIN-KEYWORD,bdstatic,REJECT
 DOMAIN-KEYWORD,baidubce,REJECT
 DOMAIN-KEYWORD,yiyan,REJECT
 
-# ======= Tencent =======
+# ======= 腾讯系 =======
 DOMAIN-KEYWORD,tencent,REJECT
 DOMAIN-KEYWORD,hunyuan,REJECT
 DOMAIN-KEYWORD,myqcloud,REJECT
-DOMAIN-KEYWORD,qq.com,REJECT
 
-# ======= ByteDance =======
+# ======= 字节跳动系 =======
 DOMAIN-KEYWORD,doubao,REJECT
 DOMAIN-KEYWORD,volces,REJECT
 DOMAIN-KEYWORD,bytedance,REJECT
+DOMAIN-KEYWORD,volcengine,REJECT
 
+# ======= 其他国内模型厂商 =======
+DOMAIN-KEYWORD,moonshot,REJECT
+DOMAIN-KEYWORD,bigmodel,REJECT
+DOMAIN-KEYWORD,chatglm,REJECT
+DOMAIN-KEYWORD,minimax,REJECT
+DOMAIN-KEYWORD,stepfun,REJECT
+DOMAIN-KEYWORD,xiaomimimo,REJECT
+DOMAIN-KEYWORD,siliconflow,REJECT
+DOMAIN-KEYWORD,baichuan,REJECT
 ```
 
 ---
@@ -292,30 +287,15 @@ sudo pfctl -E -f /etc/pf.conf
 
 ### 方案 C：本地流向重定向 - `/etc/hosts`【系统升级后需重建】
 
-通过本地 Hosts 将核心 AI 接口直接拦截路由到本地零地址。
+通过本地 Hosts 将核心 AI 接口直接拦截到 `127.0.0.1`。完整列表（含国行千问网关、百度识图、新厂商 API）在 [`config/hosts.block`](config/hosts.block)。
 
-在终端中执行以下命令：
+优先用一键脚本（会按标记段幂等写入，不会无限追加）：
 
 ```bash
-sudo bash -c 'cat >> /etc/hosts <<EOF
-
-# [Privacy] Block All Domestic AI & Cloud Gateways
-127.0.0.1 eligibility.apple.com
-127.0.0.1 eligibilityd.apple.com
-127.0.0.1 api.deepseek.com
-127.0.0.1 deepseek.com
-127.0.0.1 qwen.alicdn.com
-127.0.0.1 dashscope.aliyuncs.com
-127.0.0.1 api.vllm.ai
-127.0.0.1 yiyan.baidu.com
-127.0.0.1 bcebos.com
-127.0.0.1 hunyuan.tencent.com
-127.0.0.1 cloud.tencent.com
-127.0.0.1 doubao.com
-127.0.0.1 volces.com
-EOF'
-
+sudo ./scripts/install.sh
 ```
+
+只想手工合并 hosts 时，把 `config/hosts.block` 整段贴进 `/etc/hosts` 即可。不要再用旧版十几行的精简列表，会漏掉 `prod-yabuli.qianwen.com`。
 
 ---
 
@@ -410,14 +390,13 @@ defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 配置完成后，建议通过以下命令检查防护状态：
 
 1. **检查防火墙状态**：运行 `sudo pfctl -s info` 确认防火墙为 enabled。
-2. **检查域名拦截**：运行 `ping api.deepseek.com` 或 `ping qwen.alicdn.com` 确认返回的 IP 为 `127.0.0.1`。
-3. **确认最高安全法案**：运行 `csrutil status`，**日常使用务必确保系统完整性保护 (SIP) 为 `enabled` 状态**，以防恶意组件非法提权。
+2. **一键自检**：`sudo ./scripts/status.sh`（会查 `eligibilityd`、`prod-yabuli.qianwen.com`、`graph.baidu.com` 等）。
+3. **手工抽查**：`ping prod-yabuli.qianwen.com` / `ping api.deepseek.com`，应回到 `127.0.0.1`（若开着 Fake-IP 代理，以 `dscacheutil` 或关掉代理后再查为准）。
+4. **确认 SIP**：`csrutil status`，日常保持 `enabled`。
 
 ## 🔍 Self-check & Audit
 
-After configuration, verify protection status with the following commands:
-
-1. **Check the firewall status**: run `sudo pfctl -s info` to confirm pf is enabled.
-2. **Check hostname blocking**: run `ping api.deepseek.com` or `ping qwen.alicdn.com` and confirm the returned IP is `127.0.0.1`.
-3. **Confirm SIP status**: run `csrutil status`. For everyday use, ensure System Integrity Protection (SIP) is `enabled` to prevent unauthorized privilege escalation.
+1. Prefer `sudo ./scripts/status.sh`.
+2. Spot-check `prod-yabuli.qianwen.com` and `api.deepseek.com` → `127.0.0.1`.
+3. Keep SIP `enabled` for everyday use.
 
