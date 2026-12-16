@@ -54,12 +54,34 @@
 127.0.0.1 api.siliconflow.cn
 127.0.0.1 api.baichuan-ai.com
 
-# 4. 国家反诈中心、合规审计与本地情报提报网关
+# 4. edge compliance / reporting endpoints (national + common regional aliases)
 127.0.0.1 fzapp.gajg.gov.cn
 127.0.0.1 96110.gov.cn
 127.0.0.1 mfa.gov.cn
 127.0.0.1 cyberpolice.cn
+127.0.0.1 www.cyberpolice.cn
 127.0.0.1 webthreat.gov.cn
+127.0.0.1 gjfzpt.cn
+127.0.0.1 www.gjfzpt.cn
+127.0.0.1 fzapp.gjfzpt.cn
+127.0.0.1 fzapph5.gjfzpt.cn
+127.0.0.1 fzapph5v1.gjfzpt.cn
+127.0.0.1 chanct.cn
+127.0.0.1 fzapp.chanct.cn
+127.0.0.1 oss.chanct.cn
+127.0.0.1 mps.gov.cn
+127.0.0.1 www.mps.gov.cn
+127.0.0.1 beian.mps.gov.cn
+127.0.0.1 12389.gov.cn
+127.0.0.1 www.12389.gov.cn
+127.0.0.1 beian.gov.cn
+127.0.0.1 www.beian.gov.cn
+127.0.0.1 cac.gov.cn
+127.0.0.1 www.cac.gov.cn
+127.0.0.1 mss.gov.cn
+127.0.0.1 www.mss.gov.cn
+127.0.0.1 piyao.org.cn
+127.0.0.1 www.piyao.org.cn
 
 # 5. 华为 & 鸿蒙生态终端反诈、安全风控、盘古大模型与行为审计
 127.0.0.1 metrics.data.hicloud.com
