@@ -75,7 +75,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults |
 | `scripts/uninstall.sh` | 卸载本仓库写入的部分并保留备份 |
 
-代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；升级后一般不用重做。手机不要贴这份宽关键字，改贴 [`rules/ios.core.rules`](rules/ios.core.rules)，说明见 [`rules/IOS.md`](rules/IOS.md)。本机操作对照见 `LOCAL.md`。上网与 VPN 边界见 [`rules/IMPACT.md`](rules/IMPACT.md)。
+代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Mac 上的 Clash / Surge；升级后一般不用重做。手机用下面的「iPhone / iPad 安装」，不要贴这份宽关键字。本机操作对照见 `LOCAL.md`。上网与 VPN 边界见 [`rules/IMPACT.md`](rules/IMPACT.md)。
 
 系统小版本 OTA 后，`/etc/hosts` 和 `/etc/pf.conf` 可能被洗掉，再跑一次：
 
@@ -83,6 +83,22 @@ sudo ./scripts/status.sh
 sudo ./scripts/install.sh
 sudo ./scripts/status.sh
 ```
+
+## iPhone / iPad 安装（iOS 26 / 27）
+
+手机没有 hosts 和 PF。规则贴进**已经占着 VPN 槽**的那个代理，不要再装第二个永远在线的 VPN。iOS 26 和 27 用同一份。国行千问和百度视觉搜索从 **iOS 27.3** 才出站，提前装上，升级当天就生效。
+
+1. 「设置 → Apple 智能与 Siri」关掉 Apple 智能。端侧翻译、消除、摘要不走这些域名，关不掉就还在本地跑。不要登录千问。AirPods / Apple Watch 的实时翻译从这台 iPhone 出去，拦手机即可。
+2. 打开 [`rules/ios.core.rules`](rules/ios.core.rules)，只复制里面的 `DOMAIN-SUFFIX,...,REJECT` 行。不要复制 Mac 的 [`rules/clash.rules.txt`](rules/clash.rules.txt)：宽关键字会误伤支付宝、淘宝和百度普通站，`PROCESS-NAME` 在 iOS 上匹配不到。
+3. 贴到当前代理规则的**最前面**，并让系统流量进这个代理：
+   - **Surge**：配置编辑器 → `[Rule]` 最上方。打开增强模式，不要改用系统 HTTP 代理代替它。
+   - **Stash / Clash Meta**：贴到 `rules:` 最前面，每行补成 `- DOMAIN-SUFFIX,qianwen.com,REJECT`。打开虚拟网卡 / TUN。
+   - **Shadowrocket**：配置 → 文本编辑 → `[Rule]` 最上方。类型保持 `DOMAIN-SUFFIX`。
+4. 看最近请求：`qianwen.com`（或 `prod-yabuli.qianwen.com`）和 `graph.baidu.com` 应为拒绝。支付宝、微信、App Store 仍能打开。iOS 26 上这两条域名可能还没出现，升到 27.3 后再看一次。
+
+可选模块默认不要开。文件在 [`rules/ios.optional/`](rules/ios.optional/)，文件头写了会坏什么：云上贵州会伤中国区 Apple 账户和 iCloud，运营商会伤营业厅和本机号登录，Ultimate 整域 `alicdn.com` 会伤支付宝、淘宝、钉钉和微信小程序。
+
+改域名请改 `config/hosts.block`，再在仓库根目录执行 `python3 scripts/render-ios-rules.py`。生成文件不要手改。
 
 ## One-click install (recommended)
 
@@ -101,7 +117,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | Audit hosts, PF, LaunchDaemon, defaults |
 | `scripts/uninstall.sh` | Remove what this repo wrote, keep backups |
 
-For the proxy path, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. On iPhone or iPad, paste [`rules/ios.core.rules`](rules/ios.core.rules) instead of the wide Mac keyword list. See [`rules/IOS.md`](rules/IOS.md). Machine-local notes are in `LOCAL.md`. Impact on browsing / VPN: [`rules/IMPACT.md`](rules/IMPACT.md).
+For the proxy path on a Mac, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. iPhone and iPad use the install section below, not that wide keyword list. Machine-local notes are in `LOCAL.md`. Impact on browsing / VPN: [`rules/IMPACT.md`](rules/IMPACT.md).
 
 After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
 
@@ -109,6 +125,22 @@ After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
 sudo ./scripts/install.sh
 sudo ./scripts/status.sh
 ```
+
+## iPhone / iPad install (iOS 26 / 27)
+
+iOS has no hosts file and no PF. Paste rules into the VPN app that **already owns** the packet tunnel. Do not install a second always-on VPN. iOS 26 and 27 share one file. Mainland Qwen and Baidu visual search start dialing out at **iOS 27.3**; install the rules before that update and they apply the day you upgrade.
+
+1. Turn Apple Intelligence off under Settings → Apple Intelligence & Siri. On-device translation, Clean Up, and summaries do not use these domains. Do not sign in to Qwen. AirPods and Apple Watch live translation leave from the paired iPhone, so blocking the phone covers them.
+2. Open [`rules/ios.core.rules`](rules/ios.core.rules) and copy only the `DOMAIN-SUFFIX,...,REJECT` lines. Do not paste the Mac file [`rules/clash.rules.txt`](rules/clash.rules.txt): its wide keywords break Alipay, Taobao, and ordinary Baidu sites, and `PROCESS-NAME` does not match on iOS.
+3. Paste those lines at the **top** of the current proxy rules, and send system traffic through that proxy:
+   - **Surge**: config editor → top of `[Rule]`. Turn on enhanced mode. Do not replace it with the system HTTP proxy.
+   - **Stash / Clash Meta**: top of `rules:`, one YAML item per line, for example `- DOMAIN-SUFFIX,qianwen.com,REJECT`. Turn on the virtual NIC / TUN.
+   - **Shadowrocket**: Config → Edit → top of `[Rule]`. Keep the type as `DOMAIN-SUFFIX`.
+4. In recent requests, `qianwen.com` (or `prod-yabuli.qianwen.com`) and `graph.baidu.com` should be rejected. Alipay, WeChat, and the App Store should still open. On iOS 26 those two names may not show up yet; check again after 27.3.
+
+Leave [`rules/ios.optional/`](rules/ios.optional/) off unless you accept the breakage named in each file header. Guizhou hurts the China Apple Account and iCloud. The carrier list hurts account portals and phone-number login. Ultimate `alicdn.com` hurts Alipay, Taobao, DingTalk, and WeChat mini programs.
+
+Edit domains in `config/hosts.block`, then run `python3 scripts/render-ios-rules.py` from the repo root. Do not hand-edit the generated files.
 
 ---
 

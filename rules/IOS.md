@@ -1,5 +1,7 @@
 # iPhone / iPad（iOS 26 与 iOS 27）
 
+安装步骤写在仓库 README 的「iPhone / iPad 安装（iOS 26 / 27）」和 “iPhone / iPad install (iOS 26 / 27)”。本文件只留规则文件索引。
+
 同一套出站拦截，挂进手机上**已经在用**的代理。不要再装第二个永远在线的 VPN。hosts、PF、LaunchDaemon 是 Mac 的，非越狱 iPhone 写不了，这里也不提供越狱或改系统资格进程的做法。
 
 国行 Apple 智能于 2026-12-15 随 **iOS 27.3** 上手机。iOS 26 还没有千问网关和百度视觉搜索那条出站，但默认规则是同一份：升到 27.3 当天就生效。
