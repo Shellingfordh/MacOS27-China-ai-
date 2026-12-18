@@ -25,6 +25,7 @@ Transparency builds trust. Restrictions invite resistance.
 | 千问登录 `oauth2-open.qianwen.com` | **已补** | Sign in with Qwen / Apple |
 | 百度视觉搜索 `graph.baidu.com` 等 | **已补** | 视觉智能「搜索」 |
 | DashScope / 通义 / DeepSeek / 混元 / 豆包 | 已覆盖 | 旧规则保留并加强 |
+| 微信自带 AI / 腾讯元宝 / 混元 API | **已补** | `yuanbao.tencent.com`、`ai.qq.com`、`api.hunyuan.cloud.tencent.com` 等；不拦 `weixin.qq.com` 消息主干 |
 | 月之暗面 / 智谱 / MiniMax / 阶跃 / 小米 / 硅基流动 / 百川 | **已补** | 常见国内 API |
 | 云上贵州 `*.apple.com.cn` / `*.gccloud.com` | 已覆盖 | iCloud China 相关 |
 | 边缘合规 / 上报相关域名（含地方别名） | **已补** | 见 `config/hosts.block` 与 Clash 对应段 |
@@ -45,6 +46,7 @@ Transparency builds trust. Restrictions invite resistance.
 | Qwen auth `oauth2-open.qianwen.com` | **Added** | Sign in with Qwen / Apple |
 | Baidu visual search `graph.baidu.com`, etc. | **Added** | Visual Intelligence “Search” |
 | DashScope / Tongyi / DeepSeek / Hunyuan / Doubao | Covered | Legacy rules kept and strengthened |
+| WeChat built-in AI / Yuanbao / Hunyuan APIs | **Added** | `yuanbao.tencent.com`, `ai.qq.com`, `api.hunyuan.cloud.tencent.com`, etc.; does **not** block `weixin.qq.com` messaging |
 | Moonshot / Zhipu / MiniMax / StepFun / Xiaomi / SiliconFlow / Baichuan | **Added** | Common domestic APIs |
 | Guizhou iCloud China `*.apple.com.cn` / `*.gccloud.com` | Covered | China iCloud-related endpoints |
 | Edge compliance / reporting domains (incl. regional aliases) | **Added** | See `config/hosts.block` and matching Clash section |
@@ -361,9 +363,14 @@ DOMAIN-KEYWORD,bdstatic,REJECT
 DOMAIN-KEYWORD,baidubce,REJECT
 DOMAIN-KEYWORD,yiyan,REJECT
 
-# ======= 腾讯系 (Tencent / 混元) =======
-DOMAIN-KEYWORD,tencent,REJECT
+# ======= 微信 / 腾讯元宝 / 混元 AI =======
+DOMAIN-SUFFIX,yuanbao.tencent.com,REJECT
+DOMAIN-SUFFIX,ai.qq.com,REJECT
+DOMAIN-SUFFIX,igtm-yuanbao.com,REJECT
+DOMAIN-SUFFIX,api.hunyuan.cloud.tencent.com,REJECT
+DOMAIN-KEYWORD,yuanbao,REJECT
 DOMAIN-KEYWORD,hunyuan,REJECT
+DOMAIN-KEYWORD,tencent,REJECT
 DOMAIN-KEYWORD,myqcloud,REJECT
 
 # ======= 字节跳动系 (ByteDance / 豆包) =======

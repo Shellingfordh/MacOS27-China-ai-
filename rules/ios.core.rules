@@ -7,10 +7,15 @@
 # 端侧模型不走这些域名。请在「设置 → Apple 智能与 Siri」关掉 Apple 智能。
 # 不要拦 Apple 软件更新域名。
 # DOMAIN-SUFFIX,qianwen.com 已盖住 prod-yabuli.qianwen.com 与 oauth2-open.qianwen.com。
-# 规则条数：26
+# 规则条数：43
 
+DOMAIN-SUFFIX,ai.qq.com,REJECT
+DOMAIN-SUFFIX,ai.tencent.com,REJECT
 DOMAIN-SUFFIX,aip.baidubce.com,REJECT
+DOMAIN-SUFFIX,aistudio.tencent.com,REJECT
 DOMAIN-SUFFIX,api.baichuan-ai.com,REJECT
+DOMAIN-SUFFIX,api.hunyuan.cloud.tencent.com,REJECT
+DOMAIN-SUFFIX,api.lkeap.cloud.tencent.com,REJECT
 DOMAIN-SUFFIX,api.minimax.cn,REJECT
 DOMAIN-SUFFIX,api.siliconflow.cn,REJECT
 DOMAIN-SUFFIX,api.stepfun.com,REJECT
@@ -24,14 +29,26 @@ DOMAIN-SUFFIX,doubao.com,REJECT
 DOMAIN-SUFFIX,eligibility.apple.com,REJECT
 DOMAIN-SUFFIX,eligibilityd.apple.com,REJECT
 DOMAIN-SUFFIX,graph.baidu.com,REJECT
+DOMAIN-SUFFIX,hunyuan.ai.tencentcloudapi.com,REJECT
 DOMAIN-SUFFIX,hunyuan.tencent.com,REJECT
+DOMAIN-SUFFIX,hunyuan.tencentcloudapi.com,REJECT
+DOMAIN-SUFFIX,hy.tencent.com,REJECT
+DOMAIN-SUFFIX,igtm-yuanbao.com,REJECT
+DOMAIN-SUFFIX,ima.qq.com,REJECT
 DOMAIN-SUFFIX,image.baidu.com,REJECT
 DOMAIN-SUFFIX,moonshot.cn,REJECT
 DOMAIN-SUFFIX,qianfan.baidubce.com,REJECT
 DOMAIN-SUFFIX,qianwen.com,REJECT
 DOMAIN-SUFFIX,qwen.ai,REJECT
 DOMAIN-SUFFIX,qwen.alicdn.com,REJECT
+DOMAIN-SUFFIX,tencentyuanbao.cn,REJECT
+DOMAIN-SUFFIX,tencentyuanbao.com,REJECT
+DOMAIN-SUFFIX,tokenhub.tencentmaas.com,REJECT
 DOMAIN-SUFFIX,tongyi.ai,REJECT
 DOMAIN-SUFFIX,tongyi.aliyun.com,REJECT
+DOMAIN-SUFFIX,welm.weixin.qq.com,REJECT
 DOMAIN-SUFFIX,yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com,REJECT
+DOMAIN-SUFFIX,yb.tencent.com,REJECT
 DOMAIN-SUFFIX,yiyan.baidu.com,REJECT
+DOMAIN-SUFFIX,yuanbao.tencent.com,REJECT
+DOMAIN-SUFFIX,yuanfang.tencent.com,REJECT

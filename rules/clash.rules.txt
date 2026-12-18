@@ -28,9 +28,32 @@ DOMAIN-KEYWORD,bdstatic,REJECT
 DOMAIN-KEYWORD,baidubce,REJECT
 DOMAIN-KEYWORD,yiyan,REJECT
 
-# ======= 腾讯系 (Tencent / 混元) =======
-DOMAIN-KEYWORD,tencent,REJECT
+# ======= 微信 / 腾讯元宝 / 混元 AI（先窄后宽）=======
+# 微信自带 AI、元宝、混元 API。不要再用 DOMAIN-SUFFIX,weixin.qq.com。
+DOMAIN-SUFFIX,yuanbao.tencent.com,REJECT
+DOMAIN-SUFFIX,yb.tencent.com,REJECT
+DOMAIN-SUFFIX,ai.qq.com,REJECT
+DOMAIN-SUFFIX,ai.tencent.com,REJECT
+DOMAIN-SUFFIX,open.yuanbao.tencent.com,REJECT
+DOMAIN-SUFFIX,tencentyuanbao.com,REJECT
+DOMAIN-SUFFIX,tencentyuanbao.cn,REJECT
+DOMAIN-SUFFIX,yuanfang.tencent.com,REJECT
+DOMAIN-SUFFIX,igtm-yuanbao.com,REJECT
+DOMAIN-SUFFIX,api.hunyuan.cloud.tencent.com,REJECT
+DOMAIN-SUFFIX,api.hunyuan.tencent.com,REJECT
+DOMAIN-SUFFIX,hunyuan.tencentcloudapi.com,REJECT
+DOMAIN-SUFFIX,hunyuan.ai.tencentcloudapi.com,REJECT
+DOMAIN-SUFFIX,aistudio.tencent.com,REJECT
+DOMAIN-SUFFIX,hy.tencent.com,REJECT
+DOMAIN-SUFFIX,tokenhub.tencentmaas.com,REJECT
+DOMAIN-SUFFIX,api.lkeap.cloud.tencent.com,REJECT
+DOMAIN-SUFFIX,ima.qq.com,REJECT
+DOMAIN-SUFFIX,welm.weixin.qq.com,REJECT
+DOMAIN-KEYWORD,yuanbao,REJECT
 DOMAIN-KEYWORD,hunyuan,REJECT
+DOMAIN-KEYWORD,tencentmaas,REJECT
+# 宽关键字会误伤普通腾讯站；Mac 若已开梯子 Fake-IP 可保留，手机请只用上面窄规则
+DOMAIN-KEYWORD,tencent,REJECT
 DOMAIN-KEYWORD,myqcloud,REJECT
 
 # ======= 字节跳动系 (ByteDance / 豆包) =======

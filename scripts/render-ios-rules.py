@@ -33,6 +33,7 @@ SECTION_MODULE = {
     "2": "guizhou",
     "3": "core",
     "3b": "core",
+    "3c": "core",
     "4": "reporting",
     "4b": "carrier",
     "4c": "carrier",
@@ -203,7 +204,7 @@ def render_one_click(core_count: int) -> None:
     sgmodule = "\n".join(
         [
             "#!name=China AI Core Block",
-            "#!desc=Reject mainland Apple Intelligence cloud extension, eligibility, and model APIs on iOS 26/27. Does not replace your proxy subscription.",
+            "#!desc=Reject mainland Apple Intelligence cloud extension, WeChat/Yuanbao/Hunyuan AI hosts, eligibility, and model APIs on iOS 26/27. Does not replace your proxy subscription.",
             "#!category=Privacy",
             "#!arguments=",
             "",

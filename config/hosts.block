@@ -41,6 +41,30 @@
 127.0.0.1 volces.com
 127.0.0.1 ark.cn-beijing.volces.com
 
+# 3c. 微信 / 腾讯元宝 / 混元 AI（微信自带 AI、元宝 App/小程序、混元 API）
+# 只点名 AI 入口与模型 API。不要整域 weixin.qq.com / qq.com，否则聊天、支付、小程序会一起挂。
+127.0.0.1 yuanbao.tencent.com
+127.0.0.1 yb.tencent.com
+127.0.0.1 ai.qq.com
+127.0.0.1 ai.tencent.com
+127.0.0.1 open.yuanbao.tencent.com
+127.0.0.1 tencentyuanbao.com
+127.0.0.1 tencentyuanbao.cn
+127.0.0.1 yuanfang.tencent.com
+127.0.0.1 igtm-yuanbao.com
+127.0.0.1 yuanbao.igtm-yuanbao.com
+127.0.0.1 yuanfang.igtm-yuanbao.com
+127.0.0.1 api.hunyuan.cloud.tencent.com
+127.0.0.1 api.hunyuan.tencent.com
+127.0.0.1 hunyuan.tencentcloudapi.com
+127.0.0.1 hunyuan.ai.tencentcloudapi.com
+127.0.0.1 aistudio.tencent.com
+127.0.0.1 hy.tencent.com
+127.0.0.1 tokenhub.tencentmaas.com
+127.0.0.1 api.lkeap.cloud.tencent.com
+127.0.0.1 ima.qq.com
+127.0.0.1 welm.weixin.qq.com
+
 # 3b. 其他国内模型厂商 API (月之暗面/智谱/MiniMax/阶跃/小米/硅基流动/百川)
 127.0.0.1 api.moonshot.cn
 127.0.0.1 moonshot.cn
