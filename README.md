@@ -32,6 +32,7 @@ Transparency builds trust. Restrictions invite resistance.
 | 企业 SWG / VPN Agent / 安装统计回传 | **已补** | 如深信服 / 奇安信 / deepinstall 等客户端回调 |
 | Ultimate CDN / 云厂商整域（如 `alicdn.com`） | 已收录 | **会误伤**依赖这些 CDN 的国内站直连；见下方影响说明 |
 | 端侧模型下载与本地推理 | **网络规则掐不断** | 请在「Apple 智能与 Siri」关闭 |
+| iPhone / iPad（iOS 26 与 27） | **已加** | 默认只贴 [`rules/ios.core.rules`](rules/ios.core.rules)；整域 CDN 与运营商在 `rules/ios.optional/` |
 
 官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
 
@@ -51,6 +52,7 @@ Transparency builds trust. Restrictions invite resistance.
 | Enterprise SWG / VPN agent / install-stat callbacks | **Added** | e.g. Sangfor / Qianxin / deepinstall client callbacks |
 | Ultimate whole-domain CDN / cloud pins (e.g. `alicdn.com`) | Included | **Can break** domestic sites that need those CDNs on direct path; see impact notes |
 | On-device model download & local inference | **Not blockable by network rules** | Turn off Apple Intelligence in Settings |
+| iPhone / iPad (iOS 26 and 27) | **Added** | Default file is [`rules/ios.core.rules`](rules/ios.core.rules); whole-domain CDN and carrier lists stay in `rules/ios.optional/` |
 
 Official references: [How to get Apple Intelligence in China](https://support.apple.com/en-us/127035) · [Newsroom 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
 
@@ -73,7 +75,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults |
 | `scripts/uninstall.sh` | 卸载本仓库写入的部分并保留备份 |
 
-代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；升级后一般不用重做。本机操作对照见 `LOCAL.md`。上网与 VPN 边界见 [`rules/IMPACT.md`](rules/IMPACT.md)。
+代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Clash / Surge；升级后一般不用重做。手机不要贴这份宽关键字，改贴 [`rules/ios.core.rules`](rules/ios.core.rules)，说明见 [`rules/IOS.md`](rules/IOS.md)。本机操作对照见 `LOCAL.md`。上网与 VPN 边界见 [`rules/IMPACT.md`](rules/IMPACT.md)。
 
 系统小版本 OTA 后，`/etc/hosts` 和 `/etc/pf.conf` 可能被洗掉，再跑一次：
 
@@ -99,7 +101,7 @@ sudo ./scripts/status.sh
 | `scripts/status.sh` | Audit hosts, PF, LaunchDaemon, defaults |
 | `scripts/uninstall.sh` | Remove what this repo wrote, keep backups |
 
-For the proxy path, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. Machine-local notes are in `LOCAL.md`. Impact on browsing / VPN: [`rules/IMPACT.md`](rules/IMPACT.md).
+For the proxy path, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. On iPhone or iPad, paste [`rules/ios.core.rules`](rules/ios.core.rules) instead of the wide Mac keyword list. See [`rules/IOS.md`](rules/IOS.md). Machine-local notes are in `LOCAL.md`. Impact on browsing / VPN: [`rules/IMPACT.md`](rules/IMPACT.md).
 
 After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
 

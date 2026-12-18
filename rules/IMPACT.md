@@ -26,6 +26,14 @@
 - 不要把 `github.com` 永久写进 `/etc/hosts`；临时钉 IP 容易和 TLS/节点路径打架。
 - 梯子控制面域名（订阅 / API）不要加入屏蔽列表。
 
+## iPhone / iPad
+
+- 规则写进**当前这一个** VPN 客户端。iOS 只有一条数据包隧道，再装一个永远在线的代理会把原来的挤掉。
+- 默认用 `rules/ios.core.rules`。不要把 Mac 的 `rules/clash.rules.txt` 原样贴进手机：里面的 `DOMAIN-KEYWORD,baidu/alicdn/tencent` 和 `PROCESS-NAME` 要么误伤日常 App，要么在 iOS 上根本匹配不到。
+- `rules/ios.optional/ultimate.rules` 里的 `alicdn.com` 整域会伤支付宝、淘宝、钉钉和微信小程序。手机默认关闭。
+- `rules/ios.optional/carrier.rules` 会伤营业厅和本机号登录。
+- 端侧 Apple 智能仍要在系统设置里关闭。安装步骤见 `rules/IOS.md`。
+
 ## 建议用法
 
 1. 继续开梯子上网；本仓库规则用于挡资格审查、模型扩展、CPE/企业 Agent 回传。  

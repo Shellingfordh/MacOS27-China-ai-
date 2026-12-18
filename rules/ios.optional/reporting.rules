@@ -1,0 +1,50 @@
+# 可选：上报、企业 Agent、华为与安全厂商
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。含政府站点、企业 VPN 客户端回调、华为整域和 360 / 腾讯管家一类主机。
+# 个人 iPhone 上通常没有对应进程。打开后，被点名的网站和厂商 App 会打不开。
+# 规则条数：44
+
+DOMAIN-SUFFIX,12389.gov.cn,REJECT
+DOMAIN-SUFFIX,360.cn,REJECT
+DOMAIN-SUFFIX,360safe.com,REJECT
+DOMAIN-SUFFIX,96110.gov.cn,REJECT
+DOMAIN-SUFFIX,antiy.com,REJECT
+DOMAIN-SUFFIX,antiyholdings.com,REJECT
+DOMAIN-SUFFIX,app-ads-services.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services-att.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
+DOMAIN-SUFFIX,beian.gov.cn,REJECT
+DOMAIN-SUFFIX,cac.gov.cn,REJECT
+DOMAIN-SUFFIX,chanct.cn,REJECT
+DOMAIN-SUFFIX,cyberpolice.cn,REJECT
+DOMAIN-SUFFIX,dbappsecurity.com.cn,REJECT
+DOMAIN-SUFFIX,deepinstall.com,REJECT
+DOMAIN-SUFFIX,fzapp.gajg.gov.cn,REJECT
+DOMAIN-SUFFIX,gjfzpt.cn,REJECT
+DOMAIN-SUFFIX,guanjia.qq.com,REJECT
+DOMAIN-SUFFIX,hicloud.com,REJECT
+DOMAIN-SUFFIX,huawei.com,REJECT
+DOMAIN-SUFFIX,huaweicloud.com,REJECT
+DOMAIN-SUFFIX,huorong.cn,REJECT
+DOMAIN-SUFFIX,keheen.com,REJECT
+DOMAIN-SUFFIX,leadsec.com.cn,REJECT
+DOMAIN-SUFFIX,mfa.gov.cn,REJECT
+DOMAIN-SUFFIX,mps.gov.cn,REJECT
+DOMAIN-SUFFIX,mss.gov.cn,REJECT
+DOMAIN-SUFFIX,netentsec.com,REJECT
+DOMAIN-SUFFIX,nsfocus.com,REJECT
+DOMAIN-SUFFIX,nsfocusglobal.com,REJECT
+DOMAIN-SUFFIX,opinstallinit.com,REJECT
+DOMAIN-SUFFIX,piyao.org.cn,REJECT
+DOMAIN-SUFFIX,qax.com,REJECT
+DOMAIN-SUFFIX,qianxin.com,REJECT
+DOMAIN-SUFFIX,qihu.com,REJECT
+DOMAIN-SUFFIX,s.pc.qq.com,REJECT
+DOMAIN-SUFFIX,sangfor.com,REJECT
+DOMAIN-SUFFIX,sangfor.com.cn,REJECT
+DOMAIN-SUFFIX,security.alibaba.com,REJECT
+DOMAIN-SUFFIX,tianyu.qq.com,REJECT
+DOMAIN-SUFFIX,topsec.com.cn,REJECT
+DOMAIN-SUFFIX,venustech.com.cn,REJECT
+DOMAIN-SUFFIX,vmall.com,REJECT
+DOMAIN-SUFFIX,webthreat.gov.cn,REJECT

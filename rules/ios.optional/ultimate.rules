@@ -1,0 +1,27 @@
+# 可选：Ultimate 整域 CDN 与云厂商
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。DOMAIN-SUFFIX,alicdn.com 会伤支付宝、淘宝、钉钉、微信小程序和大量国内网页。
+# Mac 上若开着梯子 Fake-IP，可以承受这份清单；手机日常直连不要开。
+# dashscope.aliyuncs.com 与 qwen.alicdn.com 已放进默认规则，不在这里重复。
+# 规则条数：20
+
+DOMAIN-SUFFIX,alicdn.com,REJECT
+DOMAIN-SUFFIX,aliyun.com,REJECT
+DOMAIN-SUFFIX,aliyuncs.com,REJECT
+DOMAIN-SUFFIX,api.vllm.ai,REJECT
+DOMAIN-SUFFIX,bytednsdoc.com,REJECT
+DOMAIN-SUFFIX,byteimg.com,REJECT
+DOMAIN-SUFFIX,cdn.myhuaweicloud.com,REJECT
+DOMAIN-SUFFIX,gtimg.cn,REJECT
+DOMAIN-SUFFIX,gtimg.com,REJECT
+DOMAIN-SUFFIX,hwclouds.com,REJECT
+DOMAIN-SUFFIX,iam.myhuaweicloud.com,REJECT
+DOMAIN-SUFFIX,myqcloud.com,REJECT
+DOMAIN-SUFFIX,obs.cn-north-4.myhuaweicloud.com,REJECT
+DOMAIN-SUFFIX,pstatp.com,REJECT
+DOMAIN-SUFFIX,qcloud.com,REJECT
+DOMAIN-SUFFIX,snssdk.com,REJECT
+DOMAIN-SUFFIX,tencent-cloud.com,REJECT
+DOMAIN-SUFFIX,tencentcloudapi.com,REJECT
+DOMAIN-SUFFIX,toutiaoimg.com,REJECT
+DOMAIN-SUFFIX,volcengine.com,REJECT

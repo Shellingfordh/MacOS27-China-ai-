@@ -1,0 +1,43 @@
+# 可选：运营商门户与家庭网关回调
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。会伤 10086 / 10010 / 189 / 10099 营业厅、本机号登录和宽带 App。
+# 拦的是手机自己连出去的域名，关不掉运营商网关侧审计。
+# 规则条数：37
+
+DOMAIN-SUFFIX,10010.com,REJECT
+DOMAIN-SUFFIX,10086.cn,REJECT
+DOMAIN-SUFFIX,10099.cn,REJECT
+DOMAIN-SUFFIX,189.cn,REJECT
+DOMAIN-SUFFIX,21cn.com,REJECT
+DOMAIN-SUFFIX,bbums.cn,REJECT
+DOMAIN-SUFFIX,bbums.org.cn,REJECT
+DOMAIN-SUFFIX,besttone.com,REJECT
+DOMAIN-SUFFIX,cbn.com.cn,REJECT
+DOMAIN-SUFFIX,chbn.com.cn,REJECT
+DOMAIN-SUFFIX,chinabroadcast.cn,REJECT
+DOMAIN-SUFFIX,chinabtn.com,REJECT
+DOMAIN-SUFFIX,chinamobile.com,REJECT
+DOMAIN-SUFFIX,chinatelecom.cn,REJECT
+DOMAIN-SUFFIX,chinatelecom.com.cn,REJECT
+DOMAIN-SUFFIX,chinaunicom.cn,REJECT
+DOMAIN-SUFFIX,chinaunicom.com,REJECT
+DOMAIN-SUFFIX,cmcc.com,REJECT
+DOMAIN-SUFFIX,cmic.site,REJECT
+DOMAIN-SUFFIX,cmicrwx.cn,REJECT
+DOMAIN-SUFFIX,cmpassport.com,REJECT
+DOMAIN-SUFFIX,edatahome.com,REJECT
+DOMAIN-SUFFIX,hbteleitms.com,REJECT
+DOMAIN-SUFFIX,hljtele.com,REJECT
+DOMAIN-SUFFIX,jltele.com,REJECT
+DOMAIN-SUFFIX,komect.com,REJECT
+DOMAIN-SUFFIX,lnitms.com,REJECT
+DOMAIN-SUFFIX,m.wo.cn,REJECT
+DOMAIN-SUFFIX,monternet.com,REJECT
+DOMAIN-SUFFIX,nmgtele.com,REJECT
+DOMAIN-SUFFIX,rms.mobile.com,REJECT
+DOMAIN-SUFFIX,scmcc.com.cn,REJECT
+DOMAIN-SUFFIX,sxchinamobile.com,REJECT
+DOMAIN-SUFFIX,topway.cn,REJECT
+DOMAIN-SUFFIX,wo.com.cn,REJECT
+DOMAIN-SUFFIX,wostore.cn,REJECT
+DOMAIN-SUFFIX,www.jsshuzijiating.com,REJECT

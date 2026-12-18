@@ -1,0 +1,11 @@
+# 可选：云上贵州 / iCloud 中国区相关主机
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。会伤中国区 Apple 账户、iCloud 与部分 Apple 服务配置。
+# 只拦 hosts.block 第 2 段点名的主机，不是整个 apple.com.cn。
+# 规则条数：5
+
+DOMAIN-SUFFIX,configuration.apple.com.cn,REJECT
+DOMAIN-SUFFIX,identity.apple.com.cn,REJECT
+DOMAIN-SUFFIX,secure.gccloud.com,REJECT
+DOMAIN-SUFFIX,sso.gccloud.com,REJECT
+DOMAIN-SUFFIX,static.gccloud.com,REJECT
