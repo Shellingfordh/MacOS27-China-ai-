@@ -88,25 +88,45 @@ sudo ./scripts/status.sh
 
 ## iPhone / iPad 安装（iOS 26 / 27）
 
-手机没有 hosts 和 PF。规则挂进**已经占着 VPN 槽**的那个代理，不要另装第二个永远在线的 VPN。iOS 26 和 27 用同一份。国行千问和百度视觉搜索从 **iOS 27.3** 才出站，提前装上，升级当天就生效。先关掉「设置 → Apple 智能与 Siri」。
+手机没有 hosts 和 PF。先关掉「设置 → Apple 智能与 Siri」。iOS 26 / 27 用同一份规则；国行千问 / 百度视觉搜索从 **27.3** 才出站。
 
-### Shadowrocket（唯一可靠装法：复制模块 URL）
+### 放哪里：Shadowrocket 的「配置」，不是系统 VPN 描述文件
 
-网页上的「一键唤起 / URL Scheme」经常无效——这是 Shadowrocket 侧限制，不是规则没发布。  
-**可靠做法就是你后来用的那条：复制模块 URL → 配置 → 模块 → ➕。**
+| 位置 | 要不要放本仓库规则 |
+|---|---|
+| **Shadowrocket → 底部「配置」→「模块」** | **要。** 唯一支持的安装入口 |
+| Shadowrocket → Home（首页） | 不要。只放节点订阅 |
+| iPhone **设置 → 通用 → VPN 与设备管理 / VPN** | **不要、也放不进。** 苹果自带 VPN 描述文件不支持 `DOMAIN-SUFFIX` / `RULE-SET` |
+| 再装第二个「永远在线」的 VPN App | 不要。iOS 只有一条数据包隧道，会把 Shadowrocket 挤掉 |
 
-1. 复制模块 URL（优先 GitHub Pages，没有 jsDelivr 那种 `@`）：
+Shadowrocket **连上之后**，它自己会占用系统状态栏里的 VPN，规则这时才对全局流量生效。  
+所以是：「规则写在 App 的**配置**里」→「打开 Shadowrocket 连接」→「系统 VPN 开关跟着亮」。  
+**不是**把规则写进「设置 → VPN」里的某个 `.mobileconfig`。
+
+非越狱 iPhone 无法像 Mac 那样改 `/etc/hosts` 或 PF；也不能把 Clash/Shadowrocket 规则塞进苹果 IKEv2/IPSec 描述文件。要系统级拦截，仍然依赖 Shadowrocket / Surge / Stash 这类隧道 App。
+
+### Shadowrocket（唯一可靠装法：复制模块 URL → 配置）
+
+网页「一键唤起 / URL Scheme」经常无效。可靠做法：
+
+1. 复制模块 URL：
 
 ```text
 https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule
 ```
 
-2. 打开 Shadowrocket → 底部 **配置**（不是 Home）→ **模块** → 右上角 **➕** → 粘贴 → 下载 → 打开开关  
-3. 全局路由选 **配置**
+2. 打开 **Shadowrocket** → 底部 **配置（Config）**（不是 Home，也不是系统「设置→VPN」）  
+3. 点 **模块** → 右上角 **➕** → 粘贴 → 下载 → **打开开关**  
+4. 顶部全局路由选 **配置**  
+5. 回到 Home（或连接页）**打开 VPN 连接**——这时系统状态栏才会出现 VPN，规则才生效
 
-成功标志：配置 → 模块里出现 **China AI Core Block**（通常只有 1 条 RULE-SET）。Home 不会出现任何新增。
+成功标志：
 
-安装页也改成以「复制」为主：https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
+- Shadowrocket **配置 → 模块** 里有 **China AI Core Block**（通常只有 1 条 RULE-SET）  
+- 连接打开后，系统状态栏有 VPN 图标  
+- Home /「设置→VPN」里**不会**多出一条叫 China AI 的独立描述文件——这是正常的
+
+安装页：https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
 
 #### 为什么「复制 RULE-SET 去添加」也没有
 
@@ -179,35 +199,24 @@ sudo ./scripts/status.sh
 
 iOS has no hosts or PF. Attach rules to the VPN app that **already owns** the packet tunnel. Do not install a second always-on VPN. iOS 26 and 27 share one list. Mainland Qwen and Baidu visual search start at **iOS 27.3**. Turn Apple Intelligence off first.
 
-### Shadowrocket (use Config, not Home)
+### Where it goes: Shadowrocket Config, not iOS Settings → VPN
 
-**Home only lists servers / subscriptions.** This module and RULE-SET never appear on Home. Looking at Home always looks like “nothing new.”
+| Place | Use |
+|---|---|
+| **Shadowrocket → Config → Modules** | **Yes.** Supported install path |
+| Shadowrocket Home | No. Servers only |
+| iPhone **Settings → VPN** | **No.** Apple VPN profiles cannot hold `RULE-SET` / `DOMAIN-SUFFIX` lists |
+| A second always-on VPN app | No. It steals the single packet-tunnel slot |
 
-Working path:
-
-1. Shadowrocket → bottom **Config** (not Home)
-2. **Modules** → **+** → paste the module URL → download → enable
-3. Set global routing to **Config**
-
-```text
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
-```
-
-You should see **China AI Core Block** under Config → Modules, usually with **one** `RULE-SET` line. The remote list has ~43 hosts:  
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
-
-To add RULE-SET without a module: Config → ⓘ on the active profile → Rules → **+** → type `RULE-SET`, policy `REJECT`, value = **URL only** (not the full `RULE-SET,url,REJECT` line):
+After the module is enabled, **connect Shadowrocket**. That connection *is* the system VPN. Rules do not appear as a separate profile under Settings → VPN.
 
 ```text
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43
+https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule
 ```
 
-Paste into Home → Subscribe will do nothing useful. Paste the full `RULE-SET,...` line only in Config → text editor → `[Rule]`.
+Copy → Shadowrocket **Config** → **Modules** → **+** → paste → enable → set routing to Config → connect VPN.
 
 Install page: https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
-
-Surge / Stash: same module URL, or Stash override  
-`https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride`
 
 ### Manual paste (fallback)
 

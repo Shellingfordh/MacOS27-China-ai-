@@ -28,12 +28,13 @@
 
 ## iPhone / iPad
 
-- 规则写进**当前这一个** VPN 客户端。iOS 只有一条数据包隧道，再装一个永远在线的代理会把原来的挤掉。
-- 默认装 `rules/ios/china-ai-core.sgmodule`，或订阅 `rules/ios/core.list`。不要把 Mac 的 `rules/clash.rules.txt` 原样贴进手机：里面的 `DOMAIN-KEYWORD,baidu/alicdn/tencent` 和 `PROCESS-NAME` 要么误伤日常 App，要么在 iOS 上根本匹配不到。
-- 微信自带 AI / 元宝拦的是 `yuanbao.tencent.com`、`ai.qq.com`、混元 API 等。默认**不**拦 `weixin.qq.com`，聊天和支付应仍可用；元宝对话、小程序与混元云端会挂。
-- `rules/ios.optional/ultimate.rules` 里的 `alicdn.com` 整域会伤支付宝、淘宝、钉钉和微信小程序。手机默认关闭。
-- `rules/ios.optional/carrier.rules` 会伤营业厅和本机号登录。
-- 端侧 Apple 智能仍要在系统设置里关闭。安装步骤见仓库 README 的「iPhone / iPad 安装」。
+- 规则写进 Shadowrocket / Surge / Stash 的 **App 内配置（Config / 模块）**，不是「设置 → VPN」里的系统描述文件。苹果自带 VPN 不支持本仓库的 `RULE-SET`。
+- Shadowrocket **连接后**会占用系统 VPN 槽；规则随这条隧道生效。配置 → 模块里能看到 China AI Core Block，系统 VPN 列表里不会多出单独一条。
+- iOS 只有一条数据包隧道，再装一个永远在线的代理会把原来的挤掉。
+- 默认装 `rules/ios/china-ai-core.sgmodule`，或订阅 `rules/ios/core.list`。不要把 Mac 的 `rules/clash.rules.txt` 原样贴进手机。
+- 微信自带 AI / 元宝拦的是 `yuanbao.tencent.com`、`ai.qq.com`、混元 API 等。默认**不**拦 `weixin.qq.com`。
+- `rules/ios.optional/ultimate.rules` 的 `alicdn.com` 整域会伤支付宝等；手机默认关闭。
+- 端侧 Apple 智能仍要在系统设置里关闭。安装步骤见 README「iPhone / iPad 安装」。
 
 ## 建议用法
 

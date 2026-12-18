@@ -331,20 +331,21 @@ def render_one_click(core_count: int) -> None:
 </head>
 <body>
   <main>
-    <h1>Shadowrocket 安装</h1>
-    <p class="ok">官方支持的装法只有一种：复制模块 URL → App「配置 → 模块 → ➕」粘贴。URL Scheme「一键唤起」经常无效，不是你没装上。</p>
-    <p class="warn">Home 不会出现这条规则。RULE-SET 表单不要贴模块 URL，也不要贴整行 RULE-SET,...,REJECT。</p>
+    <h1>Shadowrocket：放到「配置」</h1>
+    <p class="ok">规则放在 App 底部「配置 → 模块」，不是系统「设置 → VPN」，也不是 Home。</p>
+    <p class="warn">苹果系统 VPN 描述文件塞不进这些规则。Shadowrocket 连接后会占用系统 VPN 槽，规则才全局生效。</p>
     <div class="card">
       <p><strong>1. 复制模块 URL</strong></p>
       <button class="btn" type="button" data-copy="{pages_module}">复制模块 URL</button>
       <p class="mono">{pages_module}</p>
-      <p><strong>2. 打开 Shadowrocket</strong></p>
+      <p><strong>2. Shadowrocket → 配置 → 模块</strong></p>
       <ol style="padding-left:1.2rem;color:#b7c3dc;font-size:0.9rem;">
-        <li>底部「配置」（不是 Home）</li>
-        <li>「模块」→ 右上角 ➕ → 粘贴 → 下载 → 打开开关</li>
+        <li>底部「配置」（Config），不是 Home，也不是系统设置</li>
+        <li>「模块」→ ➕ → 粘贴 → 下载 → 打开开关</li>
         <li>全局路由选「配置」</li>
+        <li>回到连接页，打开 VPN（这时系统状态栏才出现 VPN）</li>
       </ol>
-      <p>成功标志：配置 → 模块里出现 <strong>China AI Core Block</strong>（里面通常只有 1 条 RULE-SET，约 {core_count} 个域名在远程列表里）。</p>
+      <p>成功：配置→模块有 <strong>China AI Core Block</strong>。系统「设置→VPN」不会多出单独一条——正常。</p>
     </div>
     <div class="card">
       <p><strong>只用 RULE-SET、不加模块时</strong></p>
