@@ -1,4 +1,4 @@
-# macOS-Anti-Censorship-Shield
+# macOS&iOS-Anti-Censorship-Shield
 
 如果不开放，就毁灭它——切断国行 Apple 智能的云端扩展、资格审查与国内主流大模型出站通道的硬核隐私加固指南（macOS 15+ / macOS 27+ Golden Gate）。
 
