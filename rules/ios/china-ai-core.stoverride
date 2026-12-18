@@ -7,5 +7,5 @@ rule-providers:
     type: http
     behavior: classical
     format: text
-    url: https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
+    url: https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list
     interval: 86400

@@ -17,43 +17,45 @@
     button.btn.secondary, a.btn.secondary { background: #1f2a44; color: #dbe7ff; }
     code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; word-break: break-all; }
     .warn { color: #fbbf24; }
+    .ok { color: #5eead4; }
   </style>
 </head>
 <body>
   <main>
-    <h1>iPhone / iPad 一键拦截</h1>
-    <p>国行 Apple 智能云端扩展、微信元宝 / 混元、资格域名。先关掉「Apple 智能与 Siri」。不要另装第二个 VPN。</p>
-    <p class="warn">Shadowrocket 的 Home 只显示节点，规则不会出现在 Home。请到「配置 → 模块」查看。模块里通常只有 1 条 RULE-SET；规则集约 43 条。</p>
+    <h1>Shadowrocket 安装</h1>
+    <p class="ok">官方支持的装法只有一种：复制模块 URL → App「配置 → 模块 → ➕」粘贴。URL Scheme「一键唤起」经常无效，不是你没装上。</p>
+    <p class="warn">Home 不会出现这条规则。RULE-SET 表单不要贴模块 URL，也不要贴整行 RULE-SET,...,REJECT。</p>
     <div class="card">
-      <p><strong>Shadowrocket（推荐）</strong></p>
+      <p><strong>1. 复制模块 URL</strong></p>
+      <button class="btn" type="button" data-copy="https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule">复制模块 URL</button>
+      <p class="mono">https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule</p>
+      <p><strong>2. 打开 Shadowrocket</strong></p>
       <ol style="padding-left:1.2rem;color:#b7c3dc;font-size:0.9rem;">
-        <li>打开 App → 底部「配置」（不是 Home）</li>
-        <li>「模块」→ 右上角 ➕ → 粘贴模块 URL → 下载并启用</li>
+        <li>底部「配置」（不是 Home）</li>
+        <li>「模块」→ 右上角 ➕ → 粘贴 → 下载 → 打开开关</li>
         <li>全局路由选「配置」</li>
       </ol>
-      <button class="btn" type="button" data-copy="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule">复制模块 URL（去配置→模块粘贴）</button>
-      <a class="btn secondary" href="shadowrocket://install?module=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FShellingfordh%2FMacOS27-China-ai-%40main%2Frules%2Fios%2Fchina-ai-core.sgmodule">尝试 URL Scheme 唤起（常失败，以复制为准）</a>
-      <a class="btn secondary" href="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list">打开规则集正文（应含 yuanbao）</a>
-      <button class="btn secondary" type="button" data-copy="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43">复制规则集 URL（表单 RULE-SET 用）</button>
-      <p class="mono">https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule</p>
-      <p style="font-size:0.85rem;">表单加 RULE-SET：配置 → ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 内容<strong>只贴 URL</strong>，不要贴整行 RULE-SET,...,REJECT。</p>
+      <p>成功标志：配置 → 模块里出现 <strong>China AI Core Block</strong>（里面通常只有 1 条 RULE-SET，约 43 个域名在远程列表里）。</p>
+    </div>
+    <div class="card">
+      <p><strong>只用 RULE-SET、不加模块时</strong></p>
+      <p style="font-size:0.9rem;">配置 → 当前配置 ⓘ → 规则 → ➕ → 类型选 RULE-SET → 策略选 REJECT → 内容框<strong>只贴下面 URL</strong>：</p>
+      <button class="btn secondary" type="button" data-copy="https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list?v=43">复制规则集 URL（仅 RULE-SET 表单）</button>
+      <p class="mono">https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list?v=43</p>
+      <p class="warn">把模块 URL 贴进 RULE-SET 表单会失败。把 RULE-SET 贴进「模块」也会失败。</p>
+    </div>
+    <div class="card">
+      <a class="btn secondary" href="https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list">打开规则集正文（应含 yuanbao）</a>
+      <a class="btn secondary" href="shadowrocket://install?module=https%3A%2F%2Fshellingfordh.github.io%2FMacOS27-China-ai-%2Frules%2Fios%2Fchina-ai-core.sgmodule">可选：尝试 URL Scheme（常失败）</a>
+      <button class="btn secondary" type="button" data-copy="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule">备用：复制 jsDelivr 模块 URL</button>
     </div>
     <div class="card">
       <p><strong>Surge</strong></p>
-      <a class="btn" href="surge:///install-module?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FShellingfordh%2FMacOS27-China-ai-%40main%2Frules%2Fios%2Fchina-ai-core.sgmodule">一键安装模块</a>
-      <button class="btn secondary" type="button" data-copy="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule">复制模块 URL</button>
-    </div>
-    <div class="card">
+      <button class="btn secondary" type="button" data-copy="https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule">复制模块 URL</button>
+      <a class="btn secondary" href="surge:///install-module?url=https%3A%2F%2Fshellingfordh.github.io%2FMacOS27-China-ai-%2Frules%2Fios%2Fchina-ai-core.sgmodule">尝试 Surge 一键（可选）</a>
       <p><strong>Stash</strong></p>
-      <a class="btn" href="stash://install-override?url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FShellingfordh%2FMacOS27-China-ai-%40main%2Frules%2Fios%2Fchina-ai-core.stoverride">一键安装覆写</a>
-      <button class="btn secondary" type="button" data-copy="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride">复制覆写 URL</button>
-    </div>
-    <div class="card">
-      <p class="warn">GitHub App 里 URL Scheme 常点不开。用 Safari 打开本页，或复制 URL 后在 App 内「模块 / 覆写 → ➕」粘贴。</p>
-      <p>规则集（优先 jsDelivr）：</p>
-      <p class="mono">https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list</p>
-      <p>备用 raw：</p>
-      <p class="mono">https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list</p>
+      <button class="btn secondary" type="button" data-copy="https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.stoverride">复制覆写 URL</button>
+      <a class="btn secondary" href="stash://install-override?url=https%3A%2F%2Fshellingfordh.github.io%2FMacOS27-China-ai-%2Frules%2Fios%2Fchina-ai-core.stoverride">尝试 Stash 一键（可选）</a>
     </div>
   </main>
   <script>
@@ -62,10 +64,12 @@
         const text = el.getAttribute("data-copy") || "";
         try {
           await navigator.clipboard.writeText(text);
-          el.textContent = "已复制";
-          setTimeout(() => { el.textContent = el.dataset.label || "复制"; }, 1200);
+          const old = el.dataset.label || el.textContent;
+          el.dataset.label = old;
+          el.textContent = "已复制，去 Shadowrocket 配置→模块粘贴";
+          setTimeout(() => { el.textContent = el.dataset.label; }, 1600);
         } catch (err) {
-          prompt("复制失败，请手动复制：", text);
+          prompt("自动复制失败，请长按全选复制：", text);
         }
       });
       el.dataset.label = el.textContent;

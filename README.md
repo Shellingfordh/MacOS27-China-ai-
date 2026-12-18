@@ -90,60 +90,52 @@ sudo ./scripts/status.sh
 
 手机没有 hosts 和 PF。规则挂进**已经占着 VPN 槽**的那个代理，不要另装第二个永远在线的 VPN。iOS 26 和 27 用同一份。国行千问和百度视觉搜索从 **iOS 27.3** 才出站，提前装上，升级当天就生效。先关掉「设置 → Apple 智能与 Siri」。
 
-### Shadowrocket（按这个路径装，不要看 Home）
+### Shadowrocket（唯一可靠装法：复制模块 URL）
 
-**Home（首页）只放节点 / 订阅。** 本仓库的模块和 RULE-SET **不会**出现在 Home。去看 Home 永远像「没新增」。
+网页上的「一键唤起 / URL Scheme」经常无效——这是 Shadowrocket 侧限制，不是规则没发布。  
+**可靠做法就是你后来用的那条：复制模块 URL → 配置 → 模块 → ➕。**
 
-实测可用的装法：
-
-1. 打开 Shadowrocket → 底部 **配置（Config）**（不是 Home）
-2. 点 **模块（Modules）** → 右上角 **➕**
-3. 粘贴模块 URL → 下载 → 打开开关启用  
-4. 顶部全局路由选 **配置**（不要停在「代理 / 直连」）
-
-模块 URL：
+1. 复制模块 URL（优先 GitHub Pages，没有 jsDelivr 那种 `@`）：
 
 ```text
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
+https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule
 ```
 
-装好后：配置 → 模块里会出现 **China AI Core Block**；里面通常只有 **1 条** `RULE-SET`（正常）。Safari 打开规则集正文可看到约 43 条域名：  
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
+2. 打开 Shadowrocket → 底部 **配置**（不是 Home）→ **模块** → 右上角 **➕** → 粘贴 → 下载 → 打开开关  
+3. 全局路由选 **配置**
 
-#### 若不用模块、只加 RULE-SET
+成功标志：配置 → 模块里出现 **China AI Core Block**（通常只有 1 条 RULE-SET）。Home 不会出现任何新增。
 
-必须进 **配置 → 当前配置右边 ⓘ → 规则 → 右上角 ➕**：
+安装页也改成以「复制」为主：https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
 
-| 表单字段 | 填什么 |
+#### 为什么「复制 RULE-SET 去添加」也没有
+
+| 你贴到的地方 | 结果 |
 |---|---|
-| 类型 | `RULE-SET` |
-| 策略 | `REJECT` |
-| 内容 | **只贴 URL**（不要贴整行 `RULE-SET,...,REJECT`） |
+| Home / 订阅 | 无效（只认节点） |
+| 配置 → 模块 | 无效（模块只吃 `.sgmodule`，不吃 `.list` / `RULE-SET` 行） |
+| 配置 → ⓘ → 规则 → ➕，类型 RULE-SET，内容贴整行 `RULE-SET,url,REJECT` | 无效（内容框只要纯 URL） |
+| 配置 → ⓘ → 规则 → ➕，类型 RULE-SET，策略 REJECT，内容只贴 URL | 有效 |
+
+RULE-SET 表单只贴：
 
 ```text
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43
+https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list?v=43
 ```
 
-常见失败原因：
-
-- 把模块 URL / RULE-SET 贴进 **Home → 订阅**：Home 只认节点订阅，规则不会出现  
-- 在「添加 RULE-SET」表单里贴整行 `RULE-SET,url,REJECT`：内容框只要 URL  
-- 看 Home / 节点列表：永远看不到这些规则  
-
-只有在 **配置 → 文本编辑 → `[Rule]`** 里，才适合粘贴完整一行：
+文本编辑 `[Rule]` 才贴整行：
 
 ```text
-RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43,REJECT
+RULE-SET,https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list?v=43,REJECT
 ```
 
-核对：数据 → 代理 → 开日志，访问元宝，看 `yuanbao.tencent.com` 是否 REJECT。
-
-安装页（Safari）：https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
+核对：数据 → 代理 → 开日志，访问元宝，看 `yuanbao.tencent.com` 是否 REJECT。规则集正文：  
+https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list
 
 | 其他客户端 | 做法 |
 |---|---|
-| **Surge** | 模块 → 安装新模块 → 同一模块 URL；打开增强模式 |
-| **Stash** | 覆写 → 粘贴 `https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride` |
+| **Surge** | 复制同一模块 URL → 模块 → 安装新模块 |
+| **Stash** | 复制 `https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.stoverride` → 覆写 |
 
 ### 手动逐条粘贴（不推荐）
 

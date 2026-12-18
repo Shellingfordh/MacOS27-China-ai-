@@ -1,11 +1,13 @@
-# === 推荐：模块 URL（Shadowrocket → 配置 → 模块 → ➕；不要贴到 Home）===
+# 唯一推荐：模块 URL → Shadowrocket「配置 → 模块 → ➕」粘贴（Home 无效；URL Scheme 常失败）
+https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/china-ai-core.sgmodule
+
+# 备用模块 URL
 https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
+https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/china-ai-core.sgmodule
 
-# === 表单添加 RULE-SET：配置 → ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 内容只贴下一行 URL ===
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43
+# RULE-SET 表单（配置 → ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT）内容框只贴 URL：
+https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list?v=43
 
-# === 仅文本编辑 [Rule] 时才贴整行（Home / 订阅 / RULE-SET 表单都不要贴整行）===
-RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43,REJECT
-
-# 备用 raw 整行
-RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list?v=43,REJECT
+# 不要把上面的模块 URL 贴进 RULE-SET 表单；模块入口只吃 .sgmodule。
+# 不要把整行 RULE-SET,... 贴进表单；整行只用于「配置 → 文本编辑 → [Rule]」：
+RULE-SET,https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list?v=43,REJECT
