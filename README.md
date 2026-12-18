@@ -1,8 +1,8 @@
 #  iOS / iPadOS / macOS Anti Censorship Shield
 
-如果不开放，就毁灭它——切断国行 Apple 智能的云端扩展、资格审查与国内主流大模型出站通道的硬核隐私加固指南（macOS 15+ / macOS 27+ Golden Gate）。
+如果不开放，就毁灭它——切断国行 Apple 智能的云端扩展、资格审查与国内主流大模型出站通道的硬核隐私加固指南（macOS 15+ / 27+；iOS / iPadOS 26 / 27）。
 
-If Apple refuses transparency and user choice, the community will continue to study and block these outbound paths — a hardcore privacy-hardening guide for macOS 15+ / macOS 27+ (Golden Gate) that severs mainland Apple Intelligence cloud extensions, eligibility enforcement, and outbound traffic to major domestic model / cloud providers.
+If Apple refuses transparency and user choice, the community will continue to study and block these outbound paths — a hardcore privacy-hardening guide for macOS 15+ / 27+ and iOS / iPadOS 26 / 27 that severs mainland Apple Intelligence cloud extensions, eligibility enforcement, and outbound traffic to major domestic model / cloud providers.
 
 **现状（2026-12-15）**：Apple 已随 iOS / iPadOS / macOS **27.3** 在中国大陆正式推出 Apple 智能。端侧能力走本地模型；云端扩展官方接入**阿里千问**（Siri / 写作工具 / 视觉「询问」），视觉「搜索」走**百度识图**。系统还会使用第三方设备端安全机制以符合当地法规。本仓库拦截的是这些**出站通道与资格/审计域名**，不是“解锁海外满血版”的神仙脚本。
 
@@ -60,7 +60,51 @@ Official references: [How to get Apple Intelligence in China](https://support.ap
 
 ---
 
+## Mac 与 iOS / iPadOS：一样吗？
+
+**目标一类，实现不一样。不要把 Mac 的宽规则原样贴到手机。**
+
+两边拦的都是国行 Apple 智能云端扩展、资格域名、千问 / 百度视觉搜索、微信元宝与腾讯混元 API 等出站。域名清单同源：`config/hosts.block`。  
+但手机不能 hosts / PF，默认规则也刻意比 Mac 窄，避免打挂微信聊天、支付宝。
+
+| | Mac | iPhone / iPad |
+|---|---|---|
+| 清单 | `config/hosts.block` | 同一份，生成 [`rules/ios/`](rules/ios/) |
+| 怎么拦 | `sudo ./scripts/install.sh`：hosts + PF + LaunchDaemon；可选 Clash 贴 [`rules/clash.rules.txt`](rules/clash.rules.txt) | 只能进 Shadowrocket / Surge / Stash 的 **Config / 模块** |
+| 系统 VPN / hosts / PF | 有 hosts、PF、开机脚本 | **没有**；不能写进「设置 → VPN」描述文件 |
+| 默认强度 | Clash 仍带宽关键字（如 `DOMAIN-KEYWORD,tencent`）；hosts 含 Ultimate 整域 | 默认只要窄规则：模块 / `core.list` 约 43 条 `DOMAIN-SUFFIX` |
+| `PROCESS-NAME`（如 `eligibilityd`） | Clash 可用 | iOS 匹配不到，已去掉 |
+| 千问 / 百度视觉 / 元宝·混元 | 有 | 有（进默认 core） |
+| 整域 CDN、运营商、云上贵州 | Mac hosts / Clash 更全 | **默认关**，在 [`rules/ios.optional/`](rules/ios.optional/) |
+| 端侧 Apple 智能 | 网络掐不断，设置里关 | 一样 |
+
+Mac 安装见下方「一键安装」。iPhone / iPad 见「iPhone / iPad 安装」——复制模块 URL 到 Shadowrocket **配置 → 模块**，不是 Home，也不是系统 VPN。
+
+## Mac vs iOS / iPadOS: the same?
+
+**Same targets, different delivery. Do not paste the wide Mac Clash file onto a phone.**
+
+Both aim to block mainland Apple Intelligence cloud extension, eligibility hosts, Qwen / Baidu visual search, WeChat Yuanbao and Hunyuan APIs, and similar egress. The domain list is shared: `config/hosts.block`.  
+iOS cannot use hosts or PF, and the phone default is intentionally narrower so WeChat chat and Alipay keep working.
+
+| | Mac | iPhone / iPad |
+|---|---|---|
+| List | `config/hosts.block` | Same source → [`rules/ios/`](rules/ios/) |
+| How | `install.sh`: hosts + PF + LaunchDaemon; optional Clash [`rules/clash.rules.txt`](rules/clash.rules.txt) | Shadowrocket / Surge / Stash **Config / Modules only** |
+| System VPN / hosts / PF | Yes | **No** Apple VPN profiles; no hosts/PF |
+| Default strength | Wide Clash keywords; Ultimate CDN pins in hosts | Narrow ~43 `DOMAIN-SUFFIX` via module / `core.list` |
+| `PROCESS-NAME` | Clash can use | Removed on iOS |
+| Qwen / Baidu visual / Yuanbao | Yes | Yes (in default core) |
+| Whole-domain CDN, carrier, Guizhou | Fuller on Mac | **Off by default** → [`rules/ios.optional/`](rules/ios.optional/) |
+| On-device Apple Intelligence | Turn off in Settings | Same |
+
+Mac: “One-click install” below. iPhone / iPad: “iPhone / iPad install” — paste the module URL into Shadowrocket **Config → Modules**, not Home and not Settings → VPN.
+
+---
+
 ## 一键安装（推荐）
+
+**这节只给 Mac。** iPhone / iPad 不要跑这些脚本，见「iPhone / iPad 安装」和上文「Mac 与 iOS / iPadOS：一样吗？」。
 
 本仓库把本机实际落地过的配置收成脚本：hosts、PF、开机 LaunchDaemon、诊断关闭。无需再手工 `nano`。
 
@@ -88,7 +132,9 @@ sudo ./scripts/status.sh
 
 ## iPhone / iPad 安装（iOS 26 / 27）
 
-手机没有 hosts 和 PF。先关掉「设置 → Apple 智能与 Siri」。iOS 26 / 27 用同一份规则；国行千问 / 百度视觉搜索从 **27.3** 才出站。
+和 Mac **不是同一套实现**。手机没有 hosts / PF，默认也不要用 [`rules/clash.rules.txt`](rules/clash.rules.txt)。对照见上文「Mac 与 iOS / iPadOS：一样吗？」。
+
+先关掉「设置 → Apple 智能与 Siri」。iOS 26 / 27 共用窄规则模块；国行千问 / 百度视觉搜索从 **27.3** 才出站。
 
 ### 放哪里：Shadowrocket 的「配置」，不是系统 VPN 描述文件
 
@@ -171,6 +217,8 @@ https://shellingfordh.github.io/MacOS27-China-ai-/rules/ios/core.list
 
 ## One-click install (recommended)
 
+**Mac only.** For iPhone / iPad see “iPhone / iPad install” and “Mac vs iOS / iPadOS” above.
+
 This repository packages the defenses that were actually landed on a real Mac: hosts block, PF anchors, a boot LaunchDaemon, and diagnostics defaults. No more hand-editing with `nano`.
 
 ```bash
@@ -197,7 +245,9 @@ sudo ./scripts/status.sh
 
 ## iPhone / iPad install (iOS 26 / 27)
 
-iOS has no hosts or PF. Attach rules to the VPN app that **already owns** the packet tunnel. Do not install a second always-on VPN. iOS 26 and 27 share one list. Mainland Qwen and Baidu visual search start at **iOS 27.3**. Turn Apple Intelligence off first.
+Not the same stack as Mac. No hosts/PF; do not paste [`rules/clash.rules.txt`](rules/clash.rules.txt). See “Mac vs iOS / iPadOS” above.
+
+Turn Apple Intelligence off first. iOS 26 / 27 share the narrow module; mainland Qwen / Baidu visual search start at **27.3**.
 
 ### Where it goes: Shadowrocket Config, not iOS Settings → VPN
 
