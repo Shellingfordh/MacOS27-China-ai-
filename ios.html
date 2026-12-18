@@ -22,12 +22,14 @@
 <body>
   <main>
     <h1>iPhone / iPad 一键拦截</h1>
-    <p>国行 Apple 智能云端扩展（千问 / 百度视觉搜索 / 资格域名）。先关掉「Apple 智能与 Siri」。不要另装第二个 VPN。</p>
+    <p>国行 Apple 智能云端扩展、微信元宝 / 混元、资格域名。先关掉「Apple 智能与 Siri」。不要另装第二个 VPN。</p>
+    <p class="warn">装好后界面通常只显示 1 条 RULE-SET，不会列出几十条域名。当前规则集约 43 条。点「打开规则集正文」应能看到 yuanbao.tencent.com。</p>
     <div class="card">
       <p><strong>Shadowrocket</strong>（推荐：模块，自动更新规则集）</p>
       <a class="btn" href="shadowrocket://install?module=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FShellingfordh%2FMacOS27-China-ai-%40main%2Frules%2Fios%2Fchina-ai-core.sgmodule">一键安装模块</a>
+      <a class="btn secondary" href="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list">打开规则集正文（应含 yuanbao）</a>
       <button class="btn secondary" type="button" data-copy="https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule">复制模块 URL</button>
-      <button class="btn secondary" type="button" data-copy="RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list,REJECT">复制 RULE-SET 一行到剪贴板</button>
+      <button class="btn secondary" type="button" data-copy="RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43,REJECT">复制 RULE-SET 一行到剪贴板</button>
       <p class="mono">https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule</p>
     </div>
     <div class="card">

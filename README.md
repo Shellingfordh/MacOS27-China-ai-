@@ -116,6 +116,12 @@ https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china
 
 这不会替换你的节点订阅，只追加 REJECT 规则集，并会按远程 [`rules/ios/core.list`](rules/ios/core.list) 自动更新。
 
+**界面里看起来像没新增，是正常的。** 模块 / 配置里通常只显示 **1 条** `RULE-SET,...`，不会把里面的几十条 `DOMAIN-SUFFIX` 逐条展开。当前线上规则集约 **43** 条（含 `yuanbao.tencent.com`、`ai.qq.com`、`qianwen.com`）。核对办法：
+
+1. Safari 打开规则集正文：https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list  
+2. Shadowrocket：配置 → 模块 → 该模块 → 更新 / 重新下载；或删掉旧模块再装一次。  
+3. 数据 → 代理 → 打开日志，访问元宝或触发微信 AI，看 `yuanbao.tencent.com` / `ai.qq.com` 是否为 REJECT。
+
 ### 剪贴板 / 远程 RULE-SET（已有配置时最快）
 
 复制下面**一整行**，贴到现有配置 `[Rule]` 最前面；或只复制 URL，在 Shadowrocket「配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT」里粘贴：
