@@ -1,0 +1,29 @@
+# 可选：Ultimate 整域 CDN 与云厂商（RULE-SET / 远程规则集）
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。DOMAIN-SUFFIX,alicdn.com 会伤支付宝、淘宝、钉钉、微信小程序和大量国内网页。
+# Mac 上若开着梯子 Fake-IP，可以承受这份清单；手机日常直连不要开。
+# dashscope.aliyuncs.com 与 qwen.alicdn.com 已放进默认规则，不在这里重复。
+# 规则条数：20
+
+# 本文件不含策略名。策略由 RULE-SET 行或模块里的 REJECT 指定。
+
+DOMAIN-SUFFIX,alicdn.com
+DOMAIN-SUFFIX,aliyun.com
+DOMAIN-SUFFIX,aliyuncs.com
+DOMAIN-SUFFIX,api.vllm.ai
+DOMAIN-SUFFIX,bytednsdoc.com
+DOMAIN-SUFFIX,byteimg.com
+DOMAIN-SUFFIX,cdn.myhuaweicloud.com
+DOMAIN-SUFFIX,gtimg.cn
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,hwclouds.com
+DOMAIN-SUFFIX,iam.myhuaweicloud.com
+DOMAIN-SUFFIX,myqcloud.com
+DOMAIN-SUFFIX,obs.cn-north-4.myhuaweicloud.com
+DOMAIN-SUFFIX,pstatp.com
+DOMAIN-SUFFIX,qcloud.com
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,tencent-cloud.com
+DOMAIN-SUFFIX,tencentcloudapi.com
+DOMAIN-SUFFIX,toutiaoimg.com
+DOMAIN-SUFFIX,volcengine.com

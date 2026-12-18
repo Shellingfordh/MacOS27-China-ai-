@@ -17,7 +17,7 @@ Apple 已于 **2026-12-15** 随 iOS / iPadOS / macOS **27.3** 在中国大陆正
 
 旧规则缺千问国行网关和一批新厂商 API；已补进 `config/` 与 `rules/clash.rules.txt`。
 
-iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：`rules/ios.core.rules`。整域 CDN、运营商和云上贵州在 `rules/ios.optional/`，不进手机默认集。这台 Mac 的 hosts / PF 没有因为手机规则而改动。说明见 `rules/IOS.md`。
+iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模块在 `rules/ios/china-ai-core.sgmodule`，规则集在 `rules/ios/core.list`。整域 CDN、运营商和云上贵州在 `rules/ios.optional/`，不进手机默认集。这台 Mac 的 hosts / PF 没有因为手机规则而改动。说明见 README 的「iPhone / iPad 安装」。
 
 ## 做过什么
 

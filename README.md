@@ -32,7 +32,7 @@ Transparency builds trust. Restrictions invite resistance.
 | 企业 SWG / VPN Agent / 安装统计回传 | **已补** | 如深信服 / 奇安信 / deepinstall 等客户端回调 |
 | Ultimate CDN / 云厂商整域（如 `alicdn.com`） | 已收录 | **会误伤**依赖这些 CDN 的国内站直连；见下方影响说明 |
 | 端侧模型下载与本地推理 | **网络规则掐不断** | 请在「Apple 智能与 Siri」关闭 |
-| iPhone / iPad（iOS 26 与 27） | **已加** | 默认只贴 [`rules/ios.core.rules`](rules/ios.core.rules)；整域 CDN 与运营商在 `rules/ios.optional/` |
+| iPhone / iPad（iOS 26 与 27） | **已加** | 一键模块 / RULE-SET：[`rules/ios/`](rules/ios/)；整域 CDN 与运营商仍在 `rules/ios.optional/` |
 
 官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
 
@@ -52,7 +52,7 @@ Transparency builds trust. Restrictions invite resistance.
 | Enterprise SWG / VPN agent / install-stat callbacks | **Added** | e.g. Sangfor / Qianxin / deepinstall client callbacks |
 | Ultimate whole-domain CDN / cloud pins (e.g. `alicdn.com`) | Included | **Can break** domestic sites that need those CDNs on direct path; see impact notes |
 | On-device model download & local inference | **Not blockable by network rules** | Turn off Apple Intelligence in Settings |
-| iPhone / iPad (iOS 26 and 27) | **Added** | Default file is [`rules/ios.core.rules`](rules/ios.core.rules); whole-domain CDN and carrier lists stay in `rules/ios.optional/` |
+| iPhone / iPad (iOS 26 and 27) | **Added** | One-tap module / RULE-SET under [`rules/ios/`](rules/ios/); whole-domain CDN and carrier lists stay in `rules/ios.optional/` |
 
 Official references: [How to get Apple Intelligence in China](https://support.apple.com/en-us/127035) · [Newsroom 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
 
@@ -86,19 +86,61 @@ sudo ./scripts/status.sh
 
 ## iPhone / iPad 安装（iOS 26 / 27）
 
-手机没有 hosts 和 PF。规则贴进**已经占着 VPN 槽**的那个代理，不要再装第二个永远在线的 VPN。iOS 26 和 27 用同一份。国行千问和百度视觉搜索从 **iOS 27.3** 才出站，提前装上，升级当天就生效。
+手机没有 hosts 和 PF。规则挂进**已经占着 VPN 槽**的那个代理，不要另装第二个永远在线的 VPN。iOS 26 和 27 用同一份。国行千问和百度视觉搜索从 **iOS 27.3** 才出站，提前装上，升级当天就生效。先关掉「设置 → Apple 智能与 Siri」。
 
-1. 「设置 → Apple 智能与 Siri」关掉 Apple 智能。端侧翻译、消除、摘要不走这些域名，关不掉就还在本地跑。不要登录千问。AirPods / Apple Watch 的实时翻译从这台 iPhone 出去，拦手机即可。
-2. 打开 [`rules/ios.core.rules`](rules/ios.core.rules)，只复制里面的 `DOMAIN-SUFFIX,...,REJECT` 行。不要复制 Mac 的 [`rules/clash.rules.txt`](rules/clash.rules.txt)：宽关键字会误伤支付宝、淘宝和百度普通站，`PROCESS-NAME` 在 iOS 上匹配不到。
-3. 贴到当前代理规则的**最前面**，并让系统流量进这个代理：
-   - **Surge**：配置编辑器 → `[Rule]` 最上方。打开增强模式，不要改用系统 HTTP 代理代替它。
-   - **Stash / Clash Meta**：贴到 `rules:` 最前面，每行补成 `- DOMAIN-SUFFIX,qianwen.com,REJECT`。打开虚拟网卡 / TUN。
-   - **Shadowrocket**：配置 → 文本编辑 → `[Rule]` 最上方。类型保持 `DOMAIN-SUFFIX`。
-4. 看最近请求：`qianwen.com`（或 `prod-yabuli.qianwen.com`）和 `graph.baidu.com` 应为拒绝。支付宝、微信、App Store 仍能打开。iOS 26 上这两条域名可能还没出现，升到 27.3 后再看一次。
+### 一键（推荐）
 
-可选模块默认不要开。文件在 [`rules/ios.optional/`](rules/ios.optional/)，文件头写了会坏什么：云上贵州会伤中国区 Apple 账户和 iCloud，运营商会伤营业厅和本机号登录，Ultimate 整域 `alicdn.com` 会伤支付宝、淘宝、钉钉和微信小程序。
+手机用 Safari 打开安装页（GitHub App 里 URL Scheme 常点不开）：
 
-改域名请改 `config/hosts.block`，再在仓库根目录执行 `python3 scripts/render-ios-rules.py`。生成文件不要手改。
+[`rules/ios/install.html`](https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/install.html)
+
+| 客户端 | 做法 |
+|---|---|
+| **Shadowrocket** | 配置 → 模块 → 右上角 ➕ → 粘贴模块 URL → 下载并启用。或 Safari 点安装页「一键安装模块」。全局路由保持「配置」。 |
+| **Surge** | 模块 → 安装新模块 → 粘贴同一模块 URL；或 Safari 点 Surge 一键链接。打开增强模式。 |
+| **Stash** | 覆写 → 安装覆写 → 粘贴覆写 URL；或 Safari 点 Stash 一键链接。打开虚拟网卡。 |
+
+模块 URL（优先 jsDelivr，国内更稳）：
+
+```text
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
+```
+
+Stash 覆写：
+
+```text
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride
+```
+
+这不会替换你的节点订阅，只追加 REJECT 规则集，并会按远程 [`rules/ios/core.list`](rules/ios/core.list) 自动更新。
+
+### 剪贴板 / 远程 RULE-SET（已有配置时最快）
+
+复制下面**一整行**，贴到现有配置 `[Rule]` 最前面；或只复制 URL，在 Shadowrocket「配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT」里粘贴：
+
+```text
+RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list,REJECT
+```
+
+备用（jsDelivr 打不开时）：
+
+```text
+RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list,REJECT
+```
+
+剪贴板文案也在 [`rules/ios/clipboard-ruleset.txt`](rules/ios/clipboard-ruleset.txt)。
+
+### 手动逐条粘贴（不推荐）
+
+打开 [`rules/ios.core.rules`](rules/ios.core.rules)，只复制 `DOMAIN-SUFFIX,...,REJECT` 行。不要贴 Mac 的 [`rules/clash.rules.txt`](rules/clash.rules.txt)。
+
+### 验收
+
+代理最近请求里，`qianwen.com`（或 `prod-yabuli.qianwen.com`）和 `graph.baidu.com` 应为拒绝。支付宝、微信、App Store 仍能打开。iOS 26 上这两条域名可能还没出现，升到 27.3 后再看一次。
+
+可选模块默认不要开：[`rules/ios.optional/`](rules/ios.optional/)。云上贵州会伤中国区 Apple 账户和 iCloud；运营商会伤营业厅和本机号登录；Ultimate 整域 `alicdn.com` 会伤支付宝、淘宝、钉钉和微信小程序。
+
+改域名请改 `config/hosts.block`，再执行 `python3 scripts/render-ios-rules.py`。生成文件不要手改。
 
 ## One-click install (recommended)
 
@@ -128,19 +170,55 @@ sudo ./scripts/status.sh
 
 ## iPhone / iPad install (iOS 26 / 27)
 
-iOS has no hosts file and no PF. Paste rules into the VPN app that **already owns** the packet tunnel. Do not install a second always-on VPN. iOS 26 and 27 share one file. Mainland Qwen and Baidu visual search start dialing out at **iOS 27.3**; install the rules before that update and they apply the day you upgrade.
+iOS has no hosts or PF. Attach rules to the VPN app that **already owns** the packet tunnel. Do not install a second always-on VPN. iOS 26 and 27 share one list. Mainland Qwen and Baidu visual search start at **iOS 27.3**. Turn Apple Intelligence off first.
 
-1. Turn Apple Intelligence off under Settings → Apple Intelligence & Siri. On-device translation, Clean Up, and summaries do not use these domains. Do not sign in to Qwen. AirPods and Apple Watch live translation leave from the paired iPhone, so blocking the phone covers them.
-2. Open [`rules/ios.core.rules`](rules/ios.core.rules) and copy only the `DOMAIN-SUFFIX,...,REJECT` lines. Do not paste the Mac file [`rules/clash.rules.txt`](rules/clash.rules.txt): its wide keywords break Alipay, Taobao, and ordinary Baidu sites, and `PROCESS-NAME` does not match on iOS.
-3. Paste those lines at the **top** of the current proxy rules, and send system traffic through that proxy:
-   - **Surge**: config editor → top of `[Rule]`. Turn on enhanced mode. Do not replace it with the system HTTP proxy.
-   - **Stash / Clash Meta**: top of `rules:`, one YAML item per line, for example `- DOMAIN-SUFFIX,qianwen.com,REJECT`. Turn on the virtual NIC / TUN.
-   - **Shadowrocket**: Config → Edit → top of `[Rule]`. Keep the type as `DOMAIN-SUFFIX`.
-4. In recent requests, `qianwen.com` (or `prod-yabuli.qianwen.com`) and `graph.baidu.com` should be rejected. Alipay, WeChat, and the App Store should still open. On iOS 26 those two names may not show up yet; check again after 27.3.
+### One-tap (recommended)
 
-Leave [`rules/ios.optional/`](rules/ios.optional/) off unless you accept the breakage named in each file header. Guizhou hurts the China Apple Account and iCloud. The carrier list hurts account portals and phone-number login. Ultimate `alicdn.com` hurts Alipay, Taobao, DingTalk, and WeChat mini programs.
+Open the install page in Safari (URL schemes often fail inside the GitHub app):
 
-Edit domains in `config/hosts.block`, then run `python3 scripts/render-ios-rules.py` from the repo root. Do not hand-edit the generated files.
+[`rules/ios/install.html`](https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/install.html)
+
+| Client | Action |
+|---|---|
+| **Shadowrocket** | Config → Modules → + → paste the module URL → download and enable. Or tap “Install module” on the Safari page. Keep global routing on Config. |
+| **Surge** | Modules → Install New Module → paste the same module URL; or use the Surge one-tap link. Turn on enhanced mode. |
+| **Stash** | Overrides → Install Override → paste the override URL; or use the Stash one-tap link. Turn on the virtual NIC. |
+
+Module URL (jsDelivr first):
+
+```text
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
+```
+
+Stash override:
+
+```text
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride
+```
+
+This does not replace your node subscription. It only appends a REJECT rule set and refreshes from [`rules/ios/core.list`](rules/ios/core.list).
+
+### Clipboard / remote RULE-SET
+
+Copy this **whole line** to the top of `[Rule]`, or paste only the URL into Shadowrocket as type `RULE-SET` with policy `REJECT`:
+
+```text
+RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list,REJECT
+```
+
+Fallback:
+
+```text
+RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list,REJECT
+```
+
+Clipboard text: [`rules/ios/clipboard-ruleset.txt`](rules/ios/clipboard-ruleset.txt).
+
+### Manual paste (fallback)
+
+Copy `DOMAIN-SUFFIX,...,REJECT` lines from [`rules/ios.core.rules`](rules/ios.core.rules). Do not paste the Mac [`rules/clash.rules.txt`](rules/clash.rules.txt).
+
+Leave [`rules/ios.optional/`](rules/ios.optional/) off unless you accept the breakage named in each file header. Edit domains in `config/hosts.block`, then run `python3 scripts/render-ios-rules.py`.
 
 ---
 

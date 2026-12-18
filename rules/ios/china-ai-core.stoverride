@@ -1,0 +1,11 @@
+name: China AI Core Block
+desc: Reject mainland Apple Intelligence cloud extension, eligibility, and model APIs on iOS 26/27
+rules:
+  - RULE-SET,china-ai-core,REJECT
+rule-providers:
+  china-ai-core:
+    type: http
+    behavior: classical
+    format: text
+    url: https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
+    interval: 86400

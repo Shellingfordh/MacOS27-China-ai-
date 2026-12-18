@@ -1,6 +1,6 @@
 # iOS / iPadOS 26 与 27 默认规则
 # 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
-# 贴到手机上已经占着 VPN 槽的 Surge / Stash / Shadowrocket / Clash 规则最前面。
+# 一键：装 rules/ios/china-ai-core.sgmodule，或把 RULE-SET 订阅链贴进现有配置。
 # iOS 26 与 27 用这一份。国行千问和百度视觉搜索从 27.3 才出站，提前装上，升级当天就生效。
 # 没有 PROCESS-NAME：手机代理匹配不到 eligibilityd 或其他系统进程。
 # 不含整域 alicdn、运营商门户、云上贵州。那些在 rules/ios.optional/，默认不要开。

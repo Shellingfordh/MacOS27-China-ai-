@@ -29,7 +29,7 @@
 ## iPhone / iPad
 
 - 规则写进**当前这一个** VPN 客户端。iOS 只有一条数据包隧道，再装一个永远在线的代理会把原来的挤掉。
-- 默认用 `rules/ios.core.rules`。不要把 Mac 的 `rules/clash.rules.txt` 原样贴进手机：里面的 `DOMAIN-KEYWORD,baidu/alicdn/tencent` 和 `PROCESS-NAME` 要么误伤日常 App，要么在 iOS 上根本匹配不到。
+- 默认装 `rules/ios/china-ai-core.sgmodule`，或订阅 `rules/ios/core.list`。不要把 Mac 的 `rules/clash.rules.txt` 原样贴进手机：里面的 `DOMAIN-KEYWORD,baidu/alicdn/tencent` 和 `PROCESS-NAME` 要么误伤日常 App，要么在 iOS 上根本匹配不到。
 - `rules/ios.optional/ultimate.rules` 里的 `alicdn.com` 整域会伤支付宝、淘宝、钉钉和微信小程序。手机默认关闭。
 - `rules/ios.optional/carrier.rules` 会伤营业厅和本机号登录。
 - 端侧 Apple 智能仍要在系统设置里关闭。安装步骤见仓库 README 的「iPhone / iPad 安装」。

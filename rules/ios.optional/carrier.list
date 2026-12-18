@@ -1,0 +1,45 @@
+# 可选：运营商门户与家庭网关回调（RULE-SET / 远程规则集）
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。会伤 10086 / 10010 / 189 / 10099 营业厅、本机号登录和宽带 App。
+# 拦的是手机自己连出去的域名，关不掉运营商网关侧审计。
+# 规则条数：37
+
+# 本文件不含策略名。策略由 RULE-SET 行或模块里的 REJECT 指定。
+
+DOMAIN-SUFFIX,10010.com
+DOMAIN-SUFFIX,10086.cn
+DOMAIN-SUFFIX,10099.cn
+DOMAIN-SUFFIX,189.cn
+DOMAIN-SUFFIX,21cn.com
+DOMAIN-SUFFIX,bbums.cn
+DOMAIN-SUFFIX,bbums.org.cn
+DOMAIN-SUFFIX,besttone.com
+DOMAIN-SUFFIX,cbn.com.cn
+DOMAIN-SUFFIX,chbn.com.cn
+DOMAIN-SUFFIX,chinabroadcast.cn
+DOMAIN-SUFFIX,chinabtn.com
+DOMAIN-SUFFIX,chinamobile.com
+DOMAIN-SUFFIX,chinatelecom.cn
+DOMAIN-SUFFIX,chinatelecom.com.cn
+DOMAIN-SUFFIX,chinaunicom.cn
+DOMAIN-SUFFIX,chinaunicom.com
+DOMAIN-SUFFIX,cmcc.com
+DOMAIN-SUFFIX,cmic.site
+DOMAIN-SUFFIX,cmicrwx.cn
+DOMAIN-SUFFIX,cmpassport.com
+DOMAIN-SUFFIX,edatahome.com
+DOMAIN-SUFFIX,hbteleitms.com
+DOMAIN-SUFFIX,hljtele.com
+DOMAIN-SUFFIX,jltele.com
+DOMAIN-SUFFIX,komect.com
+DOMAIN-SUFFIX,lnitms.com
+DOMAIN-SUFFIX,m.wo.cn
+DOMAIN-SUFFIX,monternet.com
+DOMAIN-SUFFIX,nmgtele.com
+DOMAIN-SUFFIX,rms.mobile.com
+DOMAIN-SUFFIX,scmcc.com.cn
+DOMAIN-SUFFIX,sxchinamobile.com
+DOMAIN-SUFFIX,topway.cn
+DOMAIN-SUFFIX,wo.com.cn
+DOMAIN-SUFFIX,wostore.cn
+DOMAIN-SUFFIX,www.jsshuzijiating.com

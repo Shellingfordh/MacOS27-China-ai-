@@ -1,0 +1,12 @@
+# 可选：过宽的云厂商整域（RULE-SET / 远程规则集）
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 默认关闭。这三条在 hosts.block 第 3 段，但是后缀拦截会伤普通业务：
+# bcebos.com 百度对象存储，cloud.tencent.com 腾讯云，volces.com 火山引擎。
+# 默认规则只拦具体 API 主机，例如 ark.cn-beijing.volces.com、hunyuan.tencent.com。
+# 规则条数：3
+
+# 本文件不含策略名。策略由 RULE-SET 行或模块里的 REJECT 指定。
+
+DOMAIN-SUFFIX,bcebos.com
+DOMAIN-SUFFIX,cloud.tencent.com
+DOMAIN-SUFFIX,volces.com

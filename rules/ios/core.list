@@ -1,0 +1,39 @@
+# iOS / iPadOS 26 与 27 默认规则（RULE-SET / 远程规则集）
+# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。
+# 一键：装 rules/ios/china-ai-core.sgmodule，或把 RULE-SET 订阅链贴进现有配置。
+# iOS 26 与 27 用这一份。国行千问和百度视觉搜索从 27.3 才出站，提前装上，升级当天就生效。
+# 没有 PROCESS-NAME：手机代理匹配不到 eligibilityd 或其他系统进程。
+# 不含整域 alicdn、运营商门户、云上贵州。那些在 rules/ios.optional/，默认不要开。
+# 端侧模型不走这些域名。请在「设置 → Apple 智能与 Siri」关掉 Apple 智能。
+# 不要拦 Apple 软件更新域名。
+# DOMAIN-SUFFIX,qianwen.com 已盖住 prod-yabuli.qianwen.com 与 oauth2-open.qianwen.com。
+# 规则条数：26
+
+# 本文件不含策略名。策略由 RULE-SET 行或模块里的 REJECT 指定。
+
+DOMAIN-SUFFIX,aip.baidubce.com
+DOMAIN-SUFFIX,api.baichuan-ai.com
+DOMAIN-SUFFIX,api.minimax.cn
+DOMAIN-SUFFIX,api.siliconflow.cn
+DOMAIN-SUFFIX,api.stepfun.com
+DOMAIN-SUFFIX,api.xiaomimimo.com
+DOMAIN-SUFFIX,ark.cn-beijing.volces.com
+DOMAIN-SUFFIX,bigmodel.cn
+DOMAIN-SUFFIX,chatglm.cn
+DOMAIN-SUFFIX,dashscope.aliyuncs.com
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,eligibility.apple.com
+DOMAIN-SUFFIX,eligibilityd.apple.com
+DOMAIN-SUFFIX,graph.baidu.com
+DOMAIN-SUFFIX,hunyuan.tencent.com
+DOMAIN-SUFFIX,image.baidu.com
+DOMAIN-SUFFIX,moonshot.cn
+DOMAIN-SUFFIX,qianfan.baidubce.com
+DOMAIN-SUFFIX,qianwen.com
+DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwen.alicdn.com
+DOMAIN-SUFFIX,tongyi.ai
+DOMAIN-SUFFIX,tongyi.aliyun.com
+DOMAIN-SUFFIX,yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+DOMAIN-SUFFIX,yiyan.baidu.com

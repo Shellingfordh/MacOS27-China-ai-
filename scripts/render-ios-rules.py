@@ -2,7 +2,8 @@
 """Render iPhone / iPad proxy rules from config/hosts.block.
 
 Mac Clash keywords and PROCESS-NAME lines stay in rules/clash.rules.txt.
-This script only writes the iOS files. Re-run it after editing hosts.block.
+This script writes the iOS paste files, RULE-SET lists, and one-click modules.
+Re-run it after editing hosts.block.
 """
 
 from __future__ import annotations
@@ -10,14 +11,21 @@ from __future__ import annotations
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 HOSTS = ROOT / "config" / "hosts.block"
+IOS_DIR = ROOT / "rules" / "ios"
+
+# Prefer jsDelivr in China. raw.githubusercontent.com is the fallback.
+REPO_SLUG = "Shellingfordh/MacOS27-China-ai-"
+BRANCH = "main"
+CDN_BASE = f"https://cdn.jsdelivr.net/gh/{REPO_SLUG}@{BRANCH}"
+RAW_BASE = f"https://raw.githubusercontent.com/{REPO_SLUG}/{BRANCH}"
 
 SECTION_RE = re.compile(r"^#\s+(\d+[a-z]?)\.\s+")
 HOST_RE = re.compile(r"^(?:127\.0\.0\.1|0\.0\.0\.0)\s+(\S+)\s*$")
 
-# hosts.block section id -> iOS module. Core is the phone default.
 SECTION_MODULE = {
     "1": "core",
     "1b": "core",
@@ -34,15 +42,12 @@ SECTION_MODULE = {
     "7": "ultimate",
 }
 
-# Apex names in the model section. Suffix-blocking them breaks ordinary
-# object storage and cloud apps, so they stay out of the phone default.
 CORE_HOLDOUT = {
     "bcebos.com": "wide-cloud",
     "cloud.tencent.com": "wide-cloud",
     "volces.com": "wide-cloud",
 }
 
-# Specific AI endpoints that hosts.block files under the Ultimate CDN section.
 CORE_PROMOTE = {
     "dashscope.aliyuncs.com",
     "qwen.alicdn.com",
@@ -50,10 +55,11 @@ CORE_PROMOTE = {
 
 MODULES = {
     "core": {
-        "path": ROOT / "rules" / "ios.core.rules",
+        "rules_path": ROOT / "rules" / "ios.core.rules",
+        "list_path": IOS_DIR / "core.list",
         "title": "iOS / iPadOS 26 与 27 默认规则",
         "body": (
-            "贴到手机上已经占着 VPN 槽的 Surge / Stash / Shadowrocket / Clash 规则最前面。",
+            "一键：装 rules/ios/china-ai-core.sgmodule，或把 RULE-SET 订阅链贴进现有配置。",
             "iOS 26 与 27 用这一份。国行千问和百度视觉搜索从 27.3 才出站，提前装上，升级当天就生效。",
             "没有 PROCESS-NAME：手机代理匹配不到 eligibilityd 或其他系统进程。",
             "不含整域 alicdn、运营商门户、云上贵州。那些在 rules/ios.optional/，默认不要开。",
@@ -63,7 +69,8 @@ MODULES = {
         ),
     },
     "guizhou": {
-        "path": ROOT / "rules" / "ios.optional" / "guizhou.rules",
+        "rules_path": ROOT / "rules" / "ios.optional" / "guizhou.rules",
+        "list_path": ROOT / "rules" / "ios.optional" / "guizhou.list",
         "title": "可选：云上贵州 / iCloud 中国区相关主机",
         "body": (
             "默认关闭。会伤中国区 Apple 账户、iCloud 与部分 Apple 服务配置。",
@@ -71,7 +78,8 @@ MODULES = {
         ),
     },
     "carrier": {
-        "path": ROOT / "rules" / "ios.optional" / "carrier.rules",
+        "rules_path": ROOT / "rules" / "ios.optional" / "carrier.rules",
+        "list_path": ROOT / "rules" / "ios.optional" / "carrier.list",
         "title": "可选：运营商门户与家庭网关回调",
         "body": (
             "默认关闭。会伤 10086 / 10010 / 189 / 10099 营业厅、本机号登录和宽带 App。",
@@ -79,7 +87,8 @@ MODULES = {
         ),
     },
     "reporting": {
-        "path": ROOT / "rules" / "ios.optional" / "reporting.rules",
+        "rules_path": ROOT / "rules" / "ios.optional" / "reporting.rules",
+        "list_path": ROOT / "rules" / "ios.optional" / "reporting.list",
         "title": "可选：上报、企业 Agent、华为与安全厂商",
         "body": (
             "默认关闭。含政府站点、企业 VPN 客户端回调、华为整域和 360 / 腾讯管家一类主机。",
@@ -87,7 +96,8 @@ MODULES = {
         ),
     },
     "ultimate": {
-        "path": ROOT / "rules" / "ios.optional" / "ultimate.rules",
+        "rules_path": ROOT / "rules" / "ios.optional" / "ultimate.rules",
+        "list_path": ROOT / "rules" / "ios.optional" / "ultimate.list",
         "title": "可选：Ultimate 整域 CDN 与云厂商",
         "body": (
             "默认关闭。DOMAIN-SUFFIX,alicdn.com 会伤支付宝、淘宝、钉钉、微信小程序和大量国内网页。",
@@ -96,7 +106,8 @@ MODULES = {
         ),
     },
     "wide-cloud": {
-        "path": ROOT / "rules" / "ios.optional" / "wide-cloud.rules",
+        "rules_path": ROOT / "rules" / "ios.optional" / "wide-cloud.rules",
+        "list_path": ROOT / "rules" / "ios.optional" / "wide-cloud.list",
         "title": "可选：过宽的云厂商整域",
         "body": (
             "默认关闭。这三条在 hosts.block 第 3 段，但是后缀拦截会伤普通业务：",
@@ -143,18 +154,202 @@ def collapse(hosts: list[str]) -> list[str]:
     return sorted(kept)
 
 
-def render(module: str, hosts: list[str]) -> str:
-    meta = MODULES[module]
+def comment_header(title: str, body: tuple[str, ...], count: int) -> list[str]:
     lines = [
-        f"# {meta['title']}",
+        f"# {title}",
         "# 由 scripts/render-ios-rules.py 从 config/hosts.block 生成。改清单后重跑脚本，不要手改本文件。",
     ]
-    lines.extend(f"# {note}" for note in meta["body"])
-    lines.append(f"# 规则条数：{len(hosts)}")
+    lines.extend(f"# {note}" for note in body)
+    lines.append(f"# 规则条数：{count}")
     lines.append("")
+    return lines
+
+
+def render_rules(module: str, hosts: list[str]) -> str:
+    meta = MODULES[module]
+    lines = comment_header(meta["title"], meta["body"], len(hosts))
     lines.extend(f"DOMAIN-SUFFIX,{host},REJECT" for host in hosts)
     lines.append("")
     return "\n".join(lines)
+
+
+def render_list(module: str, hosts: list[str]) -> str:
+    meta = MODULES[module]
+    lines = comment_header(meta["title"] + "（RULE-SET / 远程规则集）", meta["body"], len(hosts))
+    lines.append("# 本文件不含策略名。策略由 RULE-SET 行或模块里的 REJECT 指定。")
+    lines.append("")
+    lines.extend(f"DOMAIN-SUFFIX,{host}" for host in hosts)
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(path.relative_to(ROOT))
+
+
+def render_one_click(core_count: int) -> None:
+    list_rel = "rules/ios/core.list"
+    module_rel = "rules/ios/china-ai-core.sgmodule"
+    stash_rel = "rules/ios/china-ai-core.stoverride"
+    cdn_list = f"{CDN_BASE}/{list_rel}"
+    raw_list = f"{RAW_BASE}/{list_rel}"
+    cdn_module = f"{CDN_BASE}/{module_rel}"
+    raw_module = f"{RAW_BASE}/{module_rel}"
+    cdn_stash = f"{CDN_BASE}/{stash_rel}"
+    raw_stash = f"{RAW_BASE}/{stash_rel}"
+
+    sgmodule = "\n".join(
+        [
+            "#!name=China AI Core Block",
+            "#!desc=Reject mainland Apple Intelligence cloud extension, eligibility, and model APIs on iOS 26/27. Does not replace your proxy subscription.",
+            "#!category=Privacy",
+            "#!arguments=",
+            "",
+            "# Generated by scripts/render-ios-rules.py. Do not hand-edit.",
+            f"# Core DOMAIN-SUFFIX count: {core_count}",
+            "# Turn Apple Intelligence off in Settings. Leave optional Ultimate/carrier modules off.",
+            "",
+            "[Rule]",
+            f"RULE-SET,{cdn_list},REJECT",
+            "",
+        ]
+    )
+    write(IOS_DIR / "china-ai-core.sgmodule", sgmodule)
+
+    stoverride = "\n".join(
+        [
+            "name: China AI Core Block",
+            "desc: Reject mainland Apple Intelligence cloud extension, eligibility, and model APIs on iOS 26/27",
+            "rules:",
+            "  - RULE-SET,china-ai-core,REJECT",
+            "rule-providers:",
+            "  china-ai-core:",
+            "    type: http",
+            "    behavior: classical",
+            "    format: text",
+            f"    url: {cdn_list}",
+            "    interval: 86400",
+            "",
+        ]
+    )
+    write(IOS_DIR / "china-ai-core.stoverride", stoverride)
+
+    clipboard = "\n".join(
+        [
+            "# Shadowrocket / Surge：整行复制，贴到现有配置 [Rule] 最前面",
+            f"RULE-SET,{cdn_list},REJECT",
+            "",
+            "# 备用（jsDelivr 打不开时再试）",
+            f"RULE-SET,{raw_list},REJECT",
+            "",
+            "# 只复制规则集 URL 时：Shadowrocket → 配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 粘贴 URL",
+            cdn_list,
+            "",
+        ]
+    )
+    write(IOS_DIR / "clipboard-ruleset.txt", clipboard)
+
+    urls = "\n".join(
+        [
+            "# iOS 一键链接（生成文件，勿手改）",
+            "",
+            "## 模块 / 覆写 URL",
+            "",
+            f"Shadowrocket / Surge 模块（优先）: {cdn_module}",
+            f"Shadowrocket / Surge 模块（备用）: {raw_module}",
+            f"Stash 覆写（优先）: {cdn_stash}",
+            f"Stash 覆写（备用）: {raw_stash}",
+            "",
+            "## RULE-SET 规则集 URL",
+            "",
+            f"优先: {cdn_list}",
+            f"备用: {raw_list}",
+            "",
+            "## URL Scheme（在 iPhone Safari 打开；GitHub App 内常点不开）",
+            "",
+            f"shadowrocket://install?module={quote(cdn_module, safe='')}",
+            f"surge:///install-module?url={quote(cdn_module, safe='')}",
+            f"stash://install-override?url={quote(cdn_stash, safe='')}",
+            "",
+        ]
+    )
+    write(IOS_DIR / "URLS.md", urls)
+
+    shadowrocket_scheme = f"shadowrocket://install?module={quote(cdn_module, safe='')}"
+    surge_scheme = f"surge:///install-module?url={quote(cdn_module, safe='')}"
+    stash_scheme = f"stash://install-override?url={quote(cdn_stash, safe='')}"
+
+    install_html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iOS China AI Core Block</title>
+  <style>
+    :root {{ color-scheme: dark; font-family: -apple-system, system-ui, sans-serif; }}
+    body {{ margin: 0; padding: 24px 16px 48px; background: #0b1220; color: #e8eefc; }}
+    main {{ max-width: 640px; margin: 0 auto; }}
+    h1 {{ font-size: 1.4rem; margin: 0 0 8px; }}
+    p, li {{ color: #b7c3dc; line-height: 1.5; }}
+    .card {{ background: #121a2b; border: 1px solid #24324d; border-radius: 14px; padding: 14px; margin: 14px 0; }}
+    a.btn, button.btn {{ display: block; width: 100%; box-sizing: border-box; text-align: center;
+      text-decoration: none; color: #041018; background: #5eead4; border: 0; border-radius: 12px;
+      padding: 14px 12px; font-weight: 700; margin: 8px 0; font-size: 1rem; }}
+    button.btn.secondary, a.btn.secondary {{ background: #1f2a44; color: #dbe7ff; }}
+    code, .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; word-break: break-all; }}
+    .warn {{ color: #fbbf24; }}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>iPhone / iPad 一键拦截</h1>
+    <p>国行 Apple 智能云端扩展（千问 / 百度视觉搜索 / 资格域名）。先关掉「Apple 智能与 Siri」。不要另装第二个 VPN。</p>
+    <div class="card">
+      <p><strong>Shadowrocket</strong>（推荐：模块，自动更新规则集）</p>
+      <a class="btn" href="{shadowrocket_scheme}">一键安装模块</a>
+      <button class="btn secondary" type="button" data-copy="{cdn_module}">复制模块 URL</button>
+      <button class="btn secondary" type="button" data-copy="RULE-SET,{cdn_list},REJECT">复制 RULE-SET 一行到剪贴板</button>
+      <p class="mono">{cdn_module}</p>
+    </div>
+    <div class="card">
+      <p><strong>Surge</strong></p>
+      <a class="btn" href="{surge_scheme}">一键安装模块</a>
+      <button class="btn secondary" type="button" data-copy="{cdn_module}">复制模块 URL</button>
+    </div>
+    <div class="card">
+      <p><strong>Stash</strong></p>
+      <a class="btn" href="{stash_scheme}">一键安装覆写</a>
+      <button class="btn secondary" type="button" data-copy="{cdn_stash}">复制覆写 URL</button>
+    </div>
+    <div class="card">
+      <p class="warn">GitHub App 里 URL Scheme 常点不开。用 Safari 打开本页，或复制 URL 后在 App 内「模块 / 覆写 → ➕」粘贴。</p>
+      <p>规则集（优先 jsDelivr）：</p>
+      <p class="mono">{cdn_list}</p>
+      <p>备用 raw：</p>
+      <p class="mono">{raw_list}</p>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((el) => {{
+      el.addEventListener("click", async () => {{
+        const text = el.getAttribute("data-copy") || "";
+        try {{
+          await navigator.clipboard.writeText(text);
+          el.textContent = "已复制";
+          setTimeout(() => {{ el.textContent = el.dataset.label || "复制"; }}, 1200);
+        }} catch (err) {{
+          prompt("复制失败，请手动复制：", text);
+        }}
+      }});
+      el.dataset.label = el.textContent;
+    }});
+  </script>
+</body>
+</html>
+"""
+    write(IOS_DIR / "install.html", install_html)
 
 
 def main() -> int:
@@ -162,13 +357,17 @@ def main() -> int:
         print(f"missing {HOSTS}", file=sys.stderr)
         return 1
     buckets = parse_hosts(HOSTS.read_text(encoding="utf-8"))
+    core_count = 0
     for name, meta in MODULES.items():
         hosts = collapse(buckets[name])
         if not hosts:
             raise SystemExit(f"{name} rendered empty")
-        meta["path"].parent.mkdir(parents=True, exist_ok=True)
-        meta["path"].write_text(render(name, hosts), encoding="utf-8")
-        print(f"{meta['path'].relative_to(ROOT)} {len(hosts)}")
+        write(meta["rules_path"], render_rules(name, hosts))
+        write(meta["list_path"], render_list(name, hosts))
+        if name == "core":
+            core_count = len(hosts)
+            print(f"core hosts={core_count}")
+    render_one_click(core_count)
     return 0
 
 

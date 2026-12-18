@@ -1,0 +1,8 @@
+# Shadowrocket / Surge：整行复制，贴到现有配置 [Rule] 最前面
+RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list,REJECT
+
+# 备用（jsDelivr 打不开时再试）
+RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list,REJECT
+
+# 只复制规则集 URL 时：Shadowrocket → 配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 粘贴 URL
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
