@@ -267,6 +267,10 @@ def render_one_click(core_count: int) -> None:
             f"优先: {cdn_list}",
             f"备用: {raw_list}",
             "",
+            "## 安装页（必须用 GitHub Pages，不要用 jsDelivr/raw 打开 html）",
+            "",
+            "https://shellingfordh.github.io/MacOS27-China-ai-/ios.html",
+            "",
             "## URL Scheme（在 iPhone Safari 打开；GitHub App 内常点不开）",
             "",
             f"shadowrocket://install?module={quote(cdn_module, safe='')}",
@@ -349,7 +353,24 @@ def render_one_click(core_count: int) -> None:
 </body>
 </html>
 """
-    write(IOS_DIR / "install.html", install_html)
+    # GitHub Pages serves root HTML as text/html. jsDelivr/raw serve .html as
+    # text/plain, so phones would see source code if we linked those.
+    write(ROOT / "ios.html", install_html)
+    write(
+        IOS_DIR / "install.html",
+        "\n".join(
+            [
+                "<!DOCTYPE html>",
+                '<meta charset="utf-8" />',
+                '<meta http-equiv="refresh" content="0; url=https://shellingfordh.github.io/MacOS27-China-ai-/ios.html" />',
+                "<title>Redirect</title>",
+                "<p>Open the rendered page: "
+                '<a href="https://shellingfordh.github.io/MacOS27-China-ai-/ios.html">'
+                "https://shellingfordh.github.io/MacOS27-China-ai-/ios.html</a></p>",
+                "",
+            ]
+        ),
+    )
 
 
 def main() -> int:

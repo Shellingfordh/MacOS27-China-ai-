@@ -90,9 +90,9 @@ sudo ./scripts/status.sh
 
 ### 一键（推荐）
 
-手机用 Safari 打开安装页（GitHub App 里 URL Scheme 常点不开）：
+手机用 Safari 打开安装页（不要点 GitHub 源码页或 jsDelivr 的 `.html`，那些会显示一串代码）：
 
-[`rules/ios/install.html`](https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/install.html)
+https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
 
 | 客户端 | 做法 |
 |---|---|
@@ -174,9 +174,9 @@ iOS has no hosts or PF. Attach rules to the VPN app that **already owns** the pa
 
 ### One-tap (recommended)
 
-Open the install page in Safari (URL schemes often fail inside the GitHub app):
+Open the install page in Safari (do not open the GitHub source view or a jsDelivr `.html` link — those show raw markup):
 
-[`rules/ios/install.html`](https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/install.html)
+https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
 
 | Client | Action |
 |---|---|

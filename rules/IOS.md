@@ -4,7 +4,8 @@
 
 | 文件 | 用途 |
 |---|---|
-| [`ios/install.html`](ios/install.html) | 手机 Safari 一键页：模块安装、复制 URL / RULE-SET |
+| [GitHub Pages 安装页](https://shellingfordh.github.io/MacOS27-China-ai-/ios.html) | 手机 Safari 真正渲染的一键页（不要用 jsDelivr/raw 打开 html） |
+| [`../ios.html`](../ios.html) | 安装页源文件（Pages 从仓库根目录发布） |
 | [`ios/china-ai-core.sgmodule`](ios/china-ai-core.sgmodule) | Shadowrocket / Surge 模块（引用远程 RULE-SET） |
 | [`ios/china-ai-core.stoverride`](ios/china-ai-core.stoverride) | Stash 覆写 |
 | [`ios/core.list`](ios/core.list) | 远程规则集正文（无策略名，给 RULE-SET 用） |
