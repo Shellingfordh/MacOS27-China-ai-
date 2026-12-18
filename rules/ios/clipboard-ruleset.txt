@@ -1,9 +1,11 @@
-# Shadowrocket / Surge：整行复制，贴到现有配置 [Rule] 最前面
-# 界面只会看到 1 条 RULE-SET；打开 URL 才能看到全部 43 条域名。
+# === 推荐：模块 URL（Shadowrocket → 配置 → 模块 → ➕；不要贴到 Home）===
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
+
+# === 表单添加 RULE-SET：配置 → ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 内容只贴下一行 URL ===
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43
+
+# === 仅文本编辑 [Rule] 时才贴整行（Home / 订阅 / RULE-SET 表单都不要贴整行）===
 RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43,REJECT
 
-# 备用（jsDelivr 打不开时再试）
+# 备用 raw 整行
 RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list?v=43,REJECT
-
-# 只复制规则集 URL 时：Shadowrocket → 配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 粘贴 URL
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43

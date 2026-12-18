@@ -90,53 +90,60 @@ sudo ./scripts/status.sh
 
 手机没有 hosts 和 PF。规则挂进**已经占着 VPN 槽**的那个代理，不要另装第二个永远在线的 VPN。iOS 26 和 27 用同一份。国行千问和百度视觉搜索从 **iOS 27.3** 才出站，提前装上，升级当天就生效。先关掉「设置 → Apple 智能与 Siri」。
 
-### 一键（推荐）
+### Shadowrocket（按这个路径装，不要看 Home）
 
-手机用 Safari 打开安装页（不要点 GitHub 源码页或 jsDelivr 的 `.html`，那些会显示一串代码）：
+**Home（首页）只放节点 / 订阅。** 本仓库的模块和 RULE-SET **不会**出现在 Home。去看 Home 永远像「没新增」。
 
-https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
+实测可用的装法：
 
-| 客户端 | 做法 |
-|---|---|
-| **Shadowrocket** | 配置 → 模块 → 右上角 ➕ → 粘贴模块 URL → 下载并启用。或 Safari 点安装页「一键安装模块」。全局路由保持「配置」。 |
-| **Surge** | 模块 → 安装新模块 → 粘贴同一模块 URL；或 Safari 点 Surge 一键链接。打开增强模式。 |
-| **Stash** | 覆写 → 安装覆写 → 粘贴覆写 URL；或 Safari 点 Stash 一键链接。打开虚拟网卡。 |
+1. 打开 Shadowrocket → 底部 **配置（Config）**（不是 Home）
+2. 点 **模块（Modules）** → 右上角 **➕**
+3. 粘贴模块 URL → 下载 → 打开开关启用  
+4. 顶部全局路由选 **配置**（不要停在「代理 / 直连」）
 
-模块 URL（优先 jsDelivr，国内更稳）：
+模块 URL：
 
 ```text
 https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
 ```
 
-Stash 覆写：
+装好后：配置 → 模块里会出现 **China AI Core Block**；里面通常只有 **1 条** `RULE-SET`（正常）。Safari 打开规则集正文可看到约 43 条域名：  
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
+
+#### 若不用模块、只加 RULE-SET
+
+必须进 **配置 → 当前配置右边 ⓘ → 规则 → 右上角 ➕**：
+
+| 表单字段 | 填什么 |
+|---|---|
+| 类型 | `RULE-SET` |
+| 策略 | `REJECT` |
+| 内容 | **只贴 URL**（不要贴整行 `RULE-SET,...,REJECT`） |
 
 ```text
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43
 ```
 
-这不会替换你的节点订阅，只追加 REJECT 规则集，并会按远程 [`rules/ios/core.list`](rules/ios/core.list) 自动更新。
+常见失败原因：
 
-**界面里看起来像没新增，是正常的。** 模块 / 配置里通常只显示 **1 条** `RULE-SET,...`，不会把里面的几十条 `DOMAIN-SUFFIX` 逐条展开。当前线上规则集约 **43** 条（含 `yuanbao.tencent.com`、`ai.qq.com`、`qianwen.com`）。核对办法：
+- 把模块 URL / RULE-SET 贴进 **Home → 订阅**：Home 只认节点订阅，规则不会出现  
+- 在「添加 RULE-SET」表单里贴整行 `RULE-SET,url,REJECT`：内容框只要 URL  
+- 看 Home / 节点列表：永远看不到这些规则  
 
-1. Safari 打开规则集正文：https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list  
-2. Shadowrocket：配置 → 模块 → 该模块 → 更新 / 重新下载；或删掉旧模块再装一次。  
-3. 数据 → 代理 → 打开日志，访问元宝或触发微信 AI，看 `yuanbao.tencent.com` / `ai.qq.com` 是否为 REJECT。
-
-### 剪贴板 / 远程 RULE-SET（已有配置时最快）
-
-复制下面**一整行**，贴到现有配置 `[Rule]` 最前面；或只复制 URL，在 Shadowrocket「配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT」里粘贴：
+只有在 **配置 → 文本编辑 → `[Rule]`** 里，才适合粘贴完整一行：
 
 ```text
-RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list,REJECT
+RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43,REJECT
 ```
 
-备用（jsDelivr 打不开时）：
+核对：数据 → 代理 → 开日志，访问元宝，看 `yuanbao.tencent.com` 是否 REJECT。
 
-```text
-RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list,REJECT
-```
+安装页（Safari）：https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
 
-剪贴板文案也在 [`rules/ios/clipboard-ruleset.txt`](rules/ios/clipboard-ruleset.txt)。
+| 其他客户端 | 做法 |
+|---|---|
+| **Surge** | 模块 → 安装新模块 → 同一模块 URL；打开增强模式 |
+| **Stash** | 覆写 → 粘贴 `https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride` |
 
 ### 手动逐条粘贴（不推荐）
 
@@ -180,47 +187,35 @@ sudo ./scripts/status.sh
 
 iOS has no hosts or PF. Attach rules to the VPN app that **already owns** the packet tunnel. Do not install a second always-on VPN. iOS 26 and 27 share one list. Mainland Qwen and Baidu visual search start at **iOS 27.3**. Turn Apple Intelligence off first.
 
-### One-tap (recommended)
+### Shadowrocket (use Config, not Home)
 
-Open the install page in Safari (do not open the GitHub source view or a jsDelivr `.html` link — those show raw markup):
+**Home only lists servers / subscriptions.** This module and RULE-SET never appear on Home. Looking at Home always looks like “nothing new.”
 
-https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
+Working path:
 
-| Client | Action |
-|---|---|
-| **Shadowrocket** | Config → Modules → + → paste the module URL → download and enable. Or tap “Install module” on the Safari page. Keep global routing on Config. |
-| **Surge** | Modules → Install New Module → paste the same module URL; or use the Surge one-tap link. Turn on enhanced mode. |
-| **Stash** | Overrides → Install Override → paste the override URL; or use the Stash one-tap link. Turn on the virtual NIC. |
-
-Module URL (jsDelivr first):
+1. Shadowrocket → bottom **Config** (not Home)
+2. **Modules** → **+** → paste the module URL → download → enable
+3. Set global routing to **Config**
 
 ```text
 https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.sgmodule
 ```
 
-Stash override:
+You should see **China AI Core Block** under Config → Modules, usually with **one** `RULE-SET` line. The remote list has ~43 hosts:  
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list
+
+To add RULE-SET without a module: Config → ⓘ on the active profile → Rules → **+** → type `RULE-SET`, policy `REJECT`, value = **URL only** (not the full `RULE-SET,url,REJECT` line):
 
 ```text
-https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride
+https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list?v=43
 ```
 
-This does not replace your node subscription. It only appends a REJECT rule set and refreshes from [`rules/ios/core.list`](rules/ios/core.list).
+Paste into Home → Subscribe will do nothing useful. Paste the full `RULE-SET,...` line only in Config → text editor → `[Rule]`.
 
-### Clipboard / remote RULE-SET
+Install page: https://shellingfordh.github.io/MacOS27-China-ai-/ios.html
 
-Copy this **whole line** to the top of `[Rule]`, or paste only the URL into Shadowrocket as type `RULE-SET` with policy `REJECT`:
-
-```text
-RULE-SET,https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/core.list,REJECT
-```
-
-Fallback:
-
-```text
-RULE-SET,https://raw.githubusercontent.com/Shellingfordh/MacOS27-China-ai-/main/rules/ios/core.list,REJECT
-```
-
-Clipboard text: [`rules/ios/clipboard-ruleset.txt`](rules/ios/clipboard-ruleset.txt).
+Surge / Stash: same module URL, or Stash override  
+`https://cdn.jsdelivr.net/gh/Shellingfordh/MacOS27-China-ai-@main/rules/ios/china-ai-core.stoverride`
 
 ### Manual paste (fallback)
 

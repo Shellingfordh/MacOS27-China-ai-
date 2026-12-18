@@ -243,15 +243,17 @@ def render_one_click(core_count: int) -> None:
 
     clipboard = "\n".join(
         [
-            "# Shadowrocket / Surge：整行复制，贴到现有配置 [Rule] 最前面",
-            f"# 界面只会看到 1 条 RULE-SET；打开 URL 才能看到全部 {core_count} 条域名。",
+            "# === 推荐：模块 URL（Shadowrocket → 配置 → 模块 → ➕；不要贴到 Home）===",
+            cdn_module,
+            "",
+            "# === 表单添加 RULE-SET：配置 → ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 内容只贴下一行 URL ===",
+            cdn_list_v,
+            "",
+            "# === 仅文本编辑 [Rule] 时才贴整行（Home / 订阅 / RULE-SET 表单都不要贴整行）===",
             f"RULE-SET,{cdn_list_v},REJECT",
             "",
-            "# 备用（jsDelivr 打不开时再试）",
+            "# 备用 raw 整行",
             f"RULE-SET,{raw_list}?v={core_count},REJECT",
-            "",
-            "# 只复制规则集 URL 时：Shadowrocket → 配置 ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 粘贴 URL",
-            cdn_list_v,
             "",
         ]
     )
@@ -316,14 +318,20 @@ def render_one_click(core_count: int) -> None:
   <main>
     <h1>iPhone / iPad 一键拦截</h1>
     <p>国行 Apple 智能云端扩展、微信元宝 / 混元、资格域名。先关掉「Apple 智能与 Siri」。不要另装第二个 VPN。</p>
-    <p class="warn">装好后界面通常只显示 1 条 RULE-SET，不会列出几十条域名。当前规则集约 {core_count} 条。点「打开规则集正文」应能看到 yuanbao.tencent.com。</p>
+    <p class="warn">Shadowrocket 的 Home 只显示节点，规则不会出现在 Home。请到「配置 → 模块」查看。模块里通常只有 1 条 RULE-SET；规则集约 {core_count} 条。</p>
     <div class="card">
-      <p><strong>Shadowrocket</strong>（推荐：模块，自动更新规则集）</p>
-      <a class="btn" href="{shadowrocket_scheme}">一键安装模块</a>
+      <p><strong>Shadowrocket（推荐）</strong></p>
+      <ol style="padding-left:1.2rem;color:#b7c3dc;font-size:0.9rem;">
+        <li>打开 App → 底部「配置」（不是 Home）</li>
+        <li>「模块」→ 右上角 ➕ → 粘贴模块 URL → 下载并启用</li>
+        <li>全局路由选「配置」</li>
+      </ol>
+      <button class="btn" type="button" data-copy="{cdn_module}">复制模块 URL（去配置→模块粘贴）</button>
+      <a class="btn secondary" href="{shadowrocket_scheme}">尝试 URL Scheme 唤起（常失败，以复制为准）</a>
       <a class="btn secondary" href="{cdn_list}">打开规则集正文（应含 yuanbao）</a>
-      <button class="btn secondary" type="button" data-copy="{cdn_module}">复制模块 URL</button>
-      <button class="btn secondary" type="button" data-copy="RULE-SET,{cdn_list_v},REJECT">复制 RULE-SET 一行到剪贴板</button>
+      <button class="btn secondary" type="button" data-copy="{cdn_list_v}">复制规则集 URL（表单 RULE-SET 用）</button>
       <p class="mono">{cdn_module}</p>
+      <p style="font-size:0.85rem;">表单加 RULE-SET：配置 → ⓘ → 规则 → ➕ → 类型 RULE-SET → 策略 REJECT → 内容<strong>只贴 URL</strong>，不要贴整行 RULE-SET,...,REJECT。</p>
     </div>
     <div class="card">
       <p><strong>Surge</strong></p>
