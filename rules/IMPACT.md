@@ -3,7 +3,7 @@
 ## 拦得住什么
 
 - 本机 DNS / hosts、PF、Clash `REJECT`：只能处理**这台 Mac 主动连出去的目的地址**。
-- 拦得住千问 / 百度 / 资格审查等点名域名。拦不住 Apple CDN 下发的国行端侧模型（`updates.cdn-apple.com`、`mesu.apple.com`）。不要把这两域整域写进 hosts。停更靠 [`config/pause-cn-ai-assets.mobileconfig`](../config/pause-cn-ai-assets.mobileconfig)，安装步骤见 README「一键安装」。SIP 开启时已下载残留删不掉。
+- 拦得住千问 / 百度 / 资格审查等点名域名。拦不住 Apple CDN 下发的国行端侧模型（`updates.cdn-apple.com`、`mesu.apple.com`）。不要把这两域整域写进 hosts。系统级停更描述文件在 27.3.1 上没有挡住续传。SIP 开启时已下载残留删不掉。清残留需要短暂关 SIP，给国行目录做占位锁定，再 `csrutil enable`。步骤见 README「27.3.1 停国行端侧下载」。
 - 公司 WiFi / 公司出口上的审计、镜像、上网行为管理：发生在**网关或旁路设备**，本机规则**不能关掉**对方已经看到的流量日志。
 - 梯子服务商若在**服务端**依法留存：本机同样关不掉；只能尽量减少客户端自己的统计 / 安装归因 / 企业 Agent 回传。
 

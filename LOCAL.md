@@ -1,6 +1,6 @@
 # 本机落地记录
 
-这是从当前这台 MacBook Air（macOS 27.3.1, SIP enabled）上已经做过的操作整理出来的，不是空理论。
+这是从当前这台 MacBook Air（macOS 27.3.1）上已经做过的操作整理出来的，不是空理论。2026-12-24 下午清残留期间 SIP 暂时关闭；密封残留删完后应恢复 `csrutil enable`。
 
 ## 2026-12 更新要点
 
@@ -28,10 +28,12 @@ iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模�
 - 系统设置显示 Apple Intelligence 正在下载。实际流量来自 Apple CDN，不是 `prod-yabuli.qianwen.com`。
 - 下载目录出现 `UAF_FM_*`，视觉包文件名带 `MAINLAND_CHINA`；同时安装 `CN_Guardrail` / `CN_GuardrailFramework`。
 - 本机 Clash Verge 未运行；订阅配置里仍有 `DOMAIN-SUFFIX,qwen.ai,全球直连`。
-- 已用 CLI 把 Apple 智能 opt-in 和千问扩展关掉。27.3.1 上仅改 `defaults` 或手写 `/Library/Managed Preferences` **停不住** root `mobileassetd` 继续拉国行包。`profiles install` 已被系统移除，强制停更需要你批准 [`config/pause-cn-ai-assets.mobileconfig`](config/pause-cn-ai-assets.mobileconfig)。
-- 2026-12-24 15:29 第一次装上的是用户范围描述文件，国行视觉包当时还在写。15:37 已改成系统级：`profiles -C` 可见 `local.macos27.pause-cn-ai-assets`，并写出 `/Library/Managed Preferences/com.apple.MobileAsset.plist`。随后 `downloadDir` 变为空，进行中的下载停了。
-- 国行残留：`CN_Guardrail`（约 283M）、`CN_GuardrailFramework`（约 12M）、`UAF_FM_*` 仍在 `/System/Library/AssetsV2`，带 `restricted`。SIP 开启时删不掉。这些文件留在磁盘上不等于还在下载。不要关 SIP。清理脚本：`sudo ./scripts/purge-cn-ai-leftovers.sh`。
-- 美区模型不走本仓库安装。国行机要改 `CH/A` -> `LL/A`，按开源项目 [SkyBlue997/enableMacosAI](https://github.com/SkyBlue997/enableMacosAI) 由你进恢复模式操作。本仓库不装 kext、不关 SIP。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
+- 已用 CLI 把 Apple 智能 opt-in 和千问扩展关掉。27.3.1 上仅改 `defaults` 或手写 `/Library/Managed Preferences` **停不住** root `mobileassetd` 继续拉国行包。`profiles install` 已被系统移除。
+- 2026-12-24 15:29 第一次装上的是用户范围描述文件，国行视觉包当时还在写。15:37 已改成系统级：`profiles -C` 可见 `local.macos27.pause-cn-ai-assets`，并写出 `/Library/Managed Preferences/com.apple.MobileAsset.plist`。随后 `downloadDir` 一度变空，但 15:44 国行视觉包和 Siri 包仍从 Apple CDN 续传成功。描述文件不是可靠停更办法。
+- 后来改回保持 Apple 智能开启。SIP 全开时国行残留删不掉。短暂关闭 SIP 后，已删 `CN_Guardrail`、`UAF_FM_GenerativeModels`、`UAF_FM_Visual`、`UAF_FM_Overrides`，以及大部分 `en_US` / `zh_CN` Siri 包，英式 `en_GB` 留下。
+- `CN_GuardrailFramework` 和 `asr.assistant` 的 `en_US` / `zh_CN` 是 cryptex 密封包。SIP 已关、`authenticated-root` 仍开时，root 删除报 `Read-only file system`。这 1.1G 已移到 `/private/var/tmp/macos27-sealed-leftovers`，还要在恢复模式挂上 Data 卷后删除。
+- 只删不占位时，系统会重建国行目录，并把 `en_US` / `zh_CN` Hammer 包拉回约 26M / 28M。这台决定：Hammer 停在这个体积就不处理。国行 5 个目录已改成空目录，并加上 `schg,restricted,uchg`。16:50 锁定后到 16:53，这 5 个目录仍为空，`downloadDir` 为空。
+- 区码仍是 `CH/A`，系统 `Country` 仍是 `CN`。语言已是 `en-GB`。没有叫 `EN` 的区码。美区模型不走本仓库安装；若要改区码，是 `CH/A` -> `LL/A`，不是把 CN 改成 EN。本仓库不装 kext。恢复 SIP 用 `csrutil enable`，不要用 `csrutil enable --without kext`，也不要用 `diskutil`。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
 
 ## 做过什么
 
@@ -68,5 +70,5 @@ sudo ./scripts/status.sh
 - `alicdn.com` / `aliyun.com` / `myqcloud.com` 这类整域拦截很重，会误伤非 AI 业务。这是 Ultimate 配置，原样收录。  
 - 需要更温和时，改 `config/hosts.block` 和 `config/pf.anchors/com.privacy.shield` 后再安装。  
 - Clash / Surge 规则见 `rules/clash.rules.txt`，升级后通常不用重做。  
-- 端侧模型下载与本地推理不走这些域名；要彻底关掉请在「系统设置 → Apple 智能与 Siri」关闭 Apple 智能，或批准仓库里的停更描述文件。
+- 端侧模型下载与本地推理不走这些域名。停更描述文件挡不住 27.3.1 续传。清残留要短暂关 SIP，国行目录占位后再全开 SIP。
 - 能用 CLI 就不要去点系统设置。
