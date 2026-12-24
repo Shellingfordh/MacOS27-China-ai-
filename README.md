@@ -790,3 +790,10 @@ After configuration, verify protection status with the following commands:
 3. **Manual spot-check**: `ping prod-yabuli.qianwen.com` / `ping api.deepseek.com` should return `127.0.0.1` (if a Fake-IP proxy is on, trust `dscacheutil` or recheck with the proxy off).
 4. **Confirm SIP**: run `csrutil status` and keep it `enabled` for everyday use.
 
+## 许可证 / License
+
+Copyright (C) 2026 Shellingfordh
+
+本项目以 GNU GPL v3.0（SPDX：`GPL-3.0-only`）发布。你可以自由使用、修改和分发，但衍生作品必须以相同许可证开源；完整条款见 [LICENSE](LICENSE)。
+
+This project is licensed under the GNU GPL v3.0 (SPDX: `GPL-3.0-only`). Derivative works must be distributed under the same license. See [LICENSE](LICENSE) for the full terms.
