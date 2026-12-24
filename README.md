@@ -32,7 +32,7 @@ Transparency builds trust. Restrictions invite resistance.
 | 运营商 CPE / ACS-RMS 相关出站 | **已补** | 客户端侧；关不掉网关侧审计 |
 | 企业 SWG / VPN Agent / 安装统计回传 | **已补** | 如深信服 / 奇安信 / deepinstall 等客户端回调 |
 | Ultimate CDN / 云厂商整域（如 `alicdn.com`） | 已收录 | **会误伤**依赖这些 CDN 的国内站直连；见下方影响说明 |
-| 端侧模型下载与本地推理 | **网络规则掐不断** | 27.3.1 实测走 `updates.cdn-apple.com` / `mesu.apple.com`，包名带 `MAINLAND_CHINA`，并另下 `CN_Guardrail`。不要整域封锁 Apple CDN。关 Apple 智能可用 CLI：`defaults write com.apple.CloudSubscriptionFeatures.optIn <本机数字键> -bool false`。彻底停更还要把对应 `DownloadServerBaseURLOverride-*` 做成强制配置描述文件；本机 `profiles install` 已不可用，需你在系统设置里批准描述文件。 |
+| 端侧模型下载与本地推理 | **网络规则掐不断** | 27.3.1 实测走 `updates.cdn-apple.com` / `mesu.apple.com`，包名带 `MAINLAND_CHINA`，并另下 `CN_Guardrail`。不要整域封锁 Apple CDN。关 Apple 智能可用 CLI：`defaults write com.apple.CloudSubscriptionFeatures.optIn <本机数字键> -bool false`。停更描述文件见下方「一键安装」。SIP 开启时已下载残留删不掉，不要关 SIP。 |
 | iPhone / iPad（iOS 26 与 27） | **已加** | 一键模块 / RULE-SET：[`rules/ios/`](rules/ios/)；整域 CDN 与运营商仍在 `rules/ios.optional/` |
 
 官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
@@ -53,7 +53,7 @@ Transparency builds trust. Restrictions invite resistance.
 | Carrier CPE / ACS-RMS related egress | **Added** | Client-side only; cannot disable gateway-side audit |
 | Enterprise SWG / VPN agent / install-stat callbacks | **Added** | e.g. Sangfor / Qianxin / deepinstall client callbacks |
 | Ultimate whole-domain CDN / cloud pins (e.g. `alicdn.com`) | Included | **Can break** domestic sites that need those CDNs on direct path; see impact notes |
-| On-device model download & local inference | **Not blockable by network rules** | On 27.3.1 these assets come from `updates.cdn-apple.com` / `mesu.apple.com`, with `MAINLAND_CHINA` payloads plus `CN_Guardrail`. Do not blackhole all of Apple CDN. CLI opt-out: `defaults write com.apple.CloudSubscriptionFeatures.optIn <local numeric key> -bool false`. A full download stop needs forced `DownloadServerBaseURLOverride-*` prefs; `profiles install` is gone, so the profile must be approved in System Settings. |
+| On-device model download & local inference | **Not blockable by network rules** | On 27.3.1 these assets come from `updates.cdn-apple.com` / `mesu.apple.com`, with `MAINLAND_CHINA` payloads plus `CN_Guardrail`. Do not blackhole all of Apple CDN. CLI opt-out: `defaults write com.apple.CloudSubscriptionFeatures.optIn <local numeric key> -bool false`. Pause-profile install is in One-click install below. With SIP on, already-downloaded leftovers cannot be deleted; do not disable SIP. |
 | iPhone / iPad (iOS 26 and 27) | **Added** | One-tap module / RULE-SET under [`rules/ios/`](rules/ios/); whole-domain CDN and carrier lists stay in `rules/ios.optional/` |
 
 Official references: [How to get Apple Intelligence in China](https://support.apple.com/en-us/127035) · [Newsroom 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
@@ -118,8 +118,10 @@ sudo ./scripts/status.sh
 | 脚本 | 作用 |
 |---|---|
 | `scripts/install.sh` | 安装 / 覆盖安装上述防线 |
-| `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults |
+| `scripts/status.sh` | 检查 hosts、PF、LaunchDaemon、defaults、停更描述文件 |
 | `scripts/uninstall.sh` | 卸载本仓库写入的部分并保留备份 |
+| `scripts/open-pause-cn-profile.sh` | 打开国行端侧停更描述文件，交给你在系统设置里批准 |
+| `scripts/purge-cn-ai-leftovers.sh` | 尝试删除已下载的国行 FM / `CN_Guardrail` 残留；SIP 开启时会失败并退出 |
 
 代理方案仍推荐把 `rules/clash.rules.txt` 贴进 Mac 上的 Clash / Surge；升级后一般不用重做。手机用下面的「iPhone / iPad 安装」，不要贴这份宽关键字。本机操作对照见 `LOCAL.md`。上网与 VPN 边界见 [`rules/IMPACT.md`](rules/IMPACT.md)。
 
@@ -129,6 +131,28 @@ sudo ./scripts/status.sh
 sudo ./scripts/install.sh
 sudo ./scripts/status.sh
 ```
+
+### 27.3.1 停国行端侧下载（描述文件）
+
+`sudo ./scripts/install.sh` 只管 hosts / PF。国行模型走 Apple CDN，要另装描述文件。macOS 27 已去掉 `profiles install`，必须你本人批准。
+
+```bash
+./scripts/open-pause-cn-profile.sh
+```
+
+1. 系统设置打开 **通用 → 设备管理**。没跳转就自己进这一页。  
+2. 找到 **Pause China Apple Intelligence model downloads**，点 **安装**。  
+3. 提示 **未签名的描述文件** 时确认继续，再输入管理员密码。  
+4. 若设备管理里已有同名旧描述文件，且 `profiles show` 显示它不是电脑级，先 **移除** 再装仓库里这一份。新文件带 `PayloadScope=System`，用来约束 root `mobileassetd`。  
+5. 验收：`profiles list` 应出现 `local.macos27.pause-cn-ai-assets`；`/Library/Managed Preferences/com.apple.MobileAsset.plist` 应出现（系统范围），而不只是 `/Library/Managed Preferences/<用户名>/`。
+
+已下载的 `MAINLAND_CHINA` / `CN_Guardrail` 在 `/System/Library/AssetsV2`，目录带 SIP `restricted`。可以试：
+
+```bash
+sudo ./scripts/purge-cn-ai-leftovers.sh
+```
+
+SIP 开启时 root 也会 `Operation not permitted`。本仓库保持 SIP 开启，不为清残留关 SIP。这份描述文件不改区码。
 
 ## iPhone / iPad 安装（iOS 26 / 27）
 
@@ -231,8 +255,10 @@ sudo ./scripts/status.sh
 | Script | Purpose |
 |---|---|
 | `scripts/install.sh` | Install / reinstall the defenses above |
-| `scripts/status.sh` | Audit hosts, PF, LaunchDaemon, defaults |
+| `scripts/status.sh` | Audit hosts, PF, LaunchDaemon, defaults, pause profile |
 | `scripts/uninstall.sh` | Remove what this repo wrote, keep backups |
+| `scripts/open-pause-cn-profile.sh` | Open the China on-device pause profile for you to approve in System Settings |
+| `scripts/purge-cn-ai-leftovers.sh` | Try to delete downloaded China FM / `CN_Guardrail` leftovers; fails while SIP is on |
 
 For the proxy path on a Mac, paste `rules/clash.rules.txt` into Clash / Surge; that usually survives OS updates. iPhone and iPad use the install section below, not that wide keyword list. Machine-local notes are in `LOCAL.md`. Impact on browsing / VPN: [`rules/IMPACT.md`](rules/IMPACT.md).
 
@@ -242,6 +268,28 @@ After a minor OTA, `/etc/hosts` and `/etc/pf.conf` may be wiped. Re-run:
 sudo ./scripts/install.sh
 sudo ./scripts/status.sh
 ```
+
+### 27.3.1 pause China on-device downloads (profile)
+
+`sudo ./scripts/install.sh` only covers hosts / PF. China models come from Apple CDN, so install the profile separately. macOS 27 removed `profiles install`; you must approve it yourself.
+
+```bash
+./scripts/open-pause-cn-profile.sh
+```
+
+1. System Settings opens **General → Device Management**.  
+2. Find **Pause China Apple Intelligence model downloads** and click **Install**.  
+3. If macOS says the profile is unsigned, continue and enter the admin password.  
+4. If an older user-scoped copy is already listed, remove it first, then install this repo copy. The new file sets `PayloadScope=System` so root `mobileassetd` can see it.  
+5. Check: `profiles list` should show `local.macos27.pause-cn-ai-assets`, and `/Library/Managed Preferences/com.apple.MobileAsset.plist` should exist, not only the per-user managed folder.
+
+Already downloaded `MAINLAND_CHINA` / `CN_Guardrail` files live under `/System/Library/AssetsV2` with the SIP `restricted` flag:
+
+```bash
+sudo ./scripts/purge-cn-ai-leftovers.sh
+```
+
+With SIP enabled, even root gets `Operation not permitted`. This repo keeps SIP on and does not disable it to purge leftovers. The profile does not change region.
 
 ## iPhone / iPad install (iOS 26 / 27)
 

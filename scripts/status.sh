@@ -121,5 +121,18 @@ else
 fi
 
 echo
+echo "== 国行端侧停更描述文件 =="
+if profiles list 2>/dev/null | grep -q 'local.macos27.pause-cn-ai-assets'; then
+  pass "已安装 local.macos27.pause-cn-ai-assets"
+else
+  note "未安装停更描述文件。运行 ${ROOT}/scripts/open-pause-cn-profile.sh 后到 系统设置 → 通用 → 设备管理 批准"
+fi
+if [[ -f "/Library/Managed Preferences/com.apple.MobileAsset.plist" ]]; then
+  pass "系统范围 Managed Preferences 已有 com.apple.MobileAsset.plist"
+else
+  note "没有系统范围 /Library/Managed Preferences/com.apple.MobileAsset.plist；仅用户范围时 root mobileassetd 仍可能继续下载"
+fi
+
+echo
 echo "汇总: OK=${ok} WARN=${warn} FAIL=${fail}"
 [[ "$fail" -eq 0 ]]

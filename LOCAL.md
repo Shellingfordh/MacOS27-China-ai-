@@ -29,6 +29,8 @@ iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模�
 - 下载目录出现 `UAF_FM_*`，视觉包文件名带 `MAINLAND_CHINA`；同时安装 `CN_Guardrail` / `CN_GuardrailFramework`。
 - 本机 Clash Verge 未运行；订阅配置里仍有 `DOMAIN-SUFFIX,qwen.ai,全球直连`。
 - 已用 CLI 把 Apple 智能 opt-in 和千问扩展关掉。27.3.1 上仅改 `defaults` 或手写 `/Library/Managed Preferences` **停不住** root `mobileassetd` 继续拉国行包。`profiles install` 已被系统移除，强制停更需要你批准 [`config/pause-cn-ai-assets.mobileconfig`](config/pause-cn-ai-assets.mobileconfig)。
+- 2026-12-24 15:29 你已装上 `local.macos27.pause-cn-ai-assets`，但是**用户范围**：配置落在 `/Library/Managed Preferences/blahbla/`。之后国行视觉包仍在写，Siri TTS 也还在下。仓库描述文件已改成 `PayloadScope=System`，需要先移除旧描述文件再装一次。
+- 国行残留：`CN_Guardrail`、`UAF_FM_*`、下载中的 `MAINLAND_CHINA` 视觉包都在 `/System/Library/AssetsV2`，带 `restricted`。SIP 开启时 `sudo rm` / `chflags norestricted` 都是 `Operation not permitted`。不要关 SIP。清理脚本：`sudo ./scripts/purge-cn-ai-leftovers.sh`。
 - 美区模型不走本仓库安装。国行机要改 `CH/A` -> `LL/A`，按开源项目 [SkyBlue997/enableMacosAI](https://github.com/SkyBlue997/enableMacosAI) 由你进恢复模式操作。本仓库不装 kext、不关 SIP。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
 
 ## 做过什么

@@ -50,4 +50,5 @@ echo
 echo "安装完成。"
 echo "代理方案可另加: ${ROOT}/rules/clash.rules.txt"
 echo "自检: sudo ${ROOT}/scripts/status.sh"
+echo "国行端侧停更需另装描述文件: ${ROOT}/scripts/open-pause-cn-profile.sh"
 echo "备份目录: ${BACKUP_DIR}"
