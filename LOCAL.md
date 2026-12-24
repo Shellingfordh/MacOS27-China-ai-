@@ -33,6 +33,7 @@ iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模�
 - 后来改回保持 Apple 智能开启。SIP 全开时国行残留删不掉。短暂关闭 SIP 后，已删 `CN_Guardrail`、`UAF_FM_GenerativeModels`、`UAF_FM_Visual`、`UAF_FM_Overrides`，以及大部分 `en_US` / `zh_CN` Siri 包，英式 `en_GB` 留下。
 - `CN_GuardrailFramework` 和 `asr.assistant` 的 `en_US` / `zh_CN` 是 cryptex 密封包。SIP 已关、`authenticated-root` 仍开时，root 删除报 `Read-only file system`。这 1.1G 已移到 `/private/var/tmp/macos27-sealed-leftovers`，还要在恢复模式挂上 Data 卷后删除。
 - 只删不占位时，系统会重建国行目录，并把 `en_US` / `zh_CN` Hammer 包拉回约 26M / 28M。这台决定：Hammer 停在这个体积就不处理。国行 5 个目录已改成空目录，并加上 `schg,restricted,uchg`。16:50 锁定后到 16:53，这 5 个目录仍为空，`downloadDir` 为空。
+- 16:58 系统仍在拉 `com.apple.siri.asr.assistant.zh_CN`，`downloadDir` 已到 161M。Siri 语言是 `en-GB`，但听写 `zh-CN` 仍是 Installed，输入法还开着简体拼音和仓颉，系统 `Country` 仍是 `CN`。已停掉这次下载，并在原 asset 路径放上空目录，加上 `schg,restricted,uchg`。16:59 到 17:00 `downloadDir` 未再出现该包。英式 `asr.assistant.en_GB` 留下。
 - 区码仍是 `CH/A`，系统 `Country` 仍是 `CN`。语言已是 `en-GB`。没有叫 `EN` 的区码。美区模型不走本仓库安装；若要改区码，是 `CH/A` -> `LL/A`，不是把 CN 改成 EN。本仓库不装 kext。恢复 SIP 用 `csrutil enable`，不要用 `csrutil enable --without kext`，也不要用 `diskutil`。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
 
 ## 做过什么

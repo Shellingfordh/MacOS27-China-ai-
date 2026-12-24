@@ -162,7 +162,7 @@ sudo chflags restricted,schg,uchg \
   /System/Library/AssetsV2/com_apple_MobileAsset_UAF_FM_Overrides
 ```
 
-不要锁整个 Siri 目录，英式包也在里面。占位后 Apple 智能可以继续开着，但国行端侧模型装不回去，相关功能可能不可用。密封残留删完、占位还在之后，再恢复模式执行 `csrutil enable` 并重启。本机记录见 [`LOCAL.md`](LOCAL.md)。
+不要锁整个 Siri 目录，英式包也在里面。若系统继续拉某个已删的 `zh_CN` / `en_US` Siri 包，就在它原来的 `.asset` 路径放空目录并同样加锁。本机后来又拉 `asr.assistant.zh_CN`，就是这样占位停住的。占位后 Apple 智能可以继续开着，但国行端侧模型装不回去，相关功能可能不可用。密封残留删完、占位还在之后，再恢复模式执行 `csrutil enable` 并重启。本机记录见 [`LOCAL.md`](LOCAL.md)。
 
 ## iPhone / iPad 安装（iOS 26 / 27）
 
@@ -309,7 +309,7 @@ sudo chflags restricted,schg,uchg \
   /System/Library/AssetsV2/com_apple_MobileAsset_UAF_FM_Overrides
 ```
 
-Do not lock whole Siri directories; British packs live there too. Apple Intelligence can stay on, but China on-device models will not reinstall and related features may fail. After sealed leftovers are gone and the tombstones remain, run `csrutil enable` in Recovery and reboot. Machine notes: [`LOCAL.md`](LOCAL.md).
+Do not lock whole Siri directories; British packs live there too. If the system keeps fetching a deleted `zh_CN` / `en_US` Siri pack, place an empty locked directory at that pack’s original `.asset` path. On this Mac that stopped a later `asr.assistant.zh_CN` download. Apple Intelligence can stay on, but China on-device models will not reinstall and related features may fail. After sealed leftovers are gone and the tombstones remain, run `csrutil enable` in Recovery and reboot. Machine notes: [`LOCAL.md`](LOCAL.md).
 
 ## iPhone / iPad install (iOS 26 / 27)
 
