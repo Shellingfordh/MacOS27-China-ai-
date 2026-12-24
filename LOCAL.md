@@ -1,6 +1,6 @@
 # 本机落地记录
 
-这是从当前这台 MacBook Air（macOS 27.0, SIP enabled）上已经做过的操作整理出来的，不是空理论。
+这是从当前这台 MacBook Air（macOS 27.3.1, SIP enabled）上已经做过的操作整理出来的，不是空理论。
 
 ## 2026-12 更新要点
 
@@ -20,6 +20,16 @@ Apple 已于 **2026-12-15** 随 iOS / iPadOS / macOS **27.3** 在中国大陆正
 iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模块在 `rules/ios/china-ai-core.sgmodule`，规则集在 `rules/ios/core.list`。整域 CDN、运营商和云上贵州在 `rules/ios.optional/`，不进手机默认集。这台 Mac 的 hosts / PF 没有因为手机规则而改动。说明见 README 的「iPhone / iPad 安装」。
 
 微信自带 AI / 腾讯元宝：`hosts.block` 第 3c 段点名 `yuanbao.tencent.com`、`ai.qq.com`、混元 API 等，不整域 `weixin.qq.com`。Mac Clash 宽 `DOMAIN-KEYWORD,tencent` 仍比手机默认更激进。
+
+## 2026-12-24 升到 27.3.1 后
+
+- `/etc/hosts` 屏蔽段还在，千问网关仍解析到 `127.0.0.1`。
+- `/etc/pf.conf` 被洗回苹果默认文件，privacy / blockai 引用消失；已重跑安装脚本恢复。
+- 系统设置显示 Apple Intelligence 正在下载。实际流量来自 Apple CDN，不是 `prod-yabuli.qianwen.com`。
+- 下载目录出现 `UAF_FM_*`，视觉包文件名带 `MAINLAND_CHINA`；同时安装 `CN_Guardrail` / `CN_GuardrailFramework`。
+- 本机 Clash Verge 未运行；订阅配置里仍有 `DOMAIN-SUFFIX,qwen.ai,全球直连`。
+- 已用 CLI 把 Apple 智能 opt-in 和千问扩展关掉。27.3.1 上仅改 `defaults` 或手写 `/Library/Managed Preferences` **停不住** root `mobileassetd` 继续拉国行包。`profiles install` 已被系统移除，强制停更需要你批准 [`config/pause-cn-ai-assets.mobileconfig`](config/pause-cn-ai-assets.mobileconfig)。
+- 美区模型不走本仓库安装。国行机要改 `CH/A` -> `LL/A`，按开源项目 [SkyBlue997/enableMacosAI](https://github.com/SkyBlue997/enableMacosAI) 由你进恢复模式操作。本仓库不装 kext、不关 SIP。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
 
 ## 做过什么
 
@@ -56,4 +66,5 @@ sudo ./scripts/status.sh
 - `alicdn.com` / `aliyun.com` / `myqcloud.com` 这类整域拦截很重，会误伤非 AI 业务。这是 Ultimate 配置，原样收录。  
 - 需要更温和时，改 `config/hosts.block` 和 `config/pf.anchors/com.privacy.shield` 后再安装。  
 - Clash / Surge 规则见 `rules/clash.rules.txt`，升级后通常不用重做。  
-- 端侧模型下载与本地推理不走这些域名；要彻底关掉请在「系统设置 → Apple 智能与 Siri」关闭 Apple 智能。
+- 端侧模型下载与本地推理不走这些域名；要彻底关掉请在「系统设置 → Apple 智能与 Siri」关闭 Apple 智能，或批准仓库里的停更描述文件。
+- 能用 CLI 就不要去点系统设置。

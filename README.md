@@ -32,7 +32,7 @@ Transparency builds trust. Restrictions invite resistance.
 | 运营商 CPE / ACS-RMS 相关出站 | **已补** | 客户端侧；关不掉网关侧审计 |
 | 企业 SWG / VPN Agent / 安装统计回传 | **已补** | 如深信服 / 奇安信 / deepinstall 等客户端回调 |
 | Ultimate CDN / 云厂商整域（如 `alicdn.com`） | 已收录 | **会误伤**依赖这些 CDN 的国内站直连；见下方影响说明 |
-| 端侧模型下载与本地推理 | **网络规则掐不断** | 请在「Apple 智能与 Siri」关闭 |
+| 端侧模型下载与本地推理 | **网络规则掐不断** | 27.3.1 实测走 `updates.cdn-apple.com` / `mesu.apple.com`，包名带 `MAINLAND_CHINA`，并另下 `CN_Guardrail`。不要整域封锁 Apple CDN。关 Apple 智能可用 CLI：`defaults write com.apple.CloudSubscriptionFeatures.optIn <本机数字键> -bool false`。彻底停更还要把对应 `DownloadServerBaseURLOverride-*` 做成强制配置描述文件；本机 `profiles install` 已不可用，需你在系统设置里批准描述文件。 |
 | iPhone / iPad（iOS 26 与 27） | **已加** | 一键模块 / RULE-SET：[`rules/ios/`](rules/ios/)；整域 CDN 与运营商仍在 `rules/ios.optional/` |
 
 官方说明：[如何在中国获取 Apple 智能](https://support.apple.com/zh-cn/127035) · [新闻稿 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
@@ -53,7 +53,7 @@ Transparency builds trust. Restrictions invite resistance.
 | Carrier CPE / ACS-RMS related egress | **Added** | Client-side only; cannot disable gateway-side audit |
 | Enterprise SWG / VPN agent / install-stat callbacks | **Added** | e.g. Sangfor / Qianxin / deepinstall client callbacks |
 | Ultimate whole-domain CDN / cloud pins (e.g. `alicdn.com`) | Included | **Can break** domestic sites that need those CDNs on direct path; see impact notes |
-| On-device model download & local inference | **Not blockable by network rules** | Turn off Apple Intelligence in Settings |
+| On-device model download & local inference | **Not blockable by network rules** | On 27.3.1 these assets come from `updates.cdn-apple.com` / `mesu.apple.com`, with `MAINLAND_CHINA` payloads plus `CN_Guardrail`. Do not blackhole all of Apple CDN. CLI opt-out: `defaults write com.apple.CloudSubscriptionFeatures.optIn <local numeric key> -bool false`. A full download stop needs forced `DownloadServerBaseURLOverride-*` prefs; `profiles install` is gone, so the profile must be approved in System Settings. |
 | iPhone / iPad (iOS 26 and 27) | **Added** | One-tap module / RULE-SET under [`rules/ios/`](rules/ios/); whole-domain CDN and carrier lists stay in `rules/ios.optional/` |
 
 Official references: [How to get Apple Intelligence in China](https://support.apple.com/en-us/127035) · [Newsroom 2026-12-15](https://www.apple.com.cn/newsroom/2026/12/apple-intelligence-features-are-available-to-users-in-china/)
@@ -317,6 +317,8 @@ Full notes: [`rules/IMPACT.md`](rules/IMPACT.md). Summary:
 
 资格审查进程 `eligibilityd` 与云上贵州相关域名仍在；本项目继续切断它们，并补上 27.3 后真实出现的千问 / 百度出站域名。
 
+**27.3.1 本机补充**：升级后 `/etc/hosts` 可能还在，但 `/etc/pf.conf` 会被洗回苹果默认文件，需要重跑 `sudo ./scripts/install.sh`。此时占带宽的通常不是千问网关，而是 Apple CDN 下发的国行端侧模型和 `CN_Guardrail`。Clash 订阅若把 `qwen.ai` 写成直连，会绕过本仓库 REJECT。本仓库不提供美区 kext，也不为改区码关闭 SIP。
+
 早期 Beta 阶段曾出现 CSR/SIP 与 Manifest 校验失败、只能 DFU 恢复的案例；日常请保持 **SIP enabled**，只使用本仓库的 hosts / PF / 代理方案，不要为了改系统完整性去关 SIP。
 
 ## Background
@@ -329,6 +331,8 @@ Mainland Apple Intelligence is not “no AI”. It is a localized stack:
 4. **Not in this wave**: Next-gen Siri AI and other WWDC 2026 features are still absent from the China rollout.
 
 `eligibilityd` and Guizhou-related domains remain relevant. This project keeps blocking them, and now also blocks the Qwen / Baidu outbound domains that appeared with 27.3.
+
+**27.3.1 local note**: after the update, `/etc/hosts` may survive while `/etc/pf.conf` is reset. Re-run `sudo ./scripts/install.sh`. The bandwidth spike is usually Apple CDN on-device `MAINLAND_CHINA` models plus `CN_Guardrail`, not the Qwen gateway. A Clash subscription rule that sends `qwen.ai` DIRECT bypasses this repo’s REJECT rules. This repo does not ship a US-region kext and does not disable SIP to spoof region.
 
 Early betas saw CSR/SIP and Manifest verification failures that sometimes ended in DFU restore. For everyday use keep **SIP enabled**, and stick to the hosts / PF / proxy methods in this repo. Do not disable SIP just to fight integrity checks.
 
@@ -381,6 +385,8 @@ Copy the following rules directly to the top of your custom configuration's `[Ru
 **Note**: The block below includes wide keywords such as `DOMAIN-KEYWORD,baidu/alicdn/tencent`. Pasting everything as `REJECT` can break many normal sites. Prefer the eligibility / Qwen / CPE / enterprise sections day-to-day; trim wide CDN keywords as needed. See [`rules/IMPACT.md`](rules/IMPACT.md).
 
 完整规则以仓库文件为准（含国行千问网关与新厂商）：[`rules/clash.rules.txt`](rules/clash.rules.txt)
+
+若订阅里出现 `DOMAIN-SUFFIX,qwen.ai,全球直连` 或同类直连，会漏过千问拦截，需要改成 REJECT 或删掉该直连。
 
 Canonical full rules (including mainland Qwen gateway and newer vendors): [`rules/clash.rules.txt`](rules/clash.rules.txt)
 

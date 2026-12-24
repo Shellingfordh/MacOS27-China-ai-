@@ -3,7 +3,10 @@ PROCESS-NAME,eligibilityd,REJECT
 
 # ======= 国行 Apple 智能云端扩展 (27.3+) =======
 # Siri / 写作工具 / 视觉智能「询问」-> 千问网关
+# 订阅若含 DOMAIN-SUFFIX,qwen.ai,直连，会漏拦，需改 REJECT。
+# 国行端侧模型走 Apple CDN，不在本规则里整域封锁。
 DOMAIN-SUFFIX,qianwen.com,REJECT
+DOMAIN-SUFFIX,qwen.ai,REJECT
 DOMAIN-KEYWORD,yabuli,REJECT
 DOMAIN-SUFFIX,tongyi.aliyun.com,REJECT
 DOMAIN-KEYWORD,tongyi,REJECT

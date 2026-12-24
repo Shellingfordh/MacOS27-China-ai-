@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadContent</key>
+			<dict>
+				<key>com.apple.MobileAsset</key>
+				<dict>
+					<key>Forced</key>
+					<array>
+						<dict>
+							<key>mcx_preference_settings</key>
+							<dict>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.CN.Guardrail</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.CN.GuardrailFramework</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.GenerativeModels</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.Overrides</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.FM.Visual</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.IF.Planner</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.IF.PlannerOverrides</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+							</dict>
+						</dict>
+					</array>
+				</dict>
+			</dict>
+			<key>PayloadDisplayName</key>
+			<string>Forced settings: com.apple.MobileAsset</string>
+			<key>PayloadIdentifier</key>
+			<string>local.macos27.pause-cn-ai-assets.mobileasset</string>
+			<key>PayloadType</key>
+			<string>com.apple.ManagedClient.preferences</string>
+			<key>PayloadUUID</key>
+			<string>81BC9F2C-BE66-49A9-B791-322F0A4C1BDD</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDisplayName</key>
+	<string>Pause China Apple Intelligence model downloads</string>
+	<key>PayloadIdentifier</key>
+	<string>local.macos27.pause-cn-ai-assets</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>2D8BBA07-2C33-41AB-81A3-8ABA713B9542</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>
