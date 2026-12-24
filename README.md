@@ -144,7 +144,7 @@ sudo ./scripts/status.sh
 2. 找到 **Pause China Apple Intelligence model downloads**，点 **安装**。  
 3. 提示 **未签名的描述文件** 时确认继续，再输入管理员密码。  
 4. 若设备管理里已有同名旧描述文件，且 `profiles show` 显示它不是电脑级，先 **移除** 再装仓库里这一份。新文件带 `PayloadScope=System`，用来约束 root `mobileassetd`。  
-5. 验收：`profiles list` 应出现 `local.macos27.pause-cn-ai-assets`；`/Library/Managed Preferences/com.apple.MobileAsset.plist` 应出现（系统范围），而不只是 `/Library/Managed Preferences/<用户名>/`。
+5. 验收：`profiles -C` 应出现 `local.macos27.pause-cn-ai-assets`（系统级描述文件不会出现在 `profiles list`）；`/Library/Managed Preferences/com.apple.MobileAsset.plist` 应出现。SIP 保持开启。已下载残留可以留在磁盘上，不必关 SIP 去删。
 
 已下载的 `MAINLAND_CHINA` / `CN_Guardrail` 在 `/System/Library/AssetsV2`，目录带 SIP `restricted`。可以试：
 
@@ -281,7 +281,7 @@ sudo ./scripts/status.sh
 2. Find **Pause China Apple Intelligence model downloads** and click **Install**.  
 3. If macOS says the profile is unsigned, continue and enter the admin password.  
 4. If an older user-scoped copy is already listed, remove it first, then install this repo copy. The new file sets `PayloadScope=System` so root `mobileassetd` can see it.  
-5. Check: `profiles list` should show `local.macos27.pause-cn-ai-assets`, and `/Library/Managed Preferences/com.apple.MobileAsset.plist` should exist, not only the per-user managed folder.
+5. Check: `profiles -C` should show `local.macos27.pause-cn-ai-assets` (a system profile does not appear in `profiles list`), and `/Library/Managed Preferences/com.apple.MobileAsset.plist` should exist. Keep SIP on. Already-downloaded leftovers can stay on disk; do not disable SIP to delete them.
 
 Already downloaded `MAINLAND_CHINA` / `CN_Guardrail` files live under `/System/Library/AssetsV2` with the SIP `restricted` flag:
 

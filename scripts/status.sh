@@ -122,7 +122,8 @@ fi
 
 echo
 echo "== 国行端侧停更描述文件 =="
-if profiles list 2>/dev/null | grep -q 'local.macos27.pause-cn-ai-assets'; then
+if profiles -C 2>/dev/null | grep -q 'local.macos27.pause-cn-ai-assets' \
+  || profiles list 2>/dev/null | grep -q 'local.macos27.pause-cn-ai-assets'; then
   pass "已安装 local.macos27.pause-cn-ai-assets"
 else
   note "未安装停更描述文件。运行 ${ROOT}/scripts/open-pause-cn-profile.sh 后到 系统设置 → 通用 → 设备管理 批准"
