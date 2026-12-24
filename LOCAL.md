@@ -1,6 +1,6 @@
 # 本机落地记录
 
-这是从当前这台 MacBook Air（macOS 27.3.1）上已经做过的操作整理出来的，不是空理论。2026-12-24 下午清残留期间 SIP 暂时关闭；密封残留删完后应恢复 `csrutil enable`。
+这是从当前这台 MacBook Air（macOS 27.3.1）上已经做过的操作整理出来的，不是空理论。2026-12-24 下午清残留期间 SIP 曾暂时关闭。17:41 复核：`csrutil status` 为 enabled，`authenticated-root` 为 enabled。
 
 ## 2026-12 更新要点
 
@@ -31,9 +31,10 @@ iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模�
 - 已用 CLI 把 Apple 智能 opt-in 和千问扩展关掉。27.3.1 上仅改 `defaults` 或手写 `/Library/Managed Preferences` **停不住** root `mobileassetd` 继续拉国行包。`profiles install` 已被系统移除。
 - 2026-12-24 15:29 第一次装上的是用户范围描述文件，国行视觉包当时还在写。15:37 已改成系统级：`profiles -C` 可见 `local.macos27.pause-cn-ai-assets`，并写出 `/Library/Managed Preferences/com.apple.MobileAsset.plist`。随后 `downloadDir` 一度变空，但 15:44 国行视觉包和 Siri 包仍从 Apple CDN 续传成功。描述文件不是可靠停更办法。
 - 后来改回保持 Apple 智能开启。SIP 全开时国行残留删不掉。短暂关闭 SIP 后，已删 `CN_Guardrail`、`UAF_FM_GenerativeModels`、`UAF_FM_Visual`、`UAF_FM_Overrides`，以及大部分 `en_US` / `zh_CN` Siri 包，英式 `en_GB` 留下。
-- `CN_GuardrailFramework` 和 `asr.assistant` 的 `en_US` / `zh_CN` 是 cryptex 密封包。SIP 已关、`authenticated-root` 仍开时，root 删除报 `Read-only file system`。这 1.1G 已移到 `/private/var/tmp/macos27-sealed-leftovers`，还要在恢复模式挂上 Data 卷后删除。
+- `CN_GuardrailFramework` 和 `asr.assistant` 的 `en_US` / `zh_CN` 是 cryptex 密封包。SIP 已关、`authenticated-root` 仍开时，root 删除报 `Read-only file system`。这 1.1G 先移到 `/private/var/tmp/macos27-sealed-leftovers`。恢复模式里 Data 卷 `disk3s5` 是加密锁定的，要先 `diskutil apfs unlockVolume disk3s5` 再挂载。17:41 复核：该残留目录已不存在。
 - 只删不占位时，系统会重建国行目录，并把 `en_US` / `zh_CN` Hammer 包拉回约 26M / 28M。这台决定：Hammer 停在这个体积就不处理。国行 5 个目录已改成空目录，并加上 `schg,restricted,uchg`。16:50 锁定后到 16:53，这 5 个目录仍为空，`downloadDir` 为空。
 - 16:58 系统仍在拉 `com.apple.siri.asr.assistant.zh_CN`，`downloadDir` 已到 161M。Siri 语言是 `en-GB`，但听写 `zh-CN` 仍是 Installed，输入法还开着简体拼音和仓颉，系统 `Country` 仍是 `CN`。已停掉这次下载，并在原 asset 路径放上空目录，加上 `schg,restricted,uchg`。16:59 到 17:00 `downloadDir` 未再出现该包。英式 `asr.assistant.en_GB` 留下。
+- 17:41 SIP 全开后复核：国行 5 个空目录和 zh_CN 占位仍在，标志仍是 `schg,restricted,uchg`。恢复模式里 `ls -ld` 只看到 64 字节，看不到这些标志。不要删这 5 个空目录。同时系统又在 `downloadDir` 拉 `UC_SIRI_ASR_ASSISTANT_ZH_CN` cryptex，17:43 已到 68M；安装路径仍是空占位。国行 FM/Guardrail 当时没有进入 `downloadDir`。Hammer 仍是 zh_CN 26M、en_GB 16M、en_US 28M。Data 卷仍约 93%，可用约 32Gi。
 - 区码仍是 `CH/A`，系统 `Country` 仍是 `CN`。语言已是 `en-GB`。没有叫 `EN` 的区码。美区模型不走本仓库安装；若要改区码，是 `CH/A` -> `LL/A`，不是把 CN 改成 EN。本仓库不装 kext。恢复 SIP 用 `csrutil enable`，不要用 `csrutil enable --without kext`，也不要用 `diskutil`。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
 
 ## 做过什么

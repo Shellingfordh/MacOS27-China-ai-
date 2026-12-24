@@ -143,7 +143,8 @@ sudo ./scripts/status.sh
 - 短暂 `csrutil disable` 后可以删掉大部分国行目录，以及 `en_US` / `zh_CN` Siri 包；英式 `en_GB` 留下。
 - 部分 cryptex 包在 SIP 关闭、但 `authenticated-root` 仍开启时，root 删除会报 `Read-only file system`。这些包要在恢复模式挂上 Data 卷后再删。
 - 只删不占位时，系统会把目录和部分 Siri 包拉回来。国行 5 个目录清空后，放空目录并加上 `schg,restricted,uchg`，可以挡住写回原路径。
-- 日常应恢复完整 SIP：恢复模式执行 `csrutil enable`，不要用 `csrutil enable --without kext`。后者只放开 kext 签名，不是全开 SIP。`diskutil` 不能开关 SIP。
+- 日常应恢复完整 SIP：恢复模式执行 `csrutil enable`，不要用 `csrutil enable --without kext`。后者只放开 kext 签名，不是全开 SIP。`diskutil` 不能开关 SIP。恢复模式挂 Data 前，若卷加密锁定，先 `diskutil apfs unlockVolume`。
+- 本机 17:41 SIP 已全开。国行 5 个空目录仍是锁定占位，不要删。安装路径占位挡不住 `downloadDir` 再次拉 `asr.assistant.zh_CN`。
 
 清残留和占位必须你本人进恢复模式关 SIP。回来后确认 `csrutil status` 为 disabled，再删国行目录并占位：
 
@@ -290,7 +291,8 @@ Measured on this Mac on 2026-12-24:
 - After a temporary `csrutil disable`, most China directories and `en_US` / `zh_CN` Siri packs can be deleted; keep `en_GB`.
 - Some cryptex payloads still fail with `Read-only file system` while SIP is off and authenticated-root stays on. Delete those from Recovery after mounting the Data volume.
 - Delete-only does not stick: the system recreates directories and some Siri packs. After emptying the five China directories, replace them with empty dirs flagged `schg,restricted,uchg`.
-- For everyday use restore full SIP with `csrutil enable` in Recovery. Do not use `csrutil enable --without kext`; that only relaxes kext signing. `diskutil` cannot change SIP.
+- For everyday use restore full SIP with `csrutil enable` in Recovery. Do not use `csrutil enable --without kext`; that only relaxes kext signing. `diskutil` cannot change SIP. In Recovery, unlock an encrypted Data volume with `diskutil apfs unlockVolume` before mounting it.
+- On this Mac at 17:41 SIP was fully enabled again. The five empty China directories are still the locked tombstones; do not delete them. An install-path tombstone does not stop `downloadDir` from fetching `asr.assistant.zh_CN` again.
 
 You must disable SIP yourself in Recovery. After reboot, confirm `csrutil status` is disabled, then purge and place the tombstones:
 
