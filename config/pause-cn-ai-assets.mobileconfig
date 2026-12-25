@@ -28,6 +28,8 @@
 								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
 								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.IF.PlannerOverrides</key>
 								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
+								<key>DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.Siri.Understanding</key>
+								<string>https://updates.cdn-apple.com/cn-ai-paused/</string>
 							</dict>
 						</dict>
 					</array>
@@ -58,6 +60,6 @@
 	<key>PayloadUUID</key>
 	<string>2D8BBA07-2C33-41AB-81A3-8ABA713B9542</string>
 	<key>PayloadVersion</key>
-	<integer>2</integer>
+	<integer>3</integer>
 </dict>
 </plist>

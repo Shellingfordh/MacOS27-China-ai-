@@ -130,6 +130,11 @@ else
 fi
 if [[ -f "/Library/Managed Preferences/com.apple.MobileAsset.plist" ]]; then
   pass "系统范围 Managed Preferences 已有 com.apple.MobileAsset.plist"
+  if defaults read "/Library/Managed Preferences/com.apple.MobileAsset.plist" "DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.Siri.Understanding" >/dev/null 2>&1; then
+    pass "已覆盖 UAF.Siri.Understanding 下载根路径"
+  else
+    note "描述文件还没有覆盖 UAF.Siri.Understanding；请安装更新后的系统范围描述文件"
+  fi
 else
   note "没有系统范围 /Library/Managed Preferences/com.apple.MobileAsset.plist；仅用户范围时 root mobileassetd 仍可能继续下载"
 fi

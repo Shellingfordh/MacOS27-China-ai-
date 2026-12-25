@@ -35,6 +35,7 @@ iPhone / iPad 用同一份 `config/hosts.block` 生成的窄规则：一键模�
 - 只删不占位时，系统会重建国行目录，并把 `en_US` / `zh_CN` Hammer 包拉回约 26M / 28M。这台决定：Hammer 停在这个体积就不处理。国行 5 个目录已改成空目录，并加上 `schg,restricted,uchg`。16:50 锁定后到 16:53，这 5 个目录仍为空，`downloadDir` 为空。
 - 16:58 系统仍在拉 `com.apple.siri.asr.assistant.zh_CN`，`downloadDir` 已到 161M。Siri 语言是 `en-GB`，但听写 `zh-CN` 仍是 Installed，输入法还开着简体拼音和仓颉，系统 `Country` 仍是 `CN`。已停掉这次下载，并在原 asset 路径放上空目录，加上 `schg,restricted,uchg`。16:59 到 17:00 `downloadDir` 未再出现该包。英式 `asr.assistant.en_GB` 留下。
 - 17:41 SIP 全开后复核：国行 5 个空目录和 zh_CN 占位仍在，标志仍是 `schg,restricted,uchg`。恢复模式里 `ls -ld` 只看到 64 字节，看不到这些标志。不要删这 5 个空目录。同时系统又在 `downloadDir` 拉 `UC_SIRI_ASR_ASSISTANT_ZH_CN` cryptex，17:43 已到 68M；安装路径仍是空占位。国行 FM/Guardrail 当时没有进入 `downloadDir`。Hammer 仍是 zh_CN 26M、en_GB 16M、en_US 28M。Data 卷仍约 93%，可用约 32Gi。
+- 17:51 `zh_CN` 从 `updates.cdn-apple.com` 下完，占位仍挡住安装。随后 `en_US` 的 `asr.assistant` 装回 650M。2026-12-25 决定留下这份 `en_US`，不再占位。同日把描述文件升到版本 3，增加 `DownloadServerBaseURLOverride-com.apple.MobileAsset.UAF.Siri.Understanding` = `https://updates.cdn-apple.com/cn-ai-paused/`。14:31 `/Library/Managed Preferences/com.apple.MobileAsset.plist` 已有这条键。`downloadDir` 当时为空。不要把 Apple CDN 整域改到 `127.0.0.1`。
 - 区码仍是 `CH/A`，系统 `Country` 仍是 `CN`。语言已是 `en-GB`。没有叫 `EN` 的区码。美区模型不走本仓库安装；若要改区码，是 `CH/A` -> `LL/A`，不是把 CN 改成 EN。本仓库不装 kext。恢复 SIP 用 `csrutil enable`，不要用 `csrutil enable --without kext`，也不要用 `diskutil`。这台是 M1 / 8 GB，解锁后也不保证能跑满血美区模型。
 
 ## 做过什么

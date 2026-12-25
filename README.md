@@ -145,6 +145,7 @@ sudo ./scripts/status.sh
 - 只删不占位时，系统会把目录和部分 Siri 包拉回来。国行 5 个目录清空后，放空目录并加上 `schg,restricted,uchg`，可以挡住写回原路径。
 - 日常应恢复完整 SIP：恢复模式执行 `csrutil enable`，不要用 `csrutil enable --without kext`。后者只放开 kext 签名，不是全开 SIP。`diskutil` 不能开关 SIP。恢复模式挂 Data 前，若卷加密锁定，先 `diskutil apfs unlockVolume`。
 - 本机 17:41 SIP 已全开。国行 5 个空目录仍是锁定占位，不要删。安装路径占位挡不住 `downloadDir` 再次拉 `asr.assistant.zh_CN`。
+- 2026-12-25 已把 `UAF.Siri.Understanding` 加进同一份描述文件，下载根路径改到 `https://updates.cdn-apple.com/cn-ai-paused/`。14:31 系统范围 Managed Preferences 已写出这条覆盖。不要把 `updates.cdn-apple.com` 整域改到 `127.0.0.1`。这个开关按资源类型生效，以后英式 Understanding 更新也会被改走。已装好的 `en_US` / `en_GB` 包留下；`en_US` 不再占位。
 
 清残留和占位必须你本人进恢复模式关 SIP。回来后确认 `csrutil status` 为 disabled，再删国行目录并占位：
 
@@ -293,6 +294,7 @@ Measured on this Mac on 2026-12-24:
 - Delete-only does not stick: the system recreates directories and some Siri packs. After emptying the five China directories, replace them with empty dirs flagged `schg,restricted,uchg`.
 - For everyday use restore full SIP with `csrutil enable` in Recovery. Do not use `csrutil enable --without kext`; that only relaxes kext signing. `diskutil` cannot change SIP. In Recovery, unlock an encrypted Data volume with `diskutil apfs unlockVolume` before mounting it.
 - On this Mac at 17:41 SIP was fully enabled again. The five empty China directories are still the locked tombstones; do not delete them. An install-path tombstone does not stop `downloadDir` from fetching `asr.assistant.zh_CN` again.
+- On 2026-12-25 the same profile also overrode `UAF.Siri.Understanding` to `https://updates.cdn-apple.com/cn-ai-paused/`. At 14:31 the system-scoped Managed Preferences contained that key. Do not point all of `updates.cdn-apple.com` at `127.0.0.1`. The override applies to the whole asset type, so later British Understanding updates are redirected too. Keep the installed `en_US` and `en_GB` packs; do not tombstone `en_US`.
 
 You must disable SIP yourself in Recovery. After reboot, confirm `csrutil status` is disabled, then purge and place the tombstones:
 
